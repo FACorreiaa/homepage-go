@@ -59,3 +59,30 @@ jobs:
         with:
           version: v2.15.0
           working-directory: .
+
+  # Findings are printed, not enforced; see the nilaway task.
+  nilaway:
+    name: NilAway (report only)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Set up Go
+        uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: go.sum
+
+      - name: Generate templates
+        run: go tool templ generate
+
+      - name: Set up Task
+        uses: arduino/setup-task@v3
+        with:
+          version: 3.54.0
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: NilAway
+        run: task nilaway

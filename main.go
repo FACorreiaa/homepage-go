@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"net/http"
 	"os"
+	"runtime"
 	"strings"
 
 	"myapp/assets"
@@ -148,7 +149,11 @@ func main() {
 	})
 
 	port := getEnvOrDefault("PORT", "8090")
-	fmt.Println("Server is running on http://localhost:" + port)
+	// gomaxprocs is what the runtime took from the container's CPU limit. The
+	// two variables are logged because either can override it.
+	procs := runtime.GOMAXPROCS(0) //nolint:forbidigo // 0 reads the value, it sets nothing
+	fmt.Printf("Server is running on http://localhost:%s (gomaxprocs=%d GOMAXPROCS=%q GODEBUG=%q)\n",
+		port, procs, os.Getenv("GOMAXPROCS"), os.Getenv("GODEBUG"))
 	if err := http.ListenAndServe(":"+port, withVisitTracking(visitTracker, withRequestPath(mux))); err != nil {
 		panic(err)
 	}

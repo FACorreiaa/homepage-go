@@ -18,6 +18,7 @@ require (
 	github.com/stretchr/testify v1.12.1
 	github.com/templui/templui v1.13.2
 	github.com/yuin/goldmark v1.8.6
+	go.uber.org/goleak v1.3.0
 	golang.org/x/crypto v0.57.0
 	modernc.org/sqlite v1.60.1
 )
