@@ -7,6 +7,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"go.uber.org/goleak"
 )
 
 // TestMain points the salt at a temp directory for the whole package. Without
@@ -21,10 +22,10 @@ func TestMain(m *testing.M) {
 		panic(err)
 	}
 
-	code := m.Run()
-
-	_ = os.RemoveAll(dir)
-	os.Exit(code)
+	goleak.VerifyTestMain(m, goleak.Cleanup(func(code int) {
+		_ = os.RemoveAll(dir)
+		os.Exit(code)
+	}))
 }
 
 func TestVisitSaltPersistsAcrossRestarts(t *testing.T) {
