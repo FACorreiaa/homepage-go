@@ -192,3 +192,18 @@ func TestFetchAllDoesNotLogUnconfiguredOrHealthyApps(t *testing.T) {
 
 	assert.Empty(t, logs.String())
 }
+
+// An app without accounts is never asked, even if a URL is set by mistake.
+func TestFetchAllNoAccounts(t *testing.T) {
+	var hits int32
+	srv := metricsServer(t, "s", 7, &hits)
+	svc := NewAppMetricsServiceWith([]AppEntry{{Slug: "a", NoAccounts: true, URL: srv.URL}}, "s", nil)
+
+	results := svc.FetchAll(context.Background())
+	require.Len(t, results, 1)
+	assert.Nil(t, results[0].Users)
+	require.ErrorIs(t, results[0].Err, ErrNoAccounts)
+	require.ErrorIs(t, svc.Apps()[0].Err, ErrNoAccounts)
+	assert.Zero(t, atomic.LoadInt32(&hits))
+	assert.Zero(t, ReportingCount(results))
+}

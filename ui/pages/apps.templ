@@ -84,7 +84,7 @@ templ appCard(r service.AppMetricsResult) {
 		if r.Users != nil {
 			<p class="app-card-value" data-live="true">{ formatCount(*r.Users) }</p>
 		} else {
-			<p class="app-card-value app-card-value-empty" aria-label="unavailable">&mdash;</p>
+			<p class="app-card-value app-card-value-empty" aria-label={ emptyLabel(r) }>&mdash;</p>
 		}
 		<h2 class="app-card-name">{ r.App.Name }</h2>
 		<p class="app-card-description">{ r.App.Description }</p>
@@ -93,6 +93,8 @@ templ appCard(r service.AppMetricsResult) {
 				live from the app's database
 			} else if r.Err == service.ErrNotConfigured {
 				not connected yet
+			} else if r.Err == service.ErrNoAccounts {
+				no accounts, so nobody to count
 			} else {
 				unavailable right now
 			}
@@ -106,6 +108,17 @@ func appState(r service.AppMetricsResult) string {
 	}
 	if r.Err == service.ErrNotConfigured {
 		return "unconfigured"
+	}
+	if r.Err == service.ErrNoAccounts {
+		return "no-accounts"
+	}
+	return "unavailable"
+}
+
+// emptyLabel is what a screen reader hears in place of the dash.
+func emptyLabel(r service.AppMetricsResult) string {
+	if r.Err == service.ErrNoAccounts {
+		return "no accounts"
 	}
 	return "unavailable"
 }
