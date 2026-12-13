@@ -39,6 +39,8 @@ func TestProjectsList(t *testing.T) {
 	assert.Contains(t, body, "Know your shopping total before the till")
 	assert.Contains(t, body, `href="/projects/postitheka"`)
 	assert.Contains(t, body, "/assets/static/projects/postitheka-icon.webp")
+	assert.Contains(t, body, `href="/projects/aegis-terra"`)
+	assert.Contains(t, body, "/assets/static/projects/aegis-terra-icon.webp")
 	assert.Contains(t, body, "Highlights")
 	assert.Contains(t, body, "One private shelf for everything you watch and read")
 	assert.Contains(t, body, `href="https://aaruapp.com"`)
@@ -72,6 +74,7 @@ func TestProjectDetail(t *testing.T) {
 		{"aaru case study", "aaru", http.StatusOK},
 		{"scanitnow case study", "scanitnow", http.StatusOK},
 		{"postitheka case study", "postitheka", http.StatusOK},
+		{"aegis terra case study", "aegis-terra", http.StatusOK},
 		{"unknown slug", "does-not-exist", http.StatusNotFound},
 	}
 	for _, tt := range tests {
@@ -108,6 +111,10 @@ func TestProjectDetail(t *testing.T) {
 			}
 			if tt.slug == "postitheka" {
 				assert.Contains(t, w.Body.String(), "write once, choose the destinations")
+			}
+			if tt.slug == "aegis-terra" {
+				assert.Contains(t, w.Body.String(), "One map, many sources")
+				assert.Contains(t, w.Body.String(), "does not replace national emergency services")
 			}
 			if tt.slug == "luminavault" {
 				body := w.Body.String()
