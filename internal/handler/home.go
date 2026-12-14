@@ -9,11 +9,11 @@ import (
 )
 
 // homeFeaturedSlugs are the case studies the landing page carries before
-// handing off to /projects, in the order they appear. Six: the section is a
-// two-column grid, so six fills it without an orphan row. The four live
-// products lead; Aegis Terra and Tattoo Platform follow as the work in
-// progress. Each slug must be Featured in allProjects; a test checks it.
-var homeFeaturedSlugs = []string{"norviq", "khepri", "loci", "luminavault", "aegis-terra", "tattoo-platform"}
+// handing off to /projects, in the order they appear. The five live products
+// lead; Aegis Terra and Tattoo Platform follow as the work in progress. Seven
+// leaves the two-column grid with one card on the last row. Each slug must be
+// Featured in allProjects; a test checks it.
+var homeFeaturedSlugs = []string{"norviq", "khepri", "loci", "luminavault", "aaru", "aegis-terra", "tattoo-platform"}
 
 type HomeHandler struct {
 	Tracker *service.VisitTracker
