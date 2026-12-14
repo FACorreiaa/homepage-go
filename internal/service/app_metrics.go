@@ -120,6 +120,15 @@ func NewAppMetricsService() *AppMetricsService {
 			URL:         os.Getenv("AARU_METRICS_URL"),
 		},
 		{
+			// Working name; the product name is not decided. Not deployed
+			// yet, and its API has no /internal/metrics endpoint, so it
+			// reads "not connected yet" until both exist.
+			Name:        "Tattoo Platform",
+			Slug:        "tattoo-platform",
+			Description: "Studio software for tattoo artists: clients, VIP tiers, campaigns and guest artists.",
+			URL:         os.Getenv("TATTOO_METRICS_URL"),
+		},
+		{
 			Name:        "Aegis Terra",
 			Slug:        "aegis-terra",
 			Description: "Live map of natural hazards and official warnings, gathered from public agencies.",

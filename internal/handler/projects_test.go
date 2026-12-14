@@ -34,8 +34,10 @@ func TestProjectsList(t *testing.T) {
 	assert.Contains(t, body, "Hosted products and systems I shipped and still stand behind.")
 	// Uniform grid: no flagship hero, every featured card has the same anatomy.
 	assert.NotContains(t, body, "project-feature-card--flagship")
-	assert.Equal(t, 8, strings.Count(body, `class="project-feature-card project-showcase-card`),
-		"featured list is Norviq, Khepri, Loci, LuminaVault, Aaru, ScanItNow, HermesVault, Fandemic")
+	assert.Equal(t, 10, strings.Count(body, `class="project-feature-card project-showcase-card`),
+		"featured list is Norviq, Khepri, Loci, LuminaVault, Aaru, ScanItNow, Aegis Terra, Tattoo Platform, HermesVault, Fandemic")
+	assert.Contains(t, body, `href="/projects/tattoo-platform"`)
+	assert.Contains(t, body, "Clients, VIP tiers and campaigns for tattoo studios")
 	assert.Contains(t, body, "Know your shopping total before the till")
 	assert.Contains(t, body, `href="/projects/postitheka"`)
 	assert.Contains(t, body, "/assets/static/projects/postitheka-icon.webp")
@@ -75,6 +77,7 @@ func TestProjectDetail(t *testing.T) {
 		{"scanitnow case study", "scanitnow", http.StatusOK},
 		{"postitheka case study", "postitheka", http.StatusOK},
 		{"aegis terra case study", "aegis-terra", http.StatusOK},
+		{"tattoo platform case study", "tattoo-platform", http.StatusOK},
 		{"unknown slug", "does-not-exist", http.StatusNotFound},
 	}
 	for _, tt := range tests {
@@ -115,6 +118,13 @@ func TestProjectDetail(t *testing.T) {
 			if tt.slug == "aegis-terra" {
 				assert.Contains(t, w.Body.String(), "One map, many sources")
 				assert.Contains(t, w.Body.String(), "does not replace national emergency services")
+			}
+			if tt.slug == "tattoo-platform" {
+				body := w.Body.String()
+				assert.Contains(t, body, "VIP clients, with the reasons")
+				assert.Contains(t, body, "One studio never sees another")
+				// Not deployed: the page must not link to a site that is not up.
+				assert.NotContains(t, body, "betastudio")
 			}
 			if tt.slug == "luminavault" {
 				body := w.Body.String()

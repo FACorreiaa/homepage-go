@@ -207,3 +207,19 @@ func TestFetchAllNoAccounts(t *testing.T) {
 	assert.Zero(t, atomic.LoadInt32(&hits))
 	assert.Zero(t, ReportingCount(results))
 }
+
+// Tattoo Platform has accounts, so it waits for a metrics URL rather than
+// being marked as having none.
+func TestRegistryTattooPlatformUnconfigured(t *testing.T) {
+	t.Setenv("TATTOO_METRICS_URL", "")
+	var found bool
+	for _, r := range NewAppMetricsService().Apps() {
+		if r.App.Slug != "tattoo-platform" {
+			continue
+		}
+		found = true
+		assert.False(t, r.App.NoAccounts)
+		require.ErrorIs(t, r.Err, ErrNotConfigured)
+	}
+	assert.True(t, found, "tattoo-platform is on the /apps board")
+}
