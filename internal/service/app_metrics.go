@@ -117,6 +117,15 @@ func NewAppMetricsService() *AppMetricsService {
 			URL:         os.Getenv("AARU_METRICS_URL"),
 		},
 		{
+			// Working name; the product name is not decided. Its API has no
+			// /internal/metrics endpoint yet, so it reads "not connected yet"
+			// until it does.
+			Name:        "Tattoo Platform",
+			Slug:        "tattoo-platform",
+			Description: "Studio software for tattoo artists: clients, VIP tiers, campaigns and guest artists.",
+			URL:         os.Getenv("TATTOO_METRICS_URL"),
+		},
+		{
 			// The repo, the API and the env var keep the working name Shield.
 			// It has no accounts: the API counts web visitors without storing
 			// an address (terra-shield ADR 42).

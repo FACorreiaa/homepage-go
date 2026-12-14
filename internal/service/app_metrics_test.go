@@ -192,3 +192,19 @@ func TestFetchAllDoesNotLogUnconfiguredOrHealthyApps(t *testing.T) {
 
 	assert.Empty(t, logs.String())
 }
+
+// Tattoo Platform has accounts but no metrics endpoint yet, so it waits
+// for a URL and reads "not connected yet".
+func TestRegistryTattooPlatformUnconfigured(t *testing.T) {
+	t.Setenv("TATTOO_METRICS_URL", "")
+	var found bool
+	for _, r := range NewAppMetricsService().Apps() {
+		if r.App.Slug != "tattoo-platform" {
+			continue
+		}
+		found = true
+		assert.False(t, r.App.Visitors)
+		require.ErrorIs(t, r.Err, ErrNotConfigured)
+	}
+	assert.True(t, found, "tattoo-platform is on the /apps board")
+}
