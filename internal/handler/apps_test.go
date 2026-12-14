@@ -60,6 +60,7 @@ func TestAppsPagePopulated(t *testing.T) {
 		{App: service.AppEntry{Name: "Loci", Slug: "loci", Description: "Travel."}, Users: &zero},
 		{App: service.AppEntry{Name: "Khepri", Slug: "khepri", Description: "Growth."}, Err: errors.New("status 502")},
 		{App: service.AppEntry{Name: "Seshat", Slug: "seshat", Description: "Lessons."}, Err: service.ErrNotConfigured},
+		{App: service.AppEntry{Name: "Aegis Terra", Slug: "aegis-terra", Description: "Hazards.", NoAccounts: true}, Err: service.ErrNoAccounts},
 	}
 
 	var sb strings.Builder
@@ -75,9 +76,14 @@ func TestAppsPagePopulated(t *testing.T) {
 	assert.Contains(t, body, "unavailable right now")
 	assert.Contains(t, body, `data-app="seshat" data-state="unconfigured"`)
 	assert.Contains(t, body, "not connected yet")
-	assert.Equal(t, 2, strings.Count(body, "&mdash;"))
+	// An app without accounts is complete, not waiting to be connected.
+	assert.Contains(t, body, `data-app="aegis-terra" data-state="no-accounts"`)
+	assert.Contains(t, body, "no accounts, so nobody to count")
+	assert.Contains(t, body, `aria-label="no accounts"`)
+	assert.Equal(t, 1, strings.Count(body, "not connected yet"))
+	assert.Equal(t, 3, strings.Count(body, "&mdash;"))
 
-	assert.Contains(t, body, `data-metric="apps">4<`)
+	assert.Contains(t, body, `data-metric="apps">5<`)
 	assert.Contains(t, body, `data-metric="reporting">2<`)
 	assert.Contains(t, body, `data-metric="usersTotal">12 345<`)
 }

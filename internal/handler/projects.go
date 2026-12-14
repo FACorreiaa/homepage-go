@@ -231,6 +231,7 @@ var allProjects = []model.ProjectItem{
 		DisplayGroup: "Web & iOS products",
 		GithubLink:   "Private",
 		HasLiveLink:  false,
+		Featured:     true,
 		Icon:         "AT",
 		LogoAsset:    "/assets/static/projects/aegis-terra-icon.webp",
 		Status:       "In development",
@@ -239,6 +240,29 @@ var allProjects = []model.ProjectItem{
 			"Earthquakes to volcanoes, many sources in one live map",
 			"The source's own severity shown next to the derived one",
 			"Every record says where it came from and how fresh it is",
+		},
+	},
+	{
+		// "Tattoo Platform" is the working name; the product name and domain
+		// are not decided yet. Change Title here when they are.
+		Slug:         "tattoo-platform",
+		Title:        "Tattoo Platform",
+		RoleTag:      "Independent",
+		Description:  "Studio software for tattoo artists: one place for clients, VIP tiers, campaigns and guest artists, where today the work is split across Instagram, WhatsApp and a calendar. Each studio is its own space, kept apart by the database itself.",
+		Outcome:      "The foundation, the client CRM, VIP ranking, campaigns and guest artists are built and tested. AI intake, the agenda, the portfolio and a design shop come next, ahead of a pilot with a studio in Portugal.",
+		Tags:         []string{"Go", "PostgreSQL RLS", "River", "React", "TanStack Router", "OpenAPI"},
+		Category:     "Web / Multi-tenant SaaS",
+		DisplayGroup: "Web products",
+		GithubLink:   "Private",
+		HasLiveLink:  false,
+		Featured:     true,
+		Icon:         "TP",
+		Status:       "In development",
+		Tagline:      "Clients, VIP tiers and campaigns for tattoo studios",
+		Highlights: []string{
+			"VIP score from real visits, with Bronze to Black tiers",
+			"Campaigns by email or a WhatsApp send queue, consent first",
+			"Each studio isolated by Postgres row-level security",
 		},
 	},
 	{Slug: "hermesvault-backend", Title: "HermesVault Backend", RoleTag: "Independent", Description: "The self-hosted engine behind HermesVault: a Swift 6 / Hummingbird 2 API whose kb-compile pipeline turns raw Markdown into a queryable knowledge base with pgvector semantic search.", Outcome: "Runs in production as private infrastructure — per-tenant vaults, JWT auth, Docker deploys on a bare VPS.", Tags: []string{"Swift 6", "Hummingbird 2", "Postgres", "pgvector", "Docker"}, Category: "Backend API", DisplayGroup: "Backend systems", GithubLink: "Private", HasLiveLink: false, Featured: true, Icon: "HB", LogoAsset: "/assets/static/projects/hermesvault-icon.webp", Status: "Self-hosted", Tagline: "Swift 6 / Hummingbird API behind HermesVault", Highlights: []string{"kb-compile pipeline: Markdown → queryable knowledge base", "pgvector semantic search, per-tenant vaults, JWT auth", "Docker deploys on a bare VPS"}},
@@ -401,6 +425,25 @@ func detailFor(p model.ProjectItem) model.ProjectDetailData {
 			},
 			TechStack:   []string{"Go", "Echo", "River", "PostgreSQL", "PostGIS", "sqlc", "OpenAPI", "React", "TypeScript", "MapLibre", "SwiftUI", "MapKit", "Cloudflare Workers", "Kubernetes"},
 			BackendNote: "In development. The web app comes first, then iPhone and Mac.",
+		}
+	case "tattoo-platform":
+		return model.ProjectDetailData{
+			Project: p,
+			Tagline: "Studio software for tattoo artists: know your best clients, reward them, and reach them, in one place.",
+			LongDesc: []string{
+				"A tattoo artist's business runs across Instagram for the portfolio and DMs, WhatsApp for messages, a calendar for appointments, and nothing at all for client loyalty. Tattoo Platform brings that into one console, built with a studio in Portugal, in Portuguese first, with English and Spanish from day one.",
+				"Built so far: the client CRM, a VIP score worked out from what clients actually do, tiers with discounts, campaigns by email or WhatsApp, consent with proof and one-click unsubscribe, and guest artists who see only their own clients and only for the dates of their spot. Next: an AI intake chat with a placement sketch, the agenda with Google Calendar, the portfolio with Instagram cross-posting, and a shop for designs.",
+			},
+			Features: []model.DetailFeature{
+				{Title: "VIP clients, with the reasons", Body: "Every session, spend, kept booking and referral goes into an append-only ledger. The score shows why a client ranks where they do, and tiers from Bronze to Black carry their own discount."},
+				{Title: "Campaigns that respect consent", Body: "Pick a tier, write one message, and every client gets their own copy: by email, sent by a background job, or by a WhatsApp queue of prefilled messages the artist sends one tap at a time. No consent, no message."},
+				{Title: "Guest artists, fenced in", Body: "A guest artist sees only the clients assigned to them, and by default only from two weeks before their spot until a week after it. The database enforces the window, not the interface."},
+				{Title: "One studio never sees another", Body: "Every studio table runs under forced Postgres row-level security, and the app connects as a role that cannot bypass it. An isolation suite checks every table on every change."},
+				{Title: "Three languages, one origin", Body: "Portuguese (Portugal), English and Spanish from the first screen, sign-in by email link, and the web app and API served from one origin with a bundle-size budget enforced in CI."},
+				{Title: "Coming next", Body: "An AI intake chat that collects the idea, size and placement while the artist is busy, with a sketch on a body outline; the agenda; the portfolio; and a design shop where an exclusive design retires once it sells."},
+			},
+			TechStack:   []string{"Go", "Echo", "OpenAPI", "sqlc", "PostgreSQL", "Row-level security", "River", "React", "TanStack Router", "Paraglide", "React Aria", "Kubernetes"},
+			BackendNote: "In development, ahead of a pilot with one studio.",
 		}
 	case "fandemic":
 		return model.ProjectDetailData{

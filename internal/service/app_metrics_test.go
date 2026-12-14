@@ -192,3 +192,34 @@ func TestFetchAllDoesNotLogUnconfiguredOrHealthyApps(t *testing.T) {
 
 	assert.Empty(t, logs.String())
 }
+
+// An app without accounts is never asked, even if a URL is set by mistake.
+func TestFetchAllNoAccounts(t *testing.T) {
+	var hits int32
+	srv := metricsServer(t, "s", 7, &hits)
+	svc := NewAppMetricsServiceWith([]AppEntry{{Slug: "a", NoAccounts: true, URL: srv.URL}}, "s", nil)
+
+	results := svc.FetchAll(context.Background())
+	require.Len(t, results, 1)
+	assert.Nil(t, results[0].Users)
+	require.ErrorIs(t, results[0].Err, ErrNoAccounts)
+	require.ErrorIs(t, svc.Apps()[0].Err, ErrNoAccounts)
+	assert.Zero(t, atomic.LoadInt32(&hits))
+	assert.Zero(t, ReportingCount(results))
+}
+
+// Tattoo Platform has accounts, so it waits for a metrics URL rather than
+// being marked as having none.
+func TestRegistryTattooPlatformUnconfigured(t *testing.T) {
+	t.Setenv("TATTOO_METRICS_URL", "")
+	var found bool
+	for _, r := range NewAppMetricsService().Apps() {
+		if r.App.Slug != "tattoo-platform" {
+			continue
+		}
+		found = true
+		assert.False(t, r.App.NoAccounts)
+		require.ErrorIs(t, r.Err, ErrNotConfigured)
+	}
+	assert.True(t, found, "tattoo-platform is on the /apps board")
+}

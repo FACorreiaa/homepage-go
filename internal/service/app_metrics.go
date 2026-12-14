@@ -23,6 +23,10 @@ type AppEntry struct {
 	// URL is the app's /internal/metrics endpoint. Empty means the app is not
 	// wired up (not deployed, or no env var set) and it renders as "—".
 	URL string
+	// NoAccounts marks an app nobody signs in to, so there is no user count
+	// to ask for. It renders as "—" with that reason, never as "not
+	// connected": nothing is missing.
+	NoAccounts bool
 }
 
 // AppMetricsResult is one app's user count, or the reason there isn't one.
@@ -40,6 +44,9 @@ func (r AppMetricsResult) Reachable() bool { return r.Users != nil }
 
 // ErrNotConfigured is the Err on a result whose app has no metrics URL.
 var ErrNotConfigured = errors.New("metrics endpoint not configured")
+
+// ErrNoAccounts is the Err on a result whose app has no accounts to count.
+var ErrNoAccounts = errors.New("app has no accounts")
 
 const (
 	// appMetricsTimeout bounds one page load. Every endpoint is fetched in
@@ -112,6 +119,21 @@ func NewAppMetricsService() *AppMetricsService {
 			Description: "Private-first library for movies, shows, anime and books.",
 			URL:         os.Getenv("AARU_METRICS_URL"),
 		},
+		{
+			// Working name; the product name is not decided. Not deployed
+			// yet, and its API has no /internal/metrics endpoint, so it
+			// reads "not connected yet" until both exist.
+			Name:        "Tattoo Platform",
+			Slug:        "tattoo-platform",
+			Description: "Studio software for tattoo artists: clients, VIP tiers, campaigns and guest artists.",
+			URL:         os.Getenv("TATTOO_METRICS_URL"),
+		},
+		{
+			Name:        "Aegis Terra",
+			Slug:        "aegis-terra",
+			Description: "Live map of natural hazards and official warnings, gathered from public agencies.",
+			NoAccounts:  true,
+		},
 	}
 	return NewAppMetricsServiceWith(apps, os.Getenv("METRICS_SECRET"), nil)
 }
@@ -156,7 +178,7 @@ func (s *AppMetricsService) Apps() []AppMetricsResult {
 	}
 	out := make([]AppMetricsResult, len(s.apps))
 	for i, app := range s.apps {
-		out[i] = AppMetricsResult{App: app, Err: ErrNotConfigured}
+		out[i] = AppMetricsResult{App: app, Err: withoutURL(app)}
 	}
 	return out
 }
@@ -183,8 +205,8 @@ func (s *AppMetricsService) FetchAll(ctx context.Context) []AppMetricsResult {
 	var wg sync.WaitGroup
 	for i, app := range s.apps {
 		results[i] = AppMetricsResult{App: app}
-		if app.URL == "" {
-			results[i].Err = ErrNotConfigured
+		if app.URL == "" || app.NoAccounts {
+			results[i].Err = withoutURL(app)
 			continue
 		}
 		wg.Add(1)
@@ -203,7 +225,7 @@ func (s *AppMetricsService) FetchAll(ctx context.Context) []AppMetricsResult {
 	// The page shows only "unavailable right now", so this is the one place the
 	// reason survives. The cache keeps it to one line per app per TTL.
 	for _, r := range results {
-		if r.Err != nil && !errors.Is(r.Err, ErrNotConfigured) {
+		if r.Err != nil && !errors.Is(r.Err, ErrNotConfigured) && !errors.Is(r.Err, ErrNoAccounts) {
 			slog.Warn("apps board: metrics fetch failed", "app", r.App.Slug, "err", r.Err)
 		}
 	}
@@ -213,6 +235,14 @@ func (s *AppMetricsService) FetchAll(ctx context.Context) []AppMetricsResult {
 	s.fetchedAt = time.Now()
 	s.mu.Unlock()
 	return results
+}
+
+// withoutURL is why an app that is not asked has no count.
+func withoutURL(app AppEntry) error {
+	if app.NoAccounts {
+		return ErrNoAccounts
+	}
+	return ErrNotConfigured
 }
 
 func (s *AppMetricsService) fetchOne(ctx context.Context, url string) (int64, error) {
