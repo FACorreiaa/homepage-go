@@ -291,6 +291,26 @@ var allProjects = []model.ProjectItem{
 			"Each studio isolated by Postgres row-level security",
 		},
 	},
+	{
+		Slug:         "goknox",
+		Title:        "goknox",
+		RoleTag:      "Independent",
+		Description:  "A command-line tool that writes a whole Go web app laid out like Laravel, then gets out of the way. The generated code is plain Go that imports Echo, pgx, River and templ directly, with no framework underneath and nothing to upgrade later.",
+		Outcome:      "All four planned phases are done: two UIs, optional server-side rendering and PWA, and a deploy guide that works for any host. CI generates four apps on every push and tests, serves and builds each one.",
+		Tags:         []string{"Go", "Echo", "pgx", "River", "templ", "React", "Inertia"},
+		Category:     "Developer tool / Go CLI",
+		DisplayGroup: "Developer tools",
+		GithubLink:   "https://github.com/FACorreiaa/go-knox",
+		HasLiveLink:  false,
+		Icon:         "GK",
+		Status:       "Open source",
+		Tagline:      "Writes a whole Go web app, then gets out of the way",
+		Highlights: []string{
+			"Laravel's layout in plain Go you own",
+			"templ with htmx, or React through Inertia",
+			"Auth, jobs, workflows, live updates and tests included",
+		},
+	},
 	{Slug: "hermesvault-backend", Title: "HermesVault Backend", RoleTag: "Independent", Description: "The self-hosted engine behind HermesVault: a Swift 6 / Hummingbird 2 API whose kb-compile pipeline turns raw Markdown into a queryable knowledge base with pgvector semantic search.", Outcome: "Runs in production as private infrastructure — per-tenant vaults, JWT auth, Docker deploys on a bare VPS.", Tags: []string{"Swift 6", "Hummingbird 2", "Postgres", "pgvector", "Docker"}, Category: "Backend API", DisplayGroup: "Backend systems", GithubLink: "Private", HasLiveLink: false, Featured: true, Icon: "HB", LogoAsset: "/assets/static/projects/hermesvault-icon.webp", Status: "Self-hosted", Tagline: "Swift 6 / Hummingbird API behind HermesVault", Highlights: []string{"kb-compile pipeline: Markdown → queryable knowledge base", "pgvector semantic search, per-tenant vaults, JWT auth", "Docker deploys on a bare VPS"}},
 	{Slug: "hermes", Title: "Hermes", RoleTag: "Independent", Description: "A private gateway and automation hub hosted on a VPS, acting as a central coordinator for AI models, webhooks, and personal services.", Outcome: "Personal infra gateway for model routing, webhooks, and small automations.", Tags: []string{"Docker", "VPS", "Gateway", "Swift", "API"}, Category: "Backend API", DisplayGroup: "Private infrastructure", GithubLink: "Private", HasLiveLink: false, Icon: "HM", Status: "Private infra"},
 	{Slug: "hermesvault-client", Title: "HermesVault Client", RoleTag: "Independent", Description: "Native iOS app with Vision-based OCR, native capture of photos, notes, and HealthKit data.", Outcome: "Capture client for photos, notes, OCR, and personal data ingestion.", Tags: []string{"SwiftUI", "SwiftData", "Vision OCR", "AVFoundation"}, Category: "iOS App", DisplayGroup: "iOS products", GithubLink: "Private", HasLiveLink: false, Icon: "HC", Status: "In development"},
@@ -497,6 +517,22 @@ func detailFor(p model.ProjectItem) model.ProjectDetailData {
 			TechStack:   []string{"Swift", "Telegram Bot API", "Discord API", "Slack API", "Webhooks", "Cron", "Docker"},
 			BackendNote: "Runs as private infrastructure on a VPS.",
 			BannerAsset: "/assets/static/projects/hermes-integrations-logs.webp",
+		}
+	case "goknox":
+		return model.ProjectDetailData{
+			Project: p,
+			Tagline: "A small CLI that writes a complete Go web app laid out like Laravel, then gets out of the way.",
+			LongDesc: []string{
+				"Run goknox new shop and you get routes, handlers, models, migrations, jobs, mail, accounts and tests, written in plain Go. The app imports Echo, pgx, River, DBOS and templ directly. There is no goknox package inside it, so there is nothing to upgrade and nothing hidden.",
+				"You choose the UI when you generate: server-rendered templ with htmx and Alpine, or React 19 pages through Inertia, with optional server-side rendering and an installable PWA.",
+			},
+			Features: []model.DetailFeature{
+				{Title: "Nothing registers itself", Body: "Every route, job, command, seeder and migration sits in a plain list, so anything in the app can be traced to the line that added it."},
+				{Title: "The parts apps need", Body: "Accounts with email verification and password reset, River jobs and a schedule, DBOS workflows that survive restarts, and live updates over server-sent events."},
+				{Title: "Tested as it ships", Body: "On every push, CI generates four apps, runs each app's tests against Postgres, serves it and builds its Docker image."},
+				{Title: "Any host", Body: "Each app's deploy guide lists what a host must provide, then shows one way to run it: compose and Caddy on one machine behind Cloudflare."},
+			},
+			TechStack: []string{"Go", "Echo", "pgx", "goose", "River", "DBOS", "templ", "htmx", "Alpine", "React", "Inertia", "Tailwind", "Vite+"},
 		}
 	default:
 		return model.ProjectDetailData{Project: p, Tagline: p.Category, LongDesc: []string{p.Description}, TechStack: p.Tags}

@@ -61,6 +61,8 @@ func TestProjectsList(t *testing.T) {
 	assert.Contains(t, body, `href="`+luminaTestFlightURL+`"`)
 	assert.Contains(t, body, "app.luminavault.fyi")
 	assert.Contains(t, body, "Live · TestFlight")
+	assert.Contains(t, body, `href="/projects/goknox"`)
+	assert.Contains(t, body, "writes a whole Go web app laid out like Laravel")
 }
 
 func TestProjectDetail(t *testing.T) {
@@ -78,6 +80,7 @@ func TestProjectDetail(t *testing.T) {
 		{"postitheka case study", "postitheka", http.StatusOK},
 		{"aegis terra case study", "aegis-terra", http.StatusOK},
 		{"tattoo platform case study", "tattoo-platform", http.StatusOK},
+		{"goknox", "goknox", http.StatusOK},
 		{"unknown slug", "does-not-exist", http.StatusNotFound},
 	}
 	for _, tt := range tests {
@@ -114,6 +117,11 @@ func TestProjectDetail(t *testing.T) {
 			}
 			if tt.slug == "postitheka" {
 				assert.Contains(t, w.Body.String(), "write once, choose the destinations")
+			}
+			if tt.slug == "goknox" {
+				body := w.Body.String()
+				assert.Contains(t, body, `href="https://github.com/FACorreiaa/go-knox"`)
+				assert.Contains(t, body, "Nothing registers itself")
 			}
 			if tt.slug == "aegis-terra" {
 				assert.Contains(t, w.Body.String(), "One map, many sources")
