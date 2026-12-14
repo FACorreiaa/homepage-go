@@ -102,8 +102,8 @@ func TestHomeFeaturedWork(t *testing.T) {
 
 	// Count card roots, not the --flagship modifier which also contains the class name.
 	cards := strings.Count(body, `class="project-feature-card project-showcase-card`)
-	assert.Equal(t, 6, cards, "landing page shows exactly six featured projects")
-	assert.Equal(t, 6, strings.Count(body, "project-showcase-card"))
+	assert.Equal(t, 7, cards, "landing page shows exactly seven featured projects")
+	assert.Equal(t, 7, strings.Count(body, "project-showcase-card"))
 
 	// Uniform 2-col grid: the flagship hero is gone, so no card can outgrow its row.
 	assert.NotContains(t, body, "project-feature-card--flagship")
@@ -116,15 +116,17 @@ func TestHomeFeaturedWork(t *testing.T) {
 	for _, m := range slugs {
 		seen[m[1]] = true
 	}
-	assert.GreaterOrEqual(t, len(seen), 6, "six distinct case-study links, got %v", seen)
+	assert.GreaterOrEqual(t, len(seen), 7, "seven distinct case-study links, got %v", seen)
 	assert.True(t, seen["norviq"], "home featured includes Norviq, got %v", seen)
 	assert.True(t, seen["khepri"], "home featured includes Khepri, got %v", seen)
 	assert.True(t, seen["loci"], "home featured includes Loci, got %v", seen)
 	assert.True(t, seen["luminavault"], "home featured includes LuminaVault, got %v", seen)
+	assert.True(t, seen["aaru"], "home featured includes Aaru, got %v", seen)
 	assert.True(t, seen["aegis-terra"], "home featured includes Aegis Terra, got %v", seen)
 	assert.True(t, seen["tattoo-platform"], "home featured includes Tattoo Platform, got %v", seen)
 	// The live products lead; the two in development follow.
-	assert.Less(t, strings.Index(body, `href="/projects/luminavault"`), strings.Index(body, `href="/projects/aegis-terra"`))
+	assert.Less(t, strings.Index(body, `href="/projects/luminavault"`), strings.Index(body, `href="/projects/aaru"`))
+	assert.Less(t, strings.Index(body, `href="/projects/aaru"`), strings.Index(body, `href="/projects/aegis-terra"`))
 	assert.Less(t, strings.Index(body, `href="/projects/aegis-terra"`), strings.Index(body, `href="/projects/tattoo-platform"`))
 	// The live product link rides on the card, not only on the detail page.
 	assert.Contains(t, body, `href="https://app.luminavault.fyi"`)
