@@ -115,6 +115,7 @@ func TestProjectDetail(t *testing.T) {
 			if tt.slug == "aegis-terra" {
 				assert.Contains(t, w.Body.String(), "One map, many sources")
 				assert.Contains(t, w.Body.String(), "does not replace national emergency services")
+				assert.Contains(t, w.Body.String(), `href="https://aegis.facorreia.com"`)
 			}
 			if tt.slug == "luminavault" {
 				body := w.Body.String()

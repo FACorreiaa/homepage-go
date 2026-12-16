@@ -225,15 +225,16 @@ var allProjects = []model.ProjectItem{
 		Title:        "Aegis Terra",
 		RoleTag:      "Independent",
 		Description:  "A live map of what is happening on Earth right now: earthquakes, wildfires, floods, storms, volcanoes and official weather warnings, gathered from agencies such as USGS, NOAA, GDACS, NASA and MeteoAlarm into one view.",
-		Outcome:      "The web app is in beta, the iPhone and Mac app is in development, and one Go backend feeds both.",
+		Outcome:      "Live at aegis.facorreia.com. The iPhone and Mac app is in development, and one Go backend feeds both.",
 		Tags:         []string{"Go", "PostGIS", "River", "React", "MapLibre", "SwiftUI"},
 		Category:     "Web + iOS + macOS / Hazard map",
 		DisplayGroup: "Web & iOS products",
 		GithubLink:   "Private",
-		HasLiveLink:  false,
+		LiveLink:     "https://aegis.facorreia.com",
+		HasLiveLink:  true,
 		Icon:         "AT",
 		LogoAsset:    "/assets/static/projects/aegis-terra-icon.webp",
-		Status:       "In development",
+		Status:       "Live · Web",
 		Tagline:      "What is happening on Earth right now, and where",
 		Highlights: []string{
 			"Earthquakes to volcanoes, many sources in one live map",
@@ -399,8 +400,8 @@ func detailFor(p model.ProjectItem) model.ProjectDetailData {
 				{Title: "Your places, on your device", Body: "Save a country or draw a region, and the web app alerts you to changes there while it is open. No account, and the list stays in your browser."},
 				{Title: "Ask about the map", Body: "Ask a question in plain words and get an answer drawn from the same records, with links to the events it used."},
 			},
-			TechStack:   []string{"Go", "Echo", "River", "PostgreSQL", "PostGIS", "sqlc", "OpenAPI", "React", "TypeScript", "MapLibre", "SwiftUI", "MapKit", "Cloudflare Workers", "Kubernetes"},
-			BackendNote: "In development. The web app comes first, then iPhone and Mac.",
+			TechStack:   []string{"Go", "Echo", "River", "PostgreSQL", "PostGIS", "sqlc", "OpenAPI", "React", "TypeScript", "MapLibre", "SwiftUI", "MapKit", "Cloudflare Pages", "Kubernetes"},
+			BackendNote: "Live on the web since December 2026; the iPhone and Mac app comes next.",
 		}
 	case "fandemic":
 		return model.ProjectDetailData{
