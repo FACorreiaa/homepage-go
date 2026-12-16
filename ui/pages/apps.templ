@@ -80,7 +80,7 @@ templ appCard(r service.AppMetricsResult) {
 		data-app={ r.App.Slug }
 		data-state={ appState(r) }
 	>
-		<p class="app-card-eyebrow">{ fmt.Sprintf("%s / USERS", upper(r.App.Slug)) }</p>
+		<p class="app-card-eyebrow">{ fmt.Sprintf("%s / %s", upper(r.App.Slug), unit(r.App)) }</p>
 		if r.Users != nil {
 			<p class="app-card-value" data-live="true">{ formatCount(*r.Users) }</p>
 		} else {
@@ -89,7 +89,9 @@ templ appCard(r service.AppMetricsResult) {
 		<h2 class="app-card-name">{ r.App.Name }</h2>
 		<p class="app-card-description">{ r.App.Description }</p>
 		<p class="app-card-status">
-			if r.Users != nil {
+			if r.Users != nil && r.App.Visitors {
+				web visitors, each browser once a day; no address stored
+			} else if r.Users != nil {
 				live from the app's database
 			} else if r.Err == service.ErrNotConfigured {
 				not connected yet
@@ -98,6 +100,15 @@ templ appCard(r service.AppMetricsResult) {
 			}
 		</p>
 	</article>
+}
+
+// unit is what an app's figure counts: accounts, or for an app without
+// them, web visitors over 30 days.
+func unit(a service.AppEntry) string {
+	if a.Visitors {
+		return "VISITORS, 30 DAYS"
+	}
+	return "USERS"
 }
 
 func appState(r service.AppMetricsResult) string {

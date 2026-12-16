@@ -23,6 +23,10 @@ type AppEntry struct {
 	// URL is the app's /internal/metrics endpoint. Empty means the app is not
 	// wired up (not deployed, or no env var set) and it renders as "—".
 	URL string
+	// Visitors marks an app without accounts. Its endpoint's "users" is web
+	// visitors over the last 30 days, each browser counted once a day, so the
+	// card says so and the users total leaves it out.
+	Visitors bool
 }
 
 // AppMetricsResult is one app's user count, or the reason there isn't one.
@@ -111,6 +115,16 @@ func NewAppMetricsService() *AppMetricsService {
 			Slug:        "aaru",
 			Description: "Private-first library for movies, shows, anime and books.",
 			URL:         os.Getenv("AARU_METRICS_URL"),
+		},
+		{
+			// The repo, the API and the env var keep the working name Shield.
+			// It has no accounts: the API counts web visitors without storing
+			// an address (terra-shield ADR 42).
+			Name:        "Aegis Terra",
+			Slug:        "aegis-terra",
+			Description: "Live map of earthquakes, storms, fires, floods, volcanoes and official warnings.",
+			URL:         os.Getenv("SHIELD_METRICS_URL"),
+			Visitors:    true,
 		},
 	}
 	return NewAppMetricsServiceWith(apps, os.Getenv("METRICS_SECRET"), nil)
@@ -246,11 +260,12 @@ func (s *AppMetricsService) fetchOne(ctx context.Context, url string) (int64, er
 	return *payload.Users, nil
 }
 
-// TotalUsers sums the counts that were obtained; unreachable apps add nothing.
+// TotalUsers sums the counts that were obtained; unreachable apps add nothing,
+// and neither do visitor counts, which are not users.
 func TotalUsers(results []AppMetricsResult) int64 {
 	var total int64
 	for _, r := range results {
-		if r.Users != nil {
+		if r.Users != nil && !r.App.Visitors {
 			total += *r.Users
 		}
 	}
