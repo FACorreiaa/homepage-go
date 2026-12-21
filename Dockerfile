@@ -53,7 +53,7 @@ RUN --mount=type=cache,target=/go/pkg/mod \
 
 # Runtime stage:
 # This image stays small and only contains the final app binary.
-FROM alpine:3.20.2
+FROM alpine:3.25.1
 WORKDIR /app
 
 # Install runtime certificates and runtime client tools.
