@@ -52,6 +52,32 @@ type ProjectItem struct {
 	// Demo is the product walkthrough video on the detail page. Like the
 	// gallery it renders only when set.
 	Demo ProjectDemo
+
+	// Connector is the product's remote MCP server. When MCPURL is set, the
+	// detail page shows "Connect your AI assistant" and cards show an MCP chip.
+	Connector ProjectConnector
+}
+
+// ProjectConnector is a live remote MCP server (streamable HTTP, bearer key)
+// that an AI assistant such as Muse can add as a custom connector.
+type ProjectConnector struct {
+	Name     string // connector name the assistant shows, e.g. "Aaru"
+	MCPURL   string // the real endpoint; do not normalise it, each app differs
+	GuideURL string // the product's own public setup page
+}
+
+// Enabled reports whether the product has a connector to advertise.
+func (c ProjectConnector) Enabled() bool { return c.MCPURL != "" }
+
+// MuseMessage is the setup message the products' settings screens hand out,
+// word for word. It never carries a key: the user pastes the key only into
+// the assistant's secure credential prompt.
+func (c ProjectConnector) MuseMessage() string {
+	return "Create a custom connector named " + c.Name +
+		". It is a remote MCP server using streamable HTTP at " + c.MCPURL +
+		`. It needs the header "Authorization: Bearer <key>". ` +
+		"Ask me for the key through your secure credential prompt, not in this chat. " +
+		"Then list its tools to check that it works."
 }
 
 // ProjectDemo is a 16:9 walkthrough video. Video and Poster are asset names

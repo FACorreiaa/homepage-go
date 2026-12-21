@@ -51,6 +51,11 @@ var allProjects = []model.ProjectItem{
 			Poster:  "static/promo/norviq-demo-poster.webp",
 			Caption: "Value a stock, catch its earnings, see winners against losers, and budget with a partner — on iPhone and the web.",
 		},
+		Connector: model.ProjectConnector{
+			Name:     "Norviq",
+			MCPURL:   "https://mcp.norviq.org/mcp",
+			GuideURL: "https://norviq.org/mcp",
+		},
 		GalleryLabel:   "iPhone screenshots",
 		GalleryCaption: "The daily read: what moved, why, and what to do about it — next to the spending that funds it.",
 		Gallery: []model.GalleryShot{
@@ -89,6 +94,11 @@ var allProjects = []model.ProjectItem{
 			Poster:  "static/promo/khepri-demo-poster.webp",
 			Caption: "Your whole day on one line, every set weighed, and a coach that notices the patterns you miss.",
 		},
+		Connector: model.ProjectConnector{
+			Name:     "Khepri",
+			MCPURL:   "https://kheprios.com/mcp",
+			GuideURL: "https://kheprios.com/connect",
+		},
 		GalleryLabel:   "Product screens",
 		GalleryCaption: "One memory across coaching, training, and goals.",
 		Gallery: []model.GalleryShot{
@@ -124,6 +134,11 @@ var allProjects = []model.ProjectItem{
 			Video:   "static/promo/loci-demo.mp4",
 			Poster:  "static/promo/loci-demo-poster.webp",
 			Caption: "Real places day by day, planned with the people you are going with, then walked stop by stop.",
+		},
+		Connector: model.ProjectConnector{
+			Name:     "Loci",
+			MCPURL:   "https://api.lociai.fyi/mcp",
+			GuideURL: "https://lociai.fyi/mcp",
 		},
 		GalleryLabel:   "Product screens",
 		GalleryCaption: "A vibe in, a route of real places out.",
@@ -162,6 +177,11 @@ var allProjects = []model.ProjectItem{
 			Poster:  "static/promo/luminavault-demo-poster.webp",
 			Caption: "Capture anything in one tap, ask across what you saved, and watch it link up into a map of how you think.",
 		},
+		Connector: model.ProjectConnector{
+			Name:     "LuminaVault",
+			MCPURL:   "https://api.luminavault.fyi/v1/mcp",
+			GuideURL: "https://app.luminavault.fyi/connect",
+		},
 	},
 	{
 		Slug:            "aaru",
@@ -191,6 +211,11 @@ var allProjects = []model.ProjectItem{
 			Video:   "static/promo/aaru-demo.mp4",
 			Poster:  "static/promo/aaru-demo-poster.webp",
 			Caption: "Bring your history in, see what matched before anything is added, and undo the whole import if you change your mind.",
+		},
+		Connector: model.ProjectConnector{
+			Name:     "Aaru",
+			MCPURL:   "https://api.aaruapp.com/v1/mcp",
+			GuideURL: "https://aaruapp.com/mcp",
 		},
 	},
 	{

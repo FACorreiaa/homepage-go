@@ -37,6 +37,12 @@ func TestLLMsTxt(t *testing.T) {
 		"kheprios.com",
 		"lociai.fyi",
 		"app.luminavault.fyi",
+		"AI assistant connectors",
+		"- Norviq: https://mcp.norviq.org/mcp (setup guide: https://norviq.org/mcp)",
+		"- Khepri: https://kheprios.com/mcp",
+		"- Loci: https://api.lociai.fyi/mcp",
+		"- LuminaVault: https://api.luminavault.fyi/v1/mcp",
+		"- Aaru: https://api.aaruapp.com/v1/mcp",
 	} {
 		if !strings.Contains(body, want) {
 			t.Fatalf("llms.txt missing %q:\n%s", want, body)

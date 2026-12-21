@@ -90,6 +90,7 @@ templ ProjectFeatureCard(p model.ProjectItem, i int) {
 						if p.Status != "" {
 							<span class="project-status">{ p.Status }</span>
 						}
+						@ProjectMCPChip(p)
 						if p.RoleTag != "" {
 							<span class="text-muted-foreground">{ p.RoleTag }</span>
 						}
@@ -168,9 +169,12 @@ templ ProjectIndexCard(p model.ProjectItem, i int) {
 						<p class="mt-1 text-xs font-medium text-muted-foreground">{ displayGroup(p) }</p>
 					</div>
 				</div>
-				if p.Status != "" {
-					<span class="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">{ p.Status }</span>
-				}
+				<div class="flex flex-col items-end gap-1 font-mono text-[11px] uppercase tracking-wider">
+					if p.Status != "" {
+						<span class="text-muted-foreground">{ p.Status }</span>
+					}
+					@ProjectMCPChip(p)
+				</div>
 			</div>
 			<p class="mt-4 line-clamp-3 text-sm leading-6 text-muted-foreground">{ p.Description }</p>
 			<div class="mt-auto flex items-end justify-between gap-4 pt-5">

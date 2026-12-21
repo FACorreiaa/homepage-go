@@ -1,0 +1,71 @@
+package modules
+
+import "myapp/internal/model"
+
+// ProjectConnector advertises a product's remote MCP server: the message a
+// user sends Muse (or any MCP client) to add it as a custom connector, the
+// three steps, and the product's own setup guide. It renders nothing for a
+// product without a connector. The message never contains a key.
+templ ProjectConnector(p model.ProjectItem) {
+	if p.Connector.Enabled() {
+		<section id="connect" class="mx-auto max-w-7xl px-4 pb-24 md:pb-32" aria-labelledby="connect-title">
+			<div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-border pb-5">
+				<h2 id="connect-title" class="text-2xl font-semibold md:text-3xl">Connect your AI assistant</h2>
+				<p class="font-mono text-xs tracking-[0.16em] text-muted-foreground">Remote MCP</p>
+			</div>
+			<div class="mt-10 grid gap-10 lg:grid-cols-[0.4fr_0.6fr]">
+				<div>
+					<p class="text-base leading-7 text-muted-foreground">
+						{ p.Connector.Name } runs a remote MCP server, so Muse, Claude and other MCP clients can work with your own { p.Connector.Name } data. You create the key in { p.Connector.Name }'s settings and can revoke it at any time.
+					</p>
+					<ol class="mt-8 space-y-5">
+						<li class="flex gap-4">
+							<span class="font-mono text-xs text-muted-foreground">01</span>
+							<span class="text-sm leading-6">Create a key in { p.Connector.Name }'s settings.</span>
+						</li>
+						<li class="flex gap-4">
+							<span class="font-mono text-xs text-muted-foreground">02</span>
+							<span class="text-sm leading-6">Send Muse the message on the right.</span>
+						</li>
+						<li class="flex gap-4">
+							<span class="font-mono text-xs text-muted-foreground">03</span>
+							<span class="text-sm leading-6">Paste the key only into Muse's secure credential prompt, never into a chat.</span>
+						</li>
+					</ol>
+					if p.Connector.GuideURL != "" {
+						<a href={ templ.SafeURL(p.Connector.GuideURL) } target="_blank" rel="noopener noreferrer" class="mt-8 inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-semibold">
+							Full setup guide
+							@UIIcon("external", "h-4 w-4")
+						</a>
+					}
+				</div>
+				<div class="public-card rounded-lg p-6 md:p-8" x-data="{ copied: false }">
+					<div class="flex items-center justify-between gap-4">
+						<p class="font-mono text-xs tracking-[0.12em] text-muted-foreground">Message for Muse</p>
+						<button
+							type="button"
+							class="rounded-full border border-border px-3 py-1 text-xs font-semibold"
+							x-on:click="navigator.clipboard.writeText($refs.museMessage.textContent.trim()).then(() => { copied = true; setTimeout(() => copied = false, 2000) })"
+						>
+							<span x-text="copied ? 'Copied' : 'Copy'">Copy</span>
+						</button>
+					</div>
+					<p x-ref="museMessage" class="mt-5 select-all text-sm leading-7">{ p.Connector.MuseMessage() }</p>
+					<dl class="mt-6 border-t border-border pt-5 text-sm">
+						<dt class="font-mono text-xs tracking-[0.12em] text-muted-foreground">Any other MCP client</dt>
+						<dd class="mt-2 break-all font-mono text-xs leading-6">{ p.Connector.MCPURL }</dd>
+						<dd class="font-mono text-xs leading-6 text-muted-foreground">{ "Authorization: Bearer <key>" }</dd>
+					</dl>
+				</div>
+			</div>
+		</section>
+	}
+}
+
+// ProjectMCPChip is the small marker on a project card for products with a
+// live connector.
+templ ProjectMCPChip(p model.ProjectItem) {
+	if p.Connector.Enabled() {
+		<span class="rounded-full border border-border px-2 py-0.5 text-muted-foreground" title="Connects to AI assistants over MCP">MCP</span>
+	}
+}

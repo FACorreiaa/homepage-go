@@ -63,6 +63,7 @@ templ ProjectLuminavault(p model.ProjectItem) {
 					</div>
 				</div>
 			</section>
+			@modules.ProjectConnector(p)
 			<section class="mx-auto max-w-7xl px-4 pb-32 md:pb-48">
 				<div class="grid grid-flow-dense gap-px overflow-hidden rounded-lg bg-border md:grid-cols-12">
 					for i, f := range []model.DetailFeature{{"Intelligent memory","Save links and notes into a vault Hermes can understand."},{"Spaces for structure","Organize knowledge by project, topic, or area of life."},{"Hermes as your agent","Hermes works with saved context rather than isolated prompts."},{"Privacy and control","LuminaVault is for people who care where their knowledge lives."},{"Capture on web and iPhone","A second brain only works if capture is close at hand."}} {
