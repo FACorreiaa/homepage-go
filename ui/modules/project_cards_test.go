@@ -108,3 +108,11 @@ func TestFeatureCardLabelsMacAppStoreLink(t *testing.T) {
 	assert.Contains(t, body, "Mac App Store")
 	assert.Contains(t, body, "platform=mac")
 }
+
+func TestFeatureCardShowsMCPChipOnlyWithConnector(t *testing.T) {
+	withMCP := renderCard(t, model.ProjectItem{Slug: "loci", Title: "Loci", Connector: model.ProjectConnector{Name: "Loci", MCPURL: "https://api.lociai.fyi/mcp"}})
+	assert.Contains(t, withMCP, `title="Connects to AI assistants over MCP"`)
+
+	without := renderCard(t, model.ProjectItem{Slug: "scanitnow", Title: "ScanItNow"})
+	assert.NotContains(t, without, `title="Connects to AI assistants over MCP"`)
+}

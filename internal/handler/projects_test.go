@@ -163,3 +163,42 @@ func TestNorviqProductPage(t *testing.T) {
 	assert.Contains(t, body, `href="/support/norviq"`)
 	assert.Contains(t, body, `href="`+norviqAppStoreURL+`"`)
 }
+
+// Every live product with an MCP server shows the connector section on its
+// detail page, including the hand-built Norviq and LuminaVault pages, with
+// the exact endpoint and the setup message, and never a key prefix.
+func TestProjectDetailShowsConnector(t *testing.T) {
+	cases := []struct{ slug, name, mcpURL, guideURL string }{
+		{"norviq", "Norviq", "https://mcp.norviq.org/mcp", "https://norviq.org/mcp"},
+		{"khepri", "Khepri", "https://kheprios.com/mcp", "https://kheprios.com/connect"},
+		{"loci", "Loci", "https://api.lociai.fyi/mcp", "https://lociai.fyi/mcp"},
+		{"luminavault", "LuminaVault", "https://api.luminavault.fyi/v1/mcp", "https://app.luminavault.fyi/connect"},
+		{"aaru", "Aaru", "https://api.aaruapp.com/v1/mcp", "https://aaruapp.com/mcp"},
+	}
+	for _, c := range cases {
+		t.Run(c.slug, func(t *testing.T) {
+			r := httptest.NewRequest("GET", "/projects/"+c.slug, nil)
+			r.SetPathValue("slug", c.slug)
+			w := httptest.NewRecorder()
+			handler.ProjectDetail(w, r)
+			assert.Equal(t, http.StatusOK, w.Code)
+			body := w.Body.String()
+			assert.Contains(t, body, "Connect your AI assistant")
+			assert.Contains(t, body, "Create a custom connector named "+c.name+". It is a remote MCP server using streamable HTTP at "+c.mcpURL+".")
+			assert.Contains(t, body, "secure credential prompt")
+			assert.Contains(t, body, `href="`+c.guideURL+`"`)
+			for _, prefix := range []string{"lv_", "nvq_pat_", "nk_", "loci_sk_", "aaru_mcp_"} {
+				assert.NotContains(t, body, prefix, "a setup message must never carry a key")
+			}
+		})
+	}
+}
+
+func TestProjectDetailWithoutConnectorHasNoSection(t *testing.T) {
+	r := httptest.NewRequest("GET", "/projects/scanitnow", nil)
+	r.SetPathValue("slug", "scanitnow")
+	w := httptest.NewRecorder()
+	handler.ProjectDetail(w, r)
+	assert.Equal(t, http.StatusOK, w.Code)
+	assert.NotContains(t, w.Body.String(), "Connect your AI assistant")
+}

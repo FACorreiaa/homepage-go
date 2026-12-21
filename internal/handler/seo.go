@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/xml"
 	"net/http"
+	"strings"
 	"time"
 
 	"myapp/internal/model"
@@ -43,8 +44,29 @@ func LLMsTxt(w http.ResponseWriter, r *http.Request) {
 			"- Proposal: https://facorreia.com/proposal\n" +
 			"- GitHub: https://github.com/FACorreiaa\n" +
 			"- LinkedIn: https://www.linkedin.com/in/fernando-correia-ab018079/\n\n" +
-			"Live products: Norviq (https://norviq.org, https://facorreia.com/projects/norviq), Khepri (https://kheprios.com, https://facorreia.com/projects/khepri), Loci (https://lociai.fyi, https://facorreia.com/projects/loci), LuminaVault (https://app.luminavault.fyi, https://facorreia.com/projects/luminavault), Aaru Media Manager (https://aaruapp.com, https://apps.apple.com/pt/app/aaru-media-manager/id6821299076?l=en-GB, https://facorreia.com/projects/aaru), and client delivery listed on /projects.\n",
+			"Live products: Norviq (https://norviq.org, https://facorreia.com/projects/norviq), Khepri (https://kheprios.com, https://facorreia.com/projects/khepri), Loci (https://lociai.fyi, https://facorreia.com/projects/loci), LuminaVault (https://app.luminavault.fyi, https://facorreia.com/projects/luminavault), Aaru Media Manager (https://aaruapp.com, https://apps.apple.com/pt/app/aaru-media-manager/id6821299076?l=en-GB, https://facorreia.com/projects/aaru), and client delivery listed on /projects.\n" +
+			connectorsLLMs(),
 	))
+}
+
+// connectorsLLMs lists the products' remote MCP servers for AI crawlers,
+// straight from allProjects so it cannot drift from the detail pages.
+func connectorsLLMs() string {
+	var b strings.Builder
+	for _, p := range allProjects {
+		if !p.Connector.Enabled() {
+			continue
+		}
+		if b.Len() == 0 {
+			b.WriteString("\nAI assistant connectors (remote MCP over streamable HTTP, header \"Authorization: Bearer <key>\", key created in each product's settings):\n")
+		}
+		b.WriteString("- " + p.Connector.Name + ": " + p.Connector.MCPURL)
+		if p.Connector.GuideURL != "" {
+			b.WriteString(" (setup guide: " + p.Connector.GuideURL + ")")
+		}
+		b.WriteString("\n")
+	}
+	return b.String()
 }
 
 type sitemapURL struct {
