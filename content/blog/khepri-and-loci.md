@@ -5,9 +5,11 @@ category: Building in Public
 date: "2026-09-07"
 ---
 
+> **Update, December 2026:** Khepri is now [Rumosol](https://rumosol.com) and Loci is now [Lugarly](https://lugarly.com). Same products, new names and logos. The post below keeps the names it was written with.
+
 Two products I have been building in private are now on the public internet.
 
-[Khepri](https://kheprios.com) is an AI coach with one memory. [Loci](https://lociai.fyi) is a travel planner that produces a trip you can keep. Both have case studies on this site: [/projects/khepri](/projects/khepri) and [/projects/loci](/projects/loci).
+[Khepri](https://kheprios.com) is an AI coach with one memory. [Loci](https://lociai.fyi) is a travel planner that produces a trip you can keep. Both have case studies on this site: [/projects/rumosol](/projects/rumosol) and [/projects/lugarly](/projects/lugarly).
 
 ## Khepri: the assistant that does not reset
 

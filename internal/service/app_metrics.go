@@ -85,8 +85,8 @@ func NewAppMetricsService() *AppMetricsService {
 			URL:         os.Getenv("NORVIQ_METRICS_URL"),
 		},
 		{
-			Name:        "Loci",
-			Slug:        "loci",
+			Name:        "Lugarly",
+			Slug:        "lugarly",
 			Description: "AI travel companion that builds itineraries from local context.",
 			URL:         os.Getenv("LOCI_METRICS_URL"),
 		},
@@ -103,10 +103,10 @@ func NewAppMetricsService() *AppMetricsService {
 			URL:         os.Getenv("SKYVISOR_METRICS_URL"),
 		},
 		{
-			// Public brand is Khepri (kheprios.com); the repo and the env var
+			// Public brand is Rumosol (rumosol.com); the repo and the env var
 			// keep the working name North. Either variable configures it.
-			Name:        "Khepri",
-			Slug:        "khepri",
+			Name:        "Rumosol",
+			Slug:        "rumosol",
 			Description: "AI operating system for personal growth: memory, goals, coaching.",
 			URL:         firstEnv("KHEPRI_METRICS_URL", "NORTH_METRICS_URL"),
 		},

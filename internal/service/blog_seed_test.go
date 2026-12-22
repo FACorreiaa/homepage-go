@@ -22,4 +22,7 @@ func TestKhepriAndLociPostParses(t *testing.T) {
 	require.Equal(t, "2026-09-07", fm.Date)
 	require.Contains(t, string(body), "kheprios.com")
 	require.Contains(t, string(body), "lociai.fyi")
+	// Renamed since: the post keeps its text but points at the current names.
+	require.Contains(t, string(body), "https://rumosol.com")
+	require.Contains(t, string(body), "https://lugarly.com")
 }

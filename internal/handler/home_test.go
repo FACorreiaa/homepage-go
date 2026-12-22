@@ -118,8 +118,8 @@ func TestHomeFeaturedWork(t *testing.T) {
 	}
 	assert.GreaterOrEqual(t, len(seen), 7, "seven distinct case-study links, got %v", seen)
 	assert.True(t, seen["norviq"], "home featured includes Norviq, got %v", seen)
-	assert.True(t, seen["khepri"], "home featured includes Khepri, got %v", seen)
-	assert.True(t, seen["loci"], "home featured includes Loci, got %v", seen)
+	assert.True(t, seen["rumosol"], "home featured includes Rumosol, got %v", seen)
+	assert.True(t, seen["lugarly"], "home featured includes Lugarly, got %v", seen)
 	assert.True(t, seen["luminavault"], "home featured includes LuminaVault, got %v", seen)
 	assert.True(t, seen["aaru"], "home featured includes Aaru, got %v", seen)
 	assert.True(t, seen["aegis-terra"], "home featured includes Aegis Terra, got %v", seen)

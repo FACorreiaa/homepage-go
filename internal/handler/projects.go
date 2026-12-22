@@ -68,20 +68,20 @@ var allProjects = []model.ProjectItem{
 		},
 	},
 	{
-		Slug:         "khepri",
-		Title:        "Khepri",
+		Slug:         "rumosol",
+		Title:        "Rumosol",
 		RoleTag:      "Independent",
 		Description:  "One coach with one memory: goals, training, meals, sleep, and check-ins, available on the web, in Telegram, and inside any tool that speaks MCP.",
-		Outcome:      "Live at kheprios.com. Advice is fitted to the life it has been logging, not to the last ten messages.",
+		Outcome:      "Live at rumosol.com. Advice is fitted to the life it has been logging, not to the last ten messages.",
 		Tags:         []string{"Go", "templ", "PostgreSQL", "MCP", "Telegram"},
 		Category:     "Full Stack / AI Coach",
 		DisplayGroup: "Web products",
 		GithubLink:   "Private",
-		LiveLink:     "https://kheprios.com",
+		LiveLink:     "https://rumosol.com",
 		HasLiveLink:  true,
 		Featured:     true,
-		Icon:         "KP",
-		LogoAsset:    "/assets/static/projects/khepri-icon-v2.webp",
+		Icon:         "RS",
+		LogoAsset:    "/assets/static/projects/rumosol-icon.webp",
 		Status:       "Live",
 		Tagline:      "AI operating system for personal growth",
 		Highlights: []string{
@@ -89,40 +89,36 @@ var allProjects = []model.ProjectItem{
 			"Same coach on web, Telegram, and MCP",
 			"BYOK for OpenAI, Anthropic, Gemini, and xAI",
 		},
-		Demo: model.ProjectDemo{
-			Video:   "static/promo/khepri-demo.mp4",
-			Poster:  "static/promo/khepri-demo-poster.webp",
-			Caption: "Your whole day on one line, every set weighed, and a coach that notices the patterns you miss.",
-		},
 		Connector: model.ProjectConnector{
-			Name:     "Khepri",
+			Name: "Rumosol",
+			// Still the pre-rename host: it is the endpoint the product itself hands out.
 			MCPURL:   "https://kheprios.com/mcp",
-			GuideURL: "https://kheprios.com/connect",
+			GuideURL: "https://rumosol.com/connect",
 		},
 		GalleryLabel:   "Product screens",
 		GalleryCaption: "One memory across coaching, training, and goals.",
 		Gallery: []model.GalleryShot{
-			{Src: "/assets/static/projects/khepri/landing.webp", Alt: "Khepri landing: one coach with one memory across web, Telegram, and MCP"},
-			{Src: "/assets/static/projects/khepri/training.webp", Alt: "Khepri training demo: a plan read as anatomy, not a list of names"},
-			{Src: "/assets/static/projects/khepri/features.webp", Alt: "Khepri features: persistent memory, context-aware coaching, and tools"},
-			{Src: "/assets/static/projects/khepri/everywhere.webp", Alt: "Khepri across surfaces: web, Telegram, and MCP sharing one thread"},
+			{Src: "/assets/static/projects/rumosol/landing.webp", Alt: "Rumosol landing: one coach with one memory across web, Telegram, and MCP"},
+			{Src: "/assets/static/projects/rumosol/training.webp", Alt: "Rumosol training demo: a plan read as anatomy, not a list of names"},
+			{Src: "/assets/static/projects/rumosol/features.webp", Alt: "Rumosol features: persistent memory, context-aware coaching, and tools"},
+			{Src: "/assets/static/projects/rumosol/everywhere.webp", Alt: "Rumosol across surfaces: web, Telegram, and MCP sharing one thread"},
 		},
 	},
 	{
-		Slug:         "loci",
-		Title:        "Loci",
+		Slug:         "lugarly",
+		Title:        "Lugarly",
 		RoleTag:      "Independent",
-		Description:  "Describe a city and a mood. Loci streams back an itinerary of real places you can edit, save, compare, and open again when you are standing there.",
-		Outcome:      "Live at lociai.fyi. The plan persists outside the chat, with weather, hours, and a two-city compare for weekend decisions.",
+		Description:  "Describe a city and a mood. Lugarly streams back an itinerary of real places you can edit, save, compare, and open again when you are standing there.",
+		Outcome:      "Live at lugarly.com. The plan persists outside the chat, with weather, hours, and a two-city compare for weekend decisions.",
 		Tags:         []string{"Go", "Connect RPC", "SolidStart", "PostgreSQL", "PostGIS"},
 		Category:     "Full Stack / Travel",
 		DisplayGroup: "Web products",
 		GithubLink:   "Private",
-		LiveLink:     "https://lociai.fyi",
+		LiveLink:     "https://lugarly.com",
 		HasLiveLink:  true,
 		Featured:     true,
-		Icon:         "LC",
-		LogoAsset:    "/assets/static/projects/loci-icon-v2.webp",
+		Icon:         "LG",
+		LogoAsset:    "/assets/static/projects/lugarly-icon.webp",
 		Status:       "Live",
 		Tagline:      "A travel planner that produces a trip you can keep",
 		Highlights: []string{
@@ -130,23 +126,19 @@ var allProjects = []model.ProjectItem{
 			"Two-city compare with weather, logistics, and feasibility",
 			"Remote MCP so Claude can build trips you actually keep",
 		},
-		Demo: model.ProjectDemo{
-			Video:   "static/promo/loci-demo.mp4",
-			Poster:  "static/promo/loci-demo-poster.webp",
-			Caption: "Real places day by day, planned with the people you are going with, then walked stop by stop.",
-		},
 		Connector: model.ProjectConnector{
-			Name:     "Loci",
+			Name: "Lugarly",
+			// Still the pre-rename host: it is the endpoint the product itself hands out.
 			MCPURL:   "https://api.lociai.fyi/mcp",
-			GuideURL: "https://lociai.fyi/mcp",
+			GuideURL: "https://lugarly.com/mcp",
 		},
 		GalleryLabel:   "Product screens",
 		GalleryCaption: "A vibe in, a route of real places out.",
 		Gallery: []model.GalleryShot{
-			{Src: "/assets/static/projects/loci/landing.webp", Alt: "Loci landing: turn a vibe into a route of real places"},
-			{Src: "/assets/static/projects/loci/compare.webp", Alt: "Loci compare: two candidate cities side by side"},
-			{Src: "/assets/static/projects/loci/features.webp", Alt: "Loci features: itineraries, maps, and trip kit export"},
-			{Src: "/assets/static/projects/loci/mcp.webp", Alt: "Loci MCP: a travel planner your AI assistant can actually use"},
+			{Src: "/assets/static/projects/lugarly/landing.webp", Alt: "Lugarly landing: plan a trip in one sentence, then walk it stop by stop"},
+			{Src: "/assets/static/projects/lugarly/compare.webp", Alt: "Lugarly compare: two candidate cities side by side"},
+			{Src: "/assets/static/projects/lugarly/features.webp", Alt: "Lugarly features: itineraries, maps, and trip kit export"},
+			{Src: "/assets/static/projects/lugarly/mcp.webp", Alt: "Lugarly MCP: a travel planner your AI assistant can actually use"},
 		},
 	},
 	{
@@ -395,29 +387,29 @@ func detailFor(p model.ProjectItem) model.ProjectDetailData {
 			TechStack:   []string{"SwiftUI", "SwiftData", "VisionKit", "Swift Charts", "StoreKit 2", "Open Food Facts", "fastlane", "GitHub Actions"},
 			BannerAsset: "/assets/static/projects/scanitnow/banner.avif",
 		}
-	case "khepri":
+	case "rumosol":
 		return model.ProjectDetailData{
 			Project: p,
 			Tagline: "An AI operating system for personal growth: one coach, one memory, still useful in month eight.",
 			LongDesc: []string{
-				"Most assistants reset every session. Khepri keeps a long-running picture of your goals, training, meals, sleep, documents, and check-ins, then coaches from that record instead of the last ten messages.",
+				"Most assistants reset every session. Rumosol keeps a long-running picture of your goals, training, meals, sleep, documents, and check-ins, then coaches from that record instead of the last ten messages.",
 				"The same memory is on the web, in Telegram, and inside any client that speaks MCP. Bring your own OpenAI, Anthropic, Gemini, or xAI key, or let the app fall back to a working floor.",
 			},
 			Features: []model.DetailFeature{
 				{Title: "Persistent memory", Body: "Goals, sessions, check-ins, and offhand remarks stay. An injury mentioned in March still shapes the plan in September."},
-				{Title: "Context-aware coaching", Body: "Before it answers, Khepri assembles active goals, this week's training, documents, calendar, and how you have been sleeping."},
-				{Title: "Everywhere you already are", Body: "Web and Telegram share one thread. Through MCP, Khepri can file a check-in or pull a summary from the agent you already use."},
+				{Title: "Context-aware coaching", Body: "Before it answers, Rumosol assembles active goals, this week's training, documents, calendar, and how you have been sleeping."},
+				{Title: "Everywhere you already are", Body: "Web and Telegram share one thread. Through MCP, Rumosol can file a check-in or pull a summary from the agent you already use."},
 			},
 			TechStack:   []string{"Go", "templ", "HTMX", "Alpine", "PostgreSQL", "MCP", "Telegram", "Docker"},
-			BackendNote: "Live at kheprios.com.",
-			BannerAsset: "/assets/static/projects/khepri/banner.webp",
+			BackendNote: "Live at rumosol.com.",
+			BannerAsset: "/assets/static/projects/rumosol/banner.webp",
 		}
-	case "loci":
+	case "lugarly":
 		return model.ProjectDetailData{
 			Project: p,
 			Tagline: "A travel planner that produces a trip you can keep, not a chat log you lose.",
 			LongDesc: []string{
-				"Tell Loci a city and a mood. It streams back an itinerary of real places with weather, opening context, and a confidence signal on each stop. You edit it, save it, export it, and open it again when you are standing there.",
+				"Tell Lugarly a city and a mood. It streams back an itinerary of real places with weather, opening context, and a confidence signal on each stop. You edit it, save it, export it, and open it again when you are standing there.",
 				"The two-city compare is for weekend decisions. The remote MCP server is for the assistant you already run: Claude can search, save, and build trips against the same product, not a throwaway prompt.",
 			},
 			Features: []model.DetailFeature{
@@ -426,8 +418,8 @@ func detailFor(p model.ProjectItem) model.ProjectDetailData {
 				{Title: "MCP from day one", Body: "A hosted, authenticated remote MCP server so your existing AI client can build and save real itineraries."},
 			},
 			TechStack:   []string{"Go", "Connect RPC", "SolidStart", "PostgreSQL", "PostGIS", "pgvector", "Mapbox", "Stripe"},
-			BackendNote: "Live at lociai.fyi. API on api.lociai.fyi.",
-			BannerAsset: "/assets/static/projects/loci/banner.webp",
+			BackendNote: "Live at lugarly.com. API on api.lugarly.com.",
+			BannerAsset: "/assets/static/projects/lugarly/banner.webp",
 		}
 	case "luminavault":
 		return model.ProjectDetailData{
@@ -570,8 +562,19 @@ func ProjectsList(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
+// renamedProjects maps a product's former slug to its current one, so links
+// and search results from before the December 2026 renames still arrive.
+var renamedProjects = map[string]string{
+	"khepri": "rumosol",
+	"loci":   "lugarly",
+}
+
 func ProjectDetail(w http.ResponseWriter, r *http.Request) {
 	slug := r.PathValue("slug")
+	if current, ok := renamedProjects[slug]; ok {
+		http.Redirect(w, r, "/projects/"+current, http.StatusMovedPermanently)
+		return
+	}
 	p, ok := projectBySlug(slug)
 	if !ok {
 		http.NotFound(w, r)

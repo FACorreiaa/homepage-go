@@ -15,8 +15,8 @@ const (
 	norviqWebsiteURL    = "https://norviq.org"
 	norviqAppStoreURL   = "https://apps.apple.com/pt/app/norviq/id6765849578?l=en-GB"
 	aaruAppStoreURL     = "https://apps.apple.com/pt/app/aaru-media-manager/id6821299076?l=en-GB"
-	khepriWebsiteURL    = "https://kheprios.com"
-	lociWebsiteURL      = "https://lociai.fyi"
+	rumosolWebsiteURL   = "https://rumosol.com"
+	lugarlyWebsiteURL   = "https://lugarly.com"
 	luminaWebsiteURL    = "https://app.luminavault.fyi"
 	luminaTestFlightURL = "https://testflight.apple.com/join/s1qKaww4"
 )
@@ -35,7 +35,7 @@ func TestProjectsList(t *testing.T) {
 	// Uniform grid: no flagship hero, every featured card has the same anatomy.
 	assert.NotContains(t, body, "project-feature-card--flagship")
 	assert.Equal(t, 10, strings.Count(body, `class="project-feature-card project-showcase-card`),
-		"featured list is Norviq, Khepri, Loci, LuminaVault, Aaru, ScanItNow, Aegis Terra, Tattoo Platform, HermesVault, Fandemic")
+		"featured list is Norviq, Rumosol, Lugarly, LuminaVault, Aaru, ScanItNow, Aegis Terra, Tattoo Platform, HermesVault, Fandemic")
 	assert.Contains(t, body, `href="/projects/tattoo-platform"`)
 	assert.Contains(t, body, "Clients, VIP tiers and campaigns for tattoo studios")
 	assert.Contains(t, body, "Know your shopping total before the till")
@@ -51,12 +51,12 @@ func TestProjectsList(t *testing.T) {
 	assert.Contains(t, body, "Private financial command center, web + iPhone")
 	assert.Contains(t, body, `href="/projects/luminavault"`)
 	assert.Contains(t, body, `href="/projects/fandemic"`)
-	assert.Contains(t, body, `href="/projects/khepri"`)
-	assert.Contains(t, body, `href="/projects/loci"`)
-	assert.Contains(t, body, `href="`+khepriWebsiteURL+`"`)
-	assert.Contains(t, body, `href="`+lociWebsiteURL+`"`)
-	assert.Contains(t, body, "kheprios.com")
-	assert.Contains(t, body, "lociai.fyi")
+	assert.Contains(t, body, `href="/projects/rumosol"`)
+	assert.Contains(t, body, `href="/projects/lugarly"`)
+	assert.Contains(t, body, `href="`+rumosolWebsiteURL+`"`)
+	assert.Contains(t, body, `href="`+lugarlyWebsiteURL+`"`)
+	assert.Contains(t, body, "rumosol.com")
+	assert.Contains(t, body, "lugarly.com")
 	assert.Contains(t, body, `href="`+luminaWebsiteURL+`"`)
 	assert.Contains(t, body, `href="`+luminaTestFlightURL+`"`)
 	assert.Contains(t, body, "app.luminavault.fyi")
@@ -73,8 +73,8 @@ func TestProjectDetail(t *testing.T) {
 	}{
 		{"known slug", "norviq", http.StatusOK},
 		{"luminavault branded", "luminavault", http.StatusOK},
-		{"khepri case study", "khepri", http.StatusOK},
-		{"loci case study", "loci", http.StatusOK},
+		{"rumosol case study", "rumosol", http.StatusOK},
+		{"lugarly case study", "lugarly", http.StatusOK},
 		{"aaru case study", "aaru", http.StatusOK},
 		{"scanitnow case study", "scanitnow", http.StatusOK},
 		{"postitheka case study", "postitheka", http.StatusOK},
@@ -94,16 +94,16 @@ func TestProjectDetail(t *testing.T) {
 				assert.Contains(t, w.Body.String(), `href="`+norviqWebsiteURL+`"`)
 				assert.Contains(t, w.Body.String(), `href="`+norviqAppStoreURL+`"`)
 			}
-			if tt.slug == "khepri" {
+			if tt.slug == "rumosol" {
 				body := w.Body.String()
-				assert.Contains(t, body, `href="`+khepriWebsiteURL+`"`)
-				assert.Contains(t, body, "/assets/static/projects/khepri/landing.webp")
+				assert.Contains(t, body, `href="`+rumosolWebsiteURL+`"`)
+				assert.Contains(t, body, "/assets/static/projects/rumosol/landing.webp")
 				assert.Contains(t, body, "one coach, one memory")
 			}
-			if tt.slug == "loci" {
+			if tt.slug == "lugarly" {
 				body := w.Body.String()
-				assert.Contains(t, body, `href="`+lociWebsiteURL+`"`)
-				assert.Contains(t, body, "/assets/static/projects/loci/landing.webp")
+				assert.Contains(t, body, `href="`+lugarlyWebsiteURL+`"`)
+				assert.Contains(t, body, "/assets/static/projects/lugarly/landing.webp")
 				assert.Contains(t, body, "trip you can keep")
 			}
 			if tt.slug == "aaru" {
@@ -170,8 +170,8 @@ func TestNorviqProductPage(t *testing.T) {
 func TestProjectDetailShowsConnector(t *testing.T) {
 	cases := []struct{ slug, name, mcpURL, guideURL string }{
 		{"norviq", "Norviq", "https://mcp.norviq.org/mcp", "https://norviq.org/mcp"},
-		{"khepri", "Khepri", "https://kheprios.com/mcp", "https://kheprios.com/connect"},
-		{"loci", "Loci", "https://api.lociai.fyi/mcp", "https://lociai.fyi/mcp"},
+		{"rumosol", "Rumosol", "https://kheprios.com/mcp", "https://rumosol.com/connect"},
+		{"lugarly", "Lugarly", "https://api.lociai.fyi/mcp", "https://lugarly.com/mcp"},
 		{"luminavault", "LuminaVault", "https://api.luminavault.fyi/v1/mcp", "https://app.luminavault.fyi/connect"},
 		{"aaru", "Aaru", "https://api.aaruapp.com/v1/mcp", "https://aaruapp.com/mcp"},
 	}
@@ -201,4 +201,19 @@ func TestProjectDetailWithoutConnectorHasNoSection(t *testing.T) {
 	handler.ProjectDetail(w, r)
 	assert.Equal(t, http.StatusOK, w.Code)
 	assert.NotContains(t, w.Body.String(), "Connect your AI assistant")
+}
+
+// Khepri became Rumosol and Loci became Lugarly; their old pages were shared
+// and indexed, so they must keep redirecting for good.
+func TestProjectDetailRedirectsRenamedProducts(t *testing.T) {
+	for old, current := range map[string]string{"khepri": "rumosol", "loci": "lugarly"} {
+		t.Run(old, func(t *testing.T) {
+			r := httptest.NewRequest("GET", "/projects/"+old, nil)
+			r.SetPathValue("slug", old)
+			w := httptest.NewRecorder()
+			handler.ProjectDetail(w, r)
+			assert.Equal(t, http.StatusMovedPermanently, w.Code)
+			assert.Equal(t, "/projects/"+current, w.Header().Get("Location"))
+		})
+	}
 }

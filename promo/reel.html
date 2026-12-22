@@ -203,30 +203,30 @@ canvas#bg { position: absolute; inset: 0; }
   <section class="scene product" id="p2" style="--acc: var(--go)" data-kind="browser">
     <div class="p-text">
       <div class="p-index mono"><b>02</b><span class="rule"></span><span>04 · AI coach · Web + Telegram</span></div>
-      <div class="p-head"><div class="p-icon"><img src="../assets/static/projects/khepri-icon-v2.webp"></div><h2 class="p-name kin" data-lines="Khepri"></h2></div>
+      <div class="p-head"><div class="p-icon"><img src="../assets/static/projects/rumosol-icon.webp"></div><h2 class="p-name kin" data-lines="Rumosol"></h2></div>
       <p class="p-tag">One coach. <em>One memory.</em> Still useful in month eight.</p>
       <div class="chips"><span>Go</span><span>templ</span><span>HTMX</span><span>MCP</span><span>Postgres</span></div>
-      <div class="p-live live mono"><i></i>Live · kheprios.com</div>
+      <div class="p-live live mono"><i></i>Live · rumosol.com</div>
     </div>
     <div class="p-visual"><div class="rig">
-      <div class="browser b-back"><div class="bar"><i></i><i></i><i></i></div><div class="view"><img src="../assets/static/projects/khepri/training.webp"></div></div>
-      <div class="browser b-mid"><div class="bar"><i></i><i></i><i></i></div><div class="view"><img src="../assets/static/projects/khepri/everywhere.webp"></div></div>
-      <div class="browser b-front"><div class="bar"><i></i><i></i><i></i><span class="url">kheprios.com</span></div><div class="view"><img src="../assets/static/projects/khepri/landing.webp"><img class="swap" src="../assets/static/projects/khepri/features.webp"></div></div>
+      <div class="browser b-back"><div class="bar"><i></i><i></i><i></i></div><div class="view"><img src="../assets/static/projects/rumosol/training.webp"></div></div>
+      <div class="browser b-mid"><div class="bar"><i></i><i></i><i></i></div><div class="view"><img src="../assets/static/projects/rumosol/everywhere.webp"></div></div>
+      <div class="browser b-front"><div class="bar"><i></i><i></i><i></i><span class="url">rumosol.com</span></div><div class="view"><img src="../assets/static/projects/rumosol/landing.webp"><img class="swap" src="../assets/static/projects/rumosol/features.webp"></div></div>
     </div></div>
   </section>
 
   <section class="scene product" id="p3" style="--acc: var(--trail)" data-kind="browser">
     <div class="p-text">
       <div class="p-index mono"><b>03</b><span class="rule"></span><span>04 · Travel · Web + MCP</span></div>
-      <div class="p-head"><div class="p-icon"><img src="../assets/static/projects/loci-icon-v2.webp"></div><h2 class="p-name kin" data-lines="Loci"></h2></div>
+      <div class="p-head"><div class="p-icon"><img src="../assets/static/projects/lugarly-icon.webp"></div><h2 class="p-name kin" data-lines="Lugarly"></h2></div>
       <p class="p-tag">Describe a city and a mood. Get <em>a trip you can keep.</em></p>
       <div class="chips"><span>Go</span><span>Connect RPC</span><span>PostGIS</span><span>pgvector</span><span>Mapbox</span></div>
-      <div class="p-live live mono"><i></i>Live · lociai.fyi</div>
+      <div class="p-live live mono"><i></i>Live · lugarly.com</div>
     </div>
     <div class="p-visual"><div class="rig">
-      <div class="browser b-back"><div class="bar"><i></i><i></i><i></i></div><div class="view"><img src="../assets/static/projects/loci/mcp.webp"></div></div>
-      <div class="browser b-mid"><div class="bar"><i></i><i></i><i></i></div><div class="view"><img src="../assets/static/projects/loci/landing.webp"></div></div>
-      <div class="browser b-front"><div class="bar"><i></i><i></i><i></i><span class="url">lociai.fyi</span></div><div class="view"><img src="../assets/static/projects/loci/compare.webp"><img class="swap" src="../assets/static/projects/loci/features.webp"></div></div>
+      <div class="browser b-back"><div class="bar"><i></i><i></i><i></i></div><div class="view"><img src="../assets/static/projects/lugarly/mcp.webp"></div></div>
+      <div class="browser b-mid"><div class="bar"><i></i><i></i><i></i></div><div class="view"><img src="../assets/static/projects/lugarly/landing.webp"></div></div>
+      <div class="browser b-front"><div class="bar"><i></i><i></i><i></i><span class="url">lugarly.com</span></div><div class="view"><img src="../assets/static/projects/lugarly/compare.webp"><img class="swap" src="../assets/static/projects/lugarly/features.webp"></div></div>
     </div></div>
   </section>
 
@@ -283,7 +283,7 @@ canvas#bg { position: absolute; inset: 0; }
   <div class="layer" id="blackout"></div>
 </div>
 
-<script src="../assets/static/vendor/gsap/gsap.min.js"></script>
+<script src="node_modules/gsap/dist/gsap.min.js"></script>
 <script>
 const q = new URLSearchParams(location.search);
 const W = +q.get('w') || 1920, H = +q.get('h') || 1080, FPS = 30, DUR = 15;
@@ -312,7 +312,7 @@ for (const p of $$('.p-tag')) {
 
 // The wall: every screenshot on the site, in columns that travel against each other.
 const shots = {
-  w: ['khepri/landing', 'loci/compare', 'khepri/training', 'loci/landing', 'khepri/everywhere', 'loci/mcp', 'khepri/features', 'loci/features'],
+  w: ['rumosol/landing', 'lugarly/compare', 'rumosol/training', 'lugarly/landing', 'rumosol/everywhere', 'lugarly/mcp', 'rumosol/features', 'lugarly/features'],
   t: ['norviq/portfolio', 'norviq/reports', 'norviq/home', 'norviq/expenses', 'norviq/bear_bull', 'norviq/technical_analysis'],
 };
 const rig = $('#wall-rig');

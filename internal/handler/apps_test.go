@@ -35,7 +35,7 @@ func TestAppsPageWithNoService(t *testing.T) {
 func TestAppsPageUnconfiguredRegistry(t *testing.T) {
 	svc := service.NewAppMetricsServiceWith([]service.AppEntry{
 		{Name: "Norviq", Slug: "norviq", Description: "d"},
-		{Name: "Loci", Slug: "loci", Description: "d"},
+		{Name: "Lugarly", Slug: "lugarly", Description: "d"},
 	}, "", nil)
 	h := &handler.AppsHandler{Metrics: svc}
 	w := httptest.NewRecorder()
@@ -45,7 +45,7 @@ func TestAppsPageUnconfiguredRegistry(t *testing.T) {
 	assert.Equal(t, http.StatusOK, w.Code)
 	body := w.Body.String()
 	assert.Contains(t, body, `data-app="norviq"`)
-	assert.Contains(t, body, `data-app="loci"`)
+	assert.Contains(t, body, `data-app="lugarly"`)
 	assert.Equal(t, 2, strings.Count(body, `data-state="unconfigured"`))
 	assert.Contains(t, body, "not connected yet")
 	assert.Contains(t, body, `data-metric="reporting">0<`)
@@ -57,8 +57,8 @@ func TestAppsPagePopulated(t *testing.T) {
 	zero := int64(0)
 	results := []service.AppMetricsResult{
 		{App: service.AppEntry{Name: "Norviq", Slug: "norviq", Description: "Stock plans."}, Users: &n},
-		{App: service.AppEntry{Name: "Loci", Slug: "loci", Description: "Travel."}, Users: &zero},
-		{App: service.AppEntry{Name: "Khepri", Slug: "khepri", Description: "Growth."}, Err: errors.New("status 502")},
+		{App: service.AppEntry{Name: "Lugarly", Slug: "lugarly", Description: "Travel."}, Users: &zero},
+		{App: service.AppEntry{Name: "Rumosol", Slug: "rumosol", Description: "Growth."}, Err: errors.New("status 502")},
 		{App: service.AppEntry{Name: "Seshat", Slug: "seshat", Description: "Lessons."}, Err: service.ErrNotConfigured},
 	}
 
@@ -68,10 +68,10 @@ func TestAppsPagePopulated(t *testing.T) {
 
 	// Thousands are grouped with a space; zero is a real figure, not a dash.
 	assert.Contains(t, body, `data-live="true">12 345<`)
-	assert.Contains(t, body, `data-app="loci" data-state="ok"`)
+	assert.Contains(t, body, `data-app="lugarly" data-state="ok"`)
 	assert.Contains(t, body, `data-live="true">0<`)
 	// A failed fetch and an unconfigured app are told apart on the card.
-	assert.Contains(t, body, `data-app="khepri" data-state="unavailable"`)
+	assert.Contains(t, body, `data-app="rumosol" data-state="unavailable"`)
 	assert.Contains(t, body, "unavailable right now")
 	assert.Contains(t, body, `data-app="seshat" data-state="unconfigured"`)
 	assert.Contains(t, body, "not connected yet")

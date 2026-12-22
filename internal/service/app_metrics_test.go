@@ -186,7 +186,7 @@ func TestFetchAllDoesNotLogUnconfiguredOrHealthyApps(t *testing.T) {
 
 	svc := NewAppMetricsServiceWith([]AppEntry{
 		{Slug: "skyvisor"},
-		{Slug: "loci", URL: healthy.URL},
+		{Slug: "lugarly", URL: healthy.URL},
 	}, "s", nil)
 	svc.FetchAll(context.Background())
 

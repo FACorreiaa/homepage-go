@@ -5,6 +5,8 @@ category: engineering
 date: "2026-09-11"
 ---
 
+> **Update, December 2026:** Khepri is now [Rumosol](https://rumosol.com) and Loci is now [Lugarly](https://lugarly.com). Same products, new names and logos. The post below keeps the names it was written with.
+
 Three things landed today, one per product. The through-line is the same in all of them: stop asking people to type what they already have.
 
 ## Norviq: upload the file, skip the form

@@ -13,7 +13,7 @@ import (
 // lead; Aegis Terra and Tattoo Platform follow as the work in progress. Seven
 // leaves the two-column grid with one card on the last row. Each slug must be
 // Featured in allProjects; a test checks it.
-var homeFeaturedSlugs = []string{"norviq", "khepri", "loci", "luminavault", "aaru", "aegis-terra", "tattoo-platform"}
+var homeFeaturedSlugs = []string{"norviq", "rumosol", "lugarly", "luminavault", "aaru", "aegis-terra", "tattoo-platform"}
 
 type HomeHandler struct {
 	Tracker *service.VisitTracker

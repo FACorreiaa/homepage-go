@@ -5,7 +5,7 @@ The 15-second reel on the home page, as code. `reel.html` is a GSAP timeline;
 ffmpeg, so every render is identical and every frame is editable text.
 
 ```sh
-npm install                       # playwright-core only; uses your installed Chrome
+npm install                       # playwright-core (uses your installed Chrome) and GSAP
 node render.mjs desktop --stills 4,11.7   # PNG stills in out/ for review
 node render.mjs all               # masters in out/ (~10 min)
 ./encode.sh                       # web cuts into ../assets/static/promo/
