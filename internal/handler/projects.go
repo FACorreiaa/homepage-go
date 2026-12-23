@@ -246,20 +246,26 @@ var allProjects = []model.ProjectItem{
 		Title:        "Postitheka",
 		RoleTag:      "Independent",
 		Description:  "Write a post once, with text, photos or video, choose where it goes, and Postitheka publishes it to each destination, with the outcome shown per platform.",
-		Outcome:      "Built end to end and not yet deployed: a Go API that checks every platform's rules before anything is stored, a web composer, and an iPhone app. Discord and LinkedIn publish today; WhatsApp is a hand-off to its own app.",
+		Outcome:      "Live at postitheka.facorreia.com, with an iPhone app in TestFlight testing. Discord publishes today; the other platforms are built and wait on each platform's developer access.",
 		Tags:         []string{"Go", "River", "PostgreSQL", "React", "SwiftUI", "Cloudflare R2"},
 		Category:     "Web & iOS / Cross-posting",
 		DisplayGroup: "Web & iOS products",
 		GithubLink:   "Private",
-		HasLiveLink:  false,
+		LiveLink:     "https://postitheka.facorreia.com",
+		HasLiveLink:  true,
 		Icon:         "PT",
 		LogoAsset:    "/assets/static/projects/postitheka-icon.webp",
-		Status:       "In development",
+		Status:       "Live · Web",
 		Tagline:      "Write once, post to many platforms",
 		Highlights: []string{
 			"Every destination's limits checked before the post is accepted",
 			"Each platform succeeds, retries or fails on its own",
 			"Official APIs only; never posts the same thing twice",
+		},
+		Connector: model.ProjectConnector{
+			Name:     "Postitheka",
+			MCPURL:   "https://postitheka.facorreia.com/v1/mcp",
+			GuideURL: "https://postitheka.facorreia.com/connect/",
 		},
 	},
 	{
@@ -381,7 +387,7 @@ var allProjects = []model.ProjectItem{
 		Status:       "Paused",
 		Tagline:      "Flights, airports and alerts on one live map",
 	},
-	{Slug: "hermesvault-backend", Title: "HermesVault Backend", RoleTag: "Independent", Description: "The self-hosted engine behind HermesVault: a Swift 6 / Hummingbird 2 API whose kb-compile pipeline turns raw Markdown into a queryable knowledge base with pgvector semantic search.", Outcome: "Runs in production as private infrastructure — per-tenant vaults, JWT auth, Docker deploys on a bare VPS.", Tags: []string{"Swift 6", "Hummingbird 2", "Postgres", "pgvector", "Docker"}, Category: "Backend API", DisplayGroup: "Backend systems", GithubLink: "Private", HasLiveLink: false, Icon: "HB", LogoAsset: "/assets/static/projects/hermesvault-icon.webp", Status: "Self-hosted", Tagline: "Swift 6 / Hummingbird API behind HermesVault", Highlights: []string{"kb-compile pipeline: Markdown → queryable knowledge base", "pgvector semantic search, per-tenant vaults, JWT auth", "Docker deploys on a bare VPS"}},
+	{Slug: "hermesvault-backend", Title: "HermesVault Backend", RoleTag: "Independent", Description: "The API behind LuminaVault: a Go service that stores each person's vault, searches it by meaning with pgvector, and works with the Hermes agent, whose kb-compile job turns raw Markdown into a linked wiki.", Outcome: "Runs in production on Kubernetes. It began in Swift and was moved to Go one module at a time, with no change for the apps that use it.", Tags: []string{"Go", "Echo", "PostgreSQL", "pgvector", "Docker"}, Category: "Backend API", DisplayGroup: "Backend systems", GithubLink: "Private", HasLiveLink: false, Icon: "HB", LogoAsset: "/assets/static/projects/hermesvault-icon.webp", Status: "Live, internal", Tagline: "The Go API behind LuminaVault", Highlights: []string{"kb-compile job: raw Markdown into a linked wiki", "pgvector semantic search, per-tenant vaults, JWT auth", "Moved from Swift to Go module by module, while live"}},
 	{Slug: "feeds", Title: "feeds", RoleTag: "Independent", Description: "The news feed service my products share. It polls each RSS, Atom or JSON Feed source once on behalf of all of them, and serves headlines, sources and links, never article text.", Outcome: "Runs in production behind Norviq, LuminaVault, Rumosol and Lugarly, with no API keys and no outside vendor.", Tags: []string{"Go", "RSS", "JSON Feed", "Kubernetes"}, Category: "Backend service", DisplayGroup: "Private infrastructure", GithubLink: "https://github.com/FACorreiaa/FCFeeds", HasLiveLink: false, Icon: "FD", Status: "Live, internal"},
 	{Slug: "hermes", Title: "Hermes", RoleTag: "Independent", Description: "A private gateway and automation hub hosted on a VPS, acting as a central coordinator for AI models, webhooks, and personal services.", Outcome: "Personal infra gateway for model routing, webhooks, and small automations.", Tags: []string{"Docker", "VPS", "Gateway", "Swift", "API"}, Category: "Backend API", DisplayGroup: "Private infrastructure", GithubLink: "Private", HasLiveLink: false, Icon: "HM", Status: "Private infra"},
 	{Slug: "hermesvault-client", Title: "HermesVault Client", RoleTag: "Independent", Description: "Native iOS app with Vision-based OCR, native capture of photos, notes, and HealthKit data.", Outcome: "Capture client for photos, notes, OCR, and personal data ingestion.", Tags: []string{"SwiftUI", "SwiftData", "Vision OCR", "AVFoundation"}, Category: "iOS App", DisplayGroup: "iOS products", GithubLink: "Private", HasLiveLink: false, Icon: "HC", Status: "In development"},
@@ -488,7 +494,7 @@ func detailFor(p model.ProjectItem) model.ProjectDetailData {
 				{Title: "kb-compile engine", Body: "Turns raw notes into a queryable knowledge base with pgvector semantic search."},
 				{Title: "100% yours", Body: "Self-hosted via Docker. Per-tenant vault, JWT auth, BYO LLM key."},
 			},
-			TechStack:   []string{"SwiftUI", "SwiftData", "Vision OCR", "Swift 6", "Hummingbird 2", "PostgreSQL", "pgvector", "Docker"},
+			TechStack:   []string{"SwiftUI", "SwiftData", "Vision OCR", "Go", "Echo", "PostgreSQL", "pgvector", "Docker"},
 			BackendNote: "Live at app.luminavault.fyi. iOS on TestFlight.",
 			BannerAsset: "/assets/static/projects/luminavault-banner.webp",
 		}
@@ -519,10 +525,10 @@ func detailFor(p model.ProjectItem) model.ProjectDetailData {
 			Features: []model.DetailFeature{
 				{Title: "All or nothing at the door", Body: "Every destination's limits, from the platform's own docs, are checked before the post is accepted."},
 				{Title: "Independent after", Body: "One job per platform. Rate limits wait as long as the platform asks; failures can be sent again from Sent."},
-				{Title: "Official APIs only", Body: "No scraping and no automating a platform's app. Discord and LinkedIn publish today."},
+				{Title: "Official APIs only", Body: "No scraping and no automating a platform's app. Discord publishes today; the others follow as each platform grants access."},
 			},
 			TechStack:   []string{"Go", "River", "PostgreSQL", "sqlc", "React", "Vite", "SwiftUI", "Cloudflare R2"},
-			BackendNote: "In development; not deployed yet.",
+			BackendNote: "Live on the web; the iPhone app is in TestFlight testing.",
 		}
 	case "aegis-terra":
 		return model.ProjectDetailData{

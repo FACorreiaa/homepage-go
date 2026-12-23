@@ -43,6 +43,9 @@ func TestLLMsTxt(t *testing.T) {
 		"- Lugarly: https://api.lociai.fyi/mcp",
 		"- LuminaVault: https://api.luminavault.fyi/v1/mcp",
 		"- Aaru: https://api.aaruapp.com/v1/mcp",
+		"- Postitheka: https://postitheka.facorreia.com/v1/mcp",
+		"Aegis Terra (https://aegis.facorreia.com",
+		"Postitheka (https://postitheka.facorreia.com",
 	} {
 		if !strings.Contains(body, want) {
 			t.Fatalf("llms.txt missing %q:\n%s", want, body)

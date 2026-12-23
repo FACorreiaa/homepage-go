@@ -148,7 +148,10 @@ func TestProjectDetail(t *testing.T) {
 				assert.Contains(t, w.Body.String(), "/assets/static/projects/scanitnow/store-01.webp")
 			}
 			if tt.slug == "postitheka" {
-				assert.Contains(t, w.Body.String(), "write once, choose the destinations")
+				body := w.Body.String()
+				assert.Contains(t, body, "write once, choose the destinations")
+				assert.Contains(t, body, `href="https://postitheka.facorreia.com"`)
+				assert.NotContains(t, body, "not deployed")
 			}
 			if tt.slug == "goknox" {
 				body := w.Body.String()
@@ -225,6 +228,7 @@ func TestProjectDetailShowsConnector(t *testing.T) {
 		{"lugarly", "Lugarly", "https://api.lociai.fyi/mcp", "https://lugarly.com/mcp"},
 		{"luminavault", "LuminaVault", "https://api.luminavault.fyi/v1/mcp", "https://app.luminavault.fyi/connect"},
 		{"aaru", "Aaru", "https://api.aaruapp.com/v1/mcp", "https://aaruapp.com/mcp"},
+		{"postitheka", "Postitheka", "https://postitheka.facorreia.com/v1/mcp", "https://postitheka.facorreia.com/connect/"},
 	}
 	for _, c := range cases {
 		t.Run(c.slug, func(t *testing.T) {
@@ -238,7 +242,7 @@ func TestProjectDetailShowsConnector(t *testing.T) {
 			assert.Contains(t, body, "Create a custom connector named "+c.name+". It is a remote MCP server using streamable HTTP at "+c.mcpURL+".")
 			assert.Contains(t, body, "secure credential prompt")
 			assert.Contains(t, body, `href="`+c.guideURL+`"`)
-			for _, prefix := range []string{"lv_", "nvq_pat_", "nk_", "loci_sk_", "aaru_mcp_"} {
+			for _, prefix := range []string{"lv_", "nvq_pat_", "nk_", "loci_sk_", "aaru_mcp_", "pst_mcp_"} {
 				assert.NotContains(t, body, prefix, "a setup message must never carry a key")
 			}
 		})
