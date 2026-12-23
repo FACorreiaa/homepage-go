@@ -88,18 +88,6 @@ func NewAppMetricsService() *AppMetricsService {
 			URL:         os.Getenv("LOCI_METRICS_URL"),
 		},
 		{
-			Name:        "Seshat",
-			Slug:        "seshat",
-			Description: "Interactive Swift lessons with exercises that are compiled and checked.",
-			URL:         os.Getenv("SESHAT_METRICS_URL"),
-		},
-		{
-			Name:        "Skyvisor",
-			Slug:        "skyvisor",
-			Description: "Operational intelligence for aviation professionals.",
-			URL:         os.Getenv("SKYVISOR_METRICS_URL"),
-		},
-		{
 			// Public brand is Rumosol (rumosol.com); the repo and the env var
 			// keep the working name North. Either variable configures it.
 			Name:        "Rumosol",
@@ -114,9 +102,8 @@ func NewAppMetricsService() *AppMetricsService {
 			URL:         os.Getenv("AARU_METRICS_URL"),
 		},
 		{
-			// Working name; the product name is not decided. Its API has no
-			// /internal/metrics endpoint yet, so it reads "not connected yet"
-			// until it does.
+			// Working name; the product name is not decided. Read over its public
+			// address: its pod only admits the ingress.
 			Name:        "Tattoo Platform",
 			Slug:        "tattoo-platform",
 			Description: "Studio software for tattoo artists: clients, VIP tiers, campaigns and guest artists.",
