@@ -129,8 +129,8 @@ func NewAppMetricsService() *AppMetricsService {
 			// The repo, the API and the env var keep the working name Shield.
 			// It has no accounts: the API counts web visitors without storing
 			// an address (terra-shield ADR 42).
-			Name:        "Aegis Terra",
-			Slug:        "aegis-terra",
+			Name:        "Evenwatch",
+			Slug:        "evenwatch",
 			Description: "Live map of earthquakes, storms, fires, floods, volcanoes and official warnings.",
 			URL:         os.Getenv("SHIELD_METRICS_URL"),
 			Visitors:    true,

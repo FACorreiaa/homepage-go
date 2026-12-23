@@ -270,19 +270,19 @@ var allProjects = []model.ProjectItem{
 	},
 	{
 		Slug:         "aegis-terra",
-		Title:        "Aegis Terra",
+		Title:        "Evenwatch",
 		RoleTag:      "Independent",
 		Description:  "A live map of what is happening on Earth right now: earthquakes, wildfires, floods, storms, volcanoes and official weather warnings, gathered from agencies such as USGS, NOAA, GDACS, NASA and MeteoAlarm into one view.",
-		Outcome:      "Live at aegis.facorreia.com. The iPhone and Mac app is in development, and one Go backend feeds both.",
+		Outcome:      "Live at evenwatch.facorreia.com. The iPhone and Mac app is in development, and one Go backend feeds both.",
 		Tags:         []string{"Go", "PostGIS", "River", "React", "MapLibre", "SwiftUI"},
 		Category:     "Web + iOS + macOS / Hazard map",
 		DisplayGroup: "Web & iOS products",
 		GithubLink:   "Private",
-		LiveLink:     "https://aegis.facorreia.com",
+		LiveLink:     "https://evenwatch.facorreia.com",
 		HasLiveLink:  true,
 		Featured:     true,
-		Icon:         "AT",
-		LogoAsset:    "/assets/static/projects/aegis-terra-icon.webp",
+		Icon:         "EW",
+		LogoAsset:    "/assets/static/projects/evenwatch-icon.webp",
 		Status:       "Live · Web",
 		Tagline:      "What is happening on Earth right now, and where",
 		Highlights: []string{
@@ -377,7 +377,7 @@ var allProjects = []model.ProjectItem{
 		Title:        "Skyvisor",
 		RoleTag:      "Independent",
 		Description:  "A flight tracker with a live map, airport boards, saved flights and alerts, where one Go API serves the web app, the mobile clients and AI assistants.",
-		Outcome:      "Built but never launched. Development is paused, and the live flights idea has moved to Aegis Terra.",
+		Outcome:      "Built but never launched. Development is paused, and the live flights idea has moved to Evenwatch.",
 		Tags:         []string{"Go", "templ", "htmx", "MapLibre", "SwiftUI", "MCP"},
 		Category:     "Web & iOS / Aviation",
 		DisplayGroup: "Web & iOS products",
@@ -535,8 +535,8 @@ func detailFor(p model.ProjectItem) model.ProjectDetailData {
 			Project: p,
 			Tagline: "A global natural-hazard map: what is happening on Earth right now, how serious it is, and where.",
 			LongDesc: []string{
-				"Aegis Terra gathers earthquakes, wildfires, floods, storms, volcanoes and official weather warnings from USGS, EMSC, NOAA, the Japan Meteorological Agency, GDACS, NASA and MeteoAlarm, and puts them on one map that updates live.",
-				"Every record shows which source it came from, that source's own severity next to the one Aegis Terra derives, and how fresh it is. It is an information tool, and it does not replace national emergency services.",
+				"Evenwatch gathers earthquakes, wildfires, floods, storms, volcanoes and official weather warnings from USGS, EMSC, NOAA, the Japan Meteorological Agency, GDACS, NASA and MeteoAlarm, and puts them on one map that updates live.",
+				"Every record shows which source it came from, that source's own severity next to the one Evenwatch derives, and how fresh it is. It is an information tool, and it does not replace national emergency services.",
 			},
 			Features: []model.DetailFeature{
 				{Title: "One map, many sources", Body: "Each feed is polled on its own schedule and normalized into one event model, with every event assigned to the countries it touches."},
@@ -606,7 +606,7 @@ func detailFor(p model.ProjectItem) model.ProjectDetailData {
 			Tagline: "A flight tracker: live map, airport boards, saved flights and alerts.",
 			LongDesc: []string{
 				"Skyvisor puts aircraft positions, airport arrivals and departures, and the flights you follow in one place. One Go API holds the product rules, and the web app, the mobile clients and an MCP server all use it.",
-				"It was built but never launched. Development is paused, and the live flights idea has moved to Aegis Terra, the hazard map.",
+				"It was built but never launched. Development is paused, and the live flights idea has moved to Evenwatch, the hazard map.",
 			},
 			Features: []model.DetailFeature{
 				{Title: "Live flight map", Body: "Aircraft on a full-screen map, with the status and progress of the flight you pick."},

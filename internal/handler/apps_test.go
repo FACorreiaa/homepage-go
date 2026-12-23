@@ -89,14 +89,14 @@ func TestAppsPageVisitors(t *testing.T) {
 	v := int64(7)
 	results := []service.AppMetricsResult{
 		{App: service.AppEntry{Name: "Norviq", Slug: "norviq", Description: "Stock plans."}, Users: &n},
-		{App: service.AppEntry{Name: "Aegis Terra", Slug: "aegis-terra", Description: "Hazards.", Visitors: true}, Users: &v},
+		{App: service.AppEntry{Name: "Evenwatch", Slug: "evenwatch", Description: "Hazards.", Visitors: true}, Users: &v},
 	}
 
 	var sb strings.Builder
 	require.NoError(t, pages.Apps(results).Render(context.Background(), &sb))
 	body := sb.String()
 
-	assert.Contains(t, body, "AEGIS-TERRA / VISITORS, 30 DAYS")
+	assert.Contains(t, body, "EVENWATCH / VISITORS, 30 DAYS")
 	assert.Contains(t, body, "NORVIQ / USERS")
 	assert.Contains(t, body, "web visitors, each browser once a day; no address stored")
 	assert.Contains(t, body, `data-metric="reporting">2<`)

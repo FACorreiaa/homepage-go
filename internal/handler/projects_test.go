@@ -40,14 +40,14 @@ func TestProjectsList(t *testing.T) {
 	// Uniform grid: no flagship hero, every featured card has the same anatomy.
 	assert.NotContains(t, body, "project-feature-card--flagship")
 	assert.Equal(t, 10, strings.Count(body, `class="project-feature-card project-showcase-card`),
-		"featured list is Norviq, Rumosol, Lugarly, LuminaVault, Aaru, ScanItNow, Aegis Terra, Tattoo Platform, The Last Light, Fandemic")
+		"featured list is Norviq, Rumosol, Lugarly, LuminaVault, Aaru, ScanItNow, Evenwatch, Tattoo Platform, The Last Light, Fandemic")
 	assert.Contains(t, body, `href="/projects/tattoo-platform"`)
 	assert.Contains(t, body, "Clients, VIP tiers and campaigns for tattoo studios")
 	assert.Contains(t, body, "Know your shopping total before the till")
 	assert.Contains(t, body, `href="/projects/postitheka"`)
 	assert.Contains(t, body, "/assets/static/projects/postitheka-icon.webp")
 	assert.Contains(t, body, `href="/projects/aegis-terra"`)
-	assert.Contains(t, body, "/assets/static/projects/aegis-terra-icon.webp")
+	assert.Contains(t, body, "/assets/static/projects/evenwatch-icon.webp")
 	assert.Contains(t, body, "Highlights")
 	assert.Contains(t, body, "One private shelf for everything you watch and read")
 	assert.Contains(t, body, `href="https://aaruapp.com"`)
@@ -88,7 +88,7 @@ func TestProjectsListFeaturedSet(t *testing.T) {
 	}
 	assert.Equal(t, []string{
 		"Norviq", "Rumosol", "Lugarly", "LuminaVault", "Aaru Media Manager",
-		"ScanItNow", "Aegis Terra", "Tattoo Platform", "The Last Light", "Fandemic",
+		"ScanItNow", "Evenwatch", "Tattoo Platform", "The Last Light", "Fandemic",
 	}, got)
 }
 
@@ -179,7 +179,7 @@ func TestProjectDetail(t *testing.T) {
 			if tt.slug == "aegis-terra" {
 				assert.Contains(t, w.Body.String(), "One map, many sources")
 				assert.Contains(t, w.Body.String(), "does not replace national emergency services")
-				assert.Contains(t, w.Body.String(), `href="https://aegis.facorreia.com"`)
+				assert.Contains(t, w.Body.String(), `href="https://evenwatch.facorreia.com"`)
 				assert.Regexp(t, websiteButton, w.Body.String())
 			}
 			if tt.slug == "tattoo-platform" {
