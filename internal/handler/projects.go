@@ -309,6 +309,28 @@ var allProjects = []model.ProjectItem{
 		},
 	},
 	{
+		Slug:         "the-last-light",
+		Title:        "The Last Light",
+		RoleTag:      "Independent",
+		Description:  "A chapter-based action RPG and platformer, set in a dying world where three civilizations fight over why the light is failing. Built in Godot for iPhone, Mac, Windows and Steam.",
+		Outcome:      "All four chapters can be played from start to finish. The art is being painted now, chapter by chapter, and sound comes next.",
+		Tags:         []string{"Godot 4", "GDScript", "Game design", "iOS", "macOS", "Windows"},
+		Category:     "Game / Action RPG",
+		DisplayGroup: "Games",
+		GithubLink:   "Private",
+		HasLiveLink:  false,
+		Featured:     true,
+		Icon:         "LL",
+		LogoAsset:    "/assets/static/projects/the-last-light-icon.webp",
+		Status:       "In development",
+		Tagline:      "A 2D action RPG about a world losing its light",
+		Highlights: []string{
+			"Four chapters, seven playable leads",
+			"Deterministic simulation at a fixed 60 steps a second",
+			"Replays checked frame by frame against the first version",
+		},
+	},
+	{
 		Slug:         "goknox",
 		Title:        "goknox",
 		RoleTag:      "Independent",
@@ -328,7 +350,39 @@ var allProjects = []model.ProjectItem{
 			"Auth, jobs, workflows, live updates and tests included",
 		},
 	},
-	{Slug: "hermesvault-backend", Title: "HermesVault Backend", RoleTag: "Independent", Description: "The self-hosted engine behind HermesVault: a Swift 6 / Hummingbird 2 API whose kb-compile pipeline turns raw Markdown into a queryable knowledge base with pgvector semantic search.", Outcome: "Runs in production as private infrastructure — per-tenant vaults, JWT auth, Docker deploys on a bare VPS.", Tags: []string{"Swift 6", "Hummingbird 2", "Postgres", "pgvector", "Docker"}, Category: "Backend API", DisplayGroup: "Backend systems", GithubLink: "Private", HasLiveLink: false, Featured: true, Icon: "HB", LogoAsset: "/assets/static/projects/hermesvault-icon.webp", Status: "Self-hosted", Tagline: "Swift 6 / Hummingbird API behind HermesVault", Highlights: []string{"kb-compile pipeline: Markdown → queryable knowledge base", "pgvector semantic search, per-tenant vaults, JWT auth", "Docker deploys on a bare VPS"}},
+	{Slug: "go-utils", Title: "go-utils", RoleTag: "Independent", Description: "A small library of generic Go helpers: retry backoff, ISO 8601 durations, pointers, slices, strings and validation.", Outcome: "Shared by this site and by the Rumosol and Lugarly backends, so each helper is written and tested once.", Tags: []string{"Go", "Generics", "Library"}, Category: "Developer tool / Go library", DisplayGroup: "Developer tools", GithubLink: "https://github.com/FACorreiaa/go-utils", HasLiveLink: false, Icon: "GU", Status: "Public library"},
+	{
+		Slug:         "seshat",
+		Title:        "Seshat",
+		RoleTag:      "Independent",
+		Description:  "Short Swift and SwiftUI lessons, each with an exercise you write, run and have checked in the browser. No Xcode and nothing to install.",
+		Outcome:      "The lessons, the exercise checker and accounts are built. It is not deployed yet.",
+		Tags:         []string{"Go", "templ", "htmx", "Swift", "WebAssembly", "PostgreSQL"},
+		Category:     "Web / Learning",
+		DisplayGroup: "Web products",
+		GithubLink:   "Private",
+		HasLiveLink:  false,
+		Icon:         "SH",
+		Status:       "Built, not deployed",
+		Tagline:      "Learn Swift by writing it in the browser",
+	},
+	{
+		Slug:         "skyvisor",
+		Title:        "Skyvisor",
+		RoleTag:      "Independent",
+		Description:  "A flight tracker with a live map, airport boards, saved flights and alerts, where one Go API serves the web app, the mobile clients and AI assistants.",
+		Outcome:      "Built but never launched. Development is paused, and its live flights idea now lives in Aegis Terra.",
+		Tags:         []string{"Go", "templ", "htmx", "MapLibre", "SwiftUI", "MCP"},
+		Category:     "Web & iOS / Aviation",
+		DisplayGroup: "Web & iOS products",
+		GithubLink:   "Private",
+		HasLiveLink:  false,
+		Icon:         "SV",
+		Status:       "Paused",
+		Tagline:      "Flights, airports and alerts on one live map",
+	},
+	{Slug: "hermesvault-backend", Title: "HermesVault Backend", RoleTag: "Independent", Description: "The self-hosted engine behind HermesVault: a Swift 6 / Hummingbird 2 API whose kb-compile pipeline turns raw Markdown into a queryable knowledge base with pgvector semantic search.", Outcome: "Runs in production as private infrastructure — per-tenant vaults, JWT auth, Docker deploys on a bare VPS.", Tags: []string{"Swift 6", "Hummingbird 2", "Postgres", "pgvector", "Docker"}, Category: "Backend API", DisplayGroup: "Backend systems", GithubLink: "Private", HasLiveLink: false, Icon: "HB", LogoAsset: "/assets/static/projects/hermesvault-icon.webp", Status: "Self-hosted", Tagline: "Swift 6 / Hummingbird API behind HermesVault", Highlights: []string{"kb-compile pipeline: Markdown → queryable knowledge base", "pgvector semantic search, per-tenant vaults, JWT auth", "Docker deploys on a bare VPS"}},
+	{Slug: "feeds", Title: "feeds", RoleTag: "Independent", Description: "The news feed service my products share. It polls each RSS, Atom or JSON Feed source once on behalf of all of them, and serves headlines, sources and links, never article text.", Outcome: "Runs in production behind Norviq, LuminaVault, Rumosol and Lugarly, with no API keys and no outside vendor.", Tags: []string{"Go", "RSS", "JSON Feed", "Kubernetes"}, Category: "Backend service", DisplayGroup: "Private infrastructure", GithubLink: "https://github.com/FACorreiaa/FCFeeds", HasLiveLink: false, Icon: "FD", Status: "Live, internal"},
 	{Slug: "hermes", Title: "Hermes", RoleTag: "Independent", Description: "A private gateway and automation hub hosted on a VPS, acting as a central coordinator for AI models, webhooks, and personal services.", Outcome: "Personal infra gateway for model routing, webhooks, and small automations.", Tags: []string{"Docker", "VPS", "Gateway", "Swift", "API"}, Category: "Backend API", DisplayGroup: "Private infrastructure", GithubLink: "Private", HasLiveLink: false, Icon: "HM", Status: "Private infra"},
 	{Slug: "hermesvault-client", Title: "HermesVault Client", RoleTag: "Independent", Description: "Native iOS app with Vision-based OCR, native capture of photos, notes, and HealthKit data.", Outcome: "Capture client for photos, notes, OCR, and personal data ingestion.", Tags: []string{"SwiftUI", "SwiftData", "Vision OCR", "AVFoundation"}, Category: "iOS App", DisplayGroup: "iOS products", GithubLink: "Private", HasLiveLink: false, Icon: "HC", Status: "In development"},
 	{Slug: "hermes-integrations", Title: "Hermes Integrations", RoleTag: "Independent", Description: "Messaging integrations for Hermes: Discord, Slack, and Telegram bots for remote commands and instant knowledge capture.", Outcome: "Chat-based capture and command surfaces for personal services.", Tags: []string{"Swift", "Discord API", "Slack API", "Telegram Bot API", "Webhooks"}, Category: "Integrations / Services", DisplayGroup: "Private infrastructure", GithubLink: "Private", HasLiveLink: false, Icon: "HI", Status: "Private infra", ScreenshotAsset: "/assets/static/projects/hermes-integrations-logs.webp", ScreenshotAlt: "Hermes agent log stream showing cron scheduler jobs delivering to Telegram and plugin discovery registering 54 providers"},
@@ -507,6 +561,54 @@ func detailFor(p model.ProjectItem) model.ProjectDetailData {
 			},
 			TechStack:   []string{"Go", "Echo", "OpenAPI", "sqlc", "PostgreSQL", "Row-level security", "River", "React", "TanStack Router", "Paraglide", "React Aria", "Kubernetes"},
 			BackendNote: "In development, ahead of a pilot with one studio.",
+		}
+	case "the-last-light":
+		return model.ProjectDetailData{
+			Project: p,
+			Tagline: "A chapter-based action RPG and platformer about a world that is slowly losing its light.",
+			LongDesc: []string{
+				"Real magic and advanced machines exist side by side, the sun is weakening, and nobody knows why. Three civilizations each have their own answer, and each has built a weapon to defend it. You play through that conflict chapter by chapter, with seven different leads.",
+				"The game began in Swift and SpriteKit and now continues in Godot, for iPhone, Mac, Windows and Steam. All four chapters can be finished today. The rooms, heroes and enemies are being painted one chapter at a time, and sound follows.",
+			},
+			Features: []model.DetailFeature{
+				{Title: "Four chapters, seven leads", Body: "Each lead has their own way of fighting and their own lines in the story."},
+				{Title: "The same result every time", Body: "The game logic runs at a fixed 60 steps a second and is separate from the drawing, so a recorded run always plays back the same way."},
+				{Title: "Checked against the original", Body: "Recorded runs from the Swift version replay in the Godot version, and the two are compared frame by frame."},
+			},
+			TechStack:   []string{"Godot 4", "GDScript", "Swift", "SpriteKit"},
+			BackendNote: "In development; not released yet.",
+		}
+	case "seshat":
+		return model.ProjectDetailData{
+			Project: p,
+			Tagline: "Learn Swift and SwiftUI in short lessons, writing and running real code in the browser.",
+			LongDesc: []string{
+				"Each lesson explains one idea, then gives you an exercise to solve on the same page. The lessons run from variables and optionals to actors and task groups.",
+				"The server compiles your Swift to WebAssembly and sends the program back to run inside your browser's own sandbox. The server never runs a learner's code.",
+			},
+			Features: []model.DetailFeature{
+				{Title: "Swift that runs in the browser", Body: "Real Swift, compiled on the server and run on your machine. There is no toolchain to install."},
+				{Title: "Checked answers", Body: "Every submission is compiled and tested against the exercise, so you know whether it works."},
+				{Title: "From your own editor", Body: "The lessons and the checker are also available over MCP, so you can work through the course from an AI coding tool."},
+			},
+			TechStack:   []string{"Go", "templ", "htmx", "Alpine", "Tailwind", "PostgreSQL", "Swift", "WebAssembly"},
+			BackendNote: "Built and tested; not deployed yet.",
+		}
+	case "skyvisor":
+		return model.ProjectDetailData{
+			Project: p,
+			Tagline: "A flight tracker: live map, airport boards, saved flights and alerts.",
+			LongDesc: []string{
+				"Skyvisor puts aircraft positions, airport arrivals and departures, and the flights you follow in one place. One Go API holds the product rules, and the web app, the mobile clients and an MCP server all use it.",
+				"It was built but never launched. Development is paused: live flights moved to Aegis Terra, where they sit on the same map as natural hazards.",
+			},
+			Features: []model.DetailFeature{
+				{Title: "Live flight map", Body: "Aircraft on a full-screen map, with the status and progress of the flight you pick."},
+				{Title: "Airport boards", Body: "Arrivals and departures for an airport, with delays."},
+				{Title: "One API, every client", Body: "Web, mobile and AI assistants read the same data under the same rules."},
+			},
+			TechStack:   []string{"Go", "templ", "htmx", "Alpine", "MapLibre", "PostgreSQL", "SwiftUI", "OpenAPI", "MCP"},
+			BackendNote: "Development is paused.",
 		}
 	case "fandemic":
 		return model.ProjectDetailData{
