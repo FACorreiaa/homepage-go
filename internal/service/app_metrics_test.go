@@ -131,7 +131,7 @@ func TestFetchAllCachesWithinTTL(t *testing.T) {
 	svc.FetchAll(context.Background())
 	assert.EqualValues(t, 1, atomic.LoadInt32(&hits), "second call within TTL must be served from cache")
 
-	svc.SetTTL(0)
+	svc.ttl = 0
 	svc.FetchAll(context.Background())
 	svc.FetchAll(context.Background())
 	assert.EqualValues(t, 3, atomic.LoadInt32(&hits), "TTL 0 disables the cache")
@@ -140,17 +140,6 @@ func TestFetchAllCachesWithinTTL(t *testing.T) {
 func TestNilServiceIsEmptyBoard(t *testing.T) {
 	var svc *AppMetricsService
 	assert.Nil(t, svc.FetchAll(context.Background()))
-	assert.Nil(t, svc.Apps())
-}
-
-func TestAppsReturnsRegistryUnknown(t *testing.T) {
-	svc := NewAppMetricsServiceWith([]AppEntry{{Slug: "a"}, {Slug: "b"}}, "", nil)
-	rows := svc.Apps()
-	require.Len(t, rows, 2)
-	for _, r := range rows {
-		assert.Nil(t, r.Users)
-		assert.ErrorIs(t, r.Err, ErrNotConfigured)
-	}
 }
 
 // captureLogs points the default slog logger at a buffer for one test.
@@ -198,13 +187,13 @@ func TestFetchAllDoesNotLogUnconfiguredOrHealthyApps(t *testing.T) {
 func TestRegistryTattooPlatformUnconfigured(t *testing.T) {
 	t.Setenv("TATTOO_METRICS_URL", "")
 	var found bool
-	for _, r := range NewAppMetricsService().Apps() {
-		if r.App.Slug != "tattoo-platform" {
+	for _, app := range NewAppMetricsService().apps {
+		if app.Slug != "tattoo-platform" {
 			continue
 		}
 		found = true
-		assert.False(t, r.App.Visitors)
-		require.ErrorIs(t, r.Err, ErrNotConfigured)
+		assert.False(t, app.Visitors)
+		assert.Empty(t, app.URL)
 	}
 	assert.True(t, found, "tattoo-platform is on the /apps board")
 }

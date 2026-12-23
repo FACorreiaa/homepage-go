@@ -5,7 +5,6 @@ package model
 // /terms/{app} — the App Store and Play listings link to them, so a slug must
 // never change once published.
 type LegalDocument struct {
-	App         string // product slug, e.g. "norviq"
 	AppName     string // display name, e.g. "Norviq"
 	Kind        string // "privacy" | "terms"
 	Title       string
@@ -27,7 +26,6 @@ type LegalApp struct {
 	SupportEmail string
 	PrivacyEmail string
 	WebsiteURL   string
-	AppStoreURL  string
 	// Support page copy, per app (the page used to hardcode Norviq's account wording).
 	SupportIntro  string
 	DeleteHeading string
@@ -54,13 +52,12 @@ func norviqLegal() LegalApp {
 		SupportEmail:  support,
 		PrivacyEmail:  privacy,
 		WebsiteURL:    "https://norviq.org",
-		AppStoreURL:   "https://apps.apple.com/app/money-manager-norviq/id6765849578",
 		SupportIntro:  "Email is the fastest route. Include the email address on your account and, for billing questions, the platform you subscribed on (App Store or web).",
 		DeleteHeading: "Delete your account",
 		DeleteBody:    "Open Settings in the app or at norviq.org, choose Account, then Delete account. Connected brokerage and bank links are revoked and your data is removed; backups clear within 30 days. You can also email the privacy address above.",
 	}
 	app.Terms = LegalDocument{
-		App: "norviq", AppName: "Norviq", Kind: "terms",
+		AppName: "Norviq", Kind: "terms",
 		Title:       "Norviq Terms of Use",
 		LastUpdated: "2 September 2026",
 		Intro:       "These Terms govern your use of Norviq (the \"App\") on iPhone and at norviq.org, operated by " + operator + ". By creating an account, downloading, or using the App you agree to them.",
@@ -100,7 +97,7 @@ func norviqLegal() LegalApp {
 		},
 	}
 	app.Privacy = LegalDocument{
-		App: "norviq", AppName: "Norviq", Kind: "privacy",
+		AppName: "Norviq", Kind: "privacy",
 		Title:       "Norviq Privacy Policy",
 		LastUpdated: "2 September 2026",
 		Intro:       "Norviq is a private financial planning tool operated by " + operator + ". This policy explains what data is processed, why, who helps us process it, and the controls you have.",

@@ -39,9 +39,6 @@ type AppMetricsResult struct {
 	Err   error
 }
 
-// Reachable reports whether a count was actually obtained.
-func (r AppMetricsResult) Reachable() bool { return r.Users != nil }
-
 // ErrNotConfigured is the Err on a result whose app has no metrics URL.
 var ErrNotConfigured = errors.New("metrics endpoint not configured")
 
@@ -161,27 +158,6 @@ func NewAppMetricsServiceWith(apps []AppEntry, secret string, client *http.Clien
 		client: client,
 		ttl:    appMetricsTTL,
 	}
-}
-
-// SetTTL overrides the cache lifetime. Zero disables caching.
-func (s *AppMetricsService) SetTTL(ttl time.Duration) {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	s.ttl = ttl
-	s.cached = nil
-}
-
-// Apps returns the registry with every count unknown. It is what a nil
-// service renders, so the page has a shape even before anything is wired up.
-func (s *AppMetricsService) Apps() []AppMetricsResult {
-	if s == nil {
-		return nil
-	}
-	out := make([]AppMetricsResult, len(s.apps))
-	for i, app := range s.apps {
-		out[i] = AppMetricsResult{App: app, Err: ErrNotConfigured}
-	}
-	return out
 }
 
 // FetchAll returns every app's count, fetching in parallel when the cache is

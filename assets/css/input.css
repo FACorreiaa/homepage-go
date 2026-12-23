@@ -35,29 +35,14 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-border: var(--border);
-  --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
 }
 
 :root {
@@ -65,34 +50,18 @@
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
   --primary: oklch(0.205 0 0);
   --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
   --muted-foreground: oklch(0.556 0 0);
   --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
 
   /* Telemetry. The only saturated colours on the site: --signal marks a
      visitor who is here now, --trail marks one who was here today. */
   --signal: oklch(0.62 0.15 152);
-  --signal-dim: oklch(0.72 0.09 152);
   --trail: oklch(0.66 0.12 72);
 
   /* Go's brand cyan, for the "you're hiring" panel rule on the home page. A
@@ -105,32 +74,16 @@
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
   --primary: oklch(0.922 0 0);
   --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.269 0 0);
   --muted-foreground: oklch(0.708 0 0);
   --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.556 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
 
   --signal: oklch(0.78 0.17 152);
-  --signal-dim: oklch(0.62 0.11 152);
   --trail: oklch(0.72 0.13 72);
   --go: oklch(0.76 0.13 217);
 }
@@ -302,20 +255,6 @@
     pointer-events: none;
   }
 
-  .section-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    border: 1px solid color-mix(in oklab, var(--border) 90%, transparent);
-    border-radius: 9999px;
-    padding: 0.4rem 0.85rem;
-    background: color-mix(in oklab, var(--card) 80%, transparent);
-    color: color-mix(in oklab, var(--foreground) 72%, transparent);
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.01em;
-  }
-
   .project-tag-pill {
     display: inline-flex;
     align-items: center;
@@ -328,12 +267,6 @@
     font-size: 0.75rem;
     font-weight: 500;
     line-height: 1;
-  }
-
-  .project-tag-pill--emphasis {
-    background: color-mix(in oklab, var(--foreground) 6%, transparent);
-    color: color-mix(in oklab, var(--foreground) 82%, transparent);
-    font-weight: 600;
   }
 
   .project-meta-chip {
@@ -460,14 +393,6 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
   }
 
-  .project-index {
-    font-family: var(--font-mono);
-    font-size: clamp(2.75rem, 4vw, 4.5rem);
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-    color: color-mix(in oklab, var(--foreground) 14%, transparent);
-  }
-
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .project-feature-card:hover,
     .project-showcase-card:hover {
@@ -529,24 +454,6 @@
   .brand-mark--invert {
     background: var(--background);
     color: var(--foreground);
-  }
-
-  .status-dot {
-    position: relative;
-    display: inline-block;
-    height: 0.5rem;
-    width: 0.5rem;
-    border-radius: 9999px;
-    background: oklch(0.72 0.17 150);
-  }
-
-  .status-dot::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 9999px;
-    background: oklch(0.72 0.17 150);
-    animation: status-pulse 2.2s ease-out infinite;
   }
 
   .public-image-wrap {
@@ -933,24 +840,9 @@
   }
 }
 
-@keyframes status-pulse {
-  from {
-    transform: scale(1);
-    opacity: 0.7;
-  }
-  to {
-    transform: scale(2.6);
-    opacity: 0;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .status-dot::before {
-    animation: none;
   }
 
   /* The ticker still reads as a list of words standing still. */

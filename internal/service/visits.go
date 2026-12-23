@@ -27,7 +27,6 @@ import (
 const (
 	statsWindow    = "-24 hours"
 	liveWindow     = 5 * time.Minute
-	ringCapacity   = 200
 	maxSubscribers = 100
 	snapshotTTL    = 15 * time.Second
 )
@@ -91,7 +90,6 @@ type VisitTracker struct {
 	servingFrom string
 
 	mu       sync.RWMutex
-	ring     []VisitPing
 	live     map[string]time.Time
 	subs     map[chan VisitPing]struct{}
 	geoMem   map[string]geoResult
@@ -114,7 +112,6 @@ func NewVisitTracker(q *db.Queries) *VisitTracker {
 		salt:        resolveVisitSalt(),
 		started:     time.Now(),
 		servingFrom: getEnvOr("SERVING_REGION", "EU"),
-		ring:        make([]VisitPing, 0, ringCapacity),
 		live:        map[string]time.Time{},
 		subs:        map[chan VisitPing]struct{}{},
 		geoMem:      map[string]geoResult{},
@@ -289,7 +286,6 @@ func (t *VisitTracker) resolveAndStore(ip net.IP, hash, path string) {
 		Path:        path,
 		At:          time.Now().UTC(),
 	}
-	t.push(ping)
 	t.broadcast(ping)
 }
 
@@ -515,35 +511,6 @@ func snippet(body []byte) string {
 		return text[:limit] + "…"
 	}
 	return text
-}
-
-func (t *VisitTracker) push(ping VisitPing) {
-	t.mu.Lock()
-	defer t.mu.Unlock()
-	if len(t.ring) < ringCapacity {
-		t.ring = append(t.ring, ping)
-		return
-	}
-	copy(t.ring, t.ring[1:])
-	t.ring[ringCapacity-1] = ping
-}
-
-// Recent returns the newest pings held in memory, newest first.
-func (t *VisitTracker) Recent(n int) []VisitPing {
-	if t == nil {
-		return nil
-	}
-	t.mu.RLock()
-	defer t.mu.RUnlock()
-
-	if n > len(t.ring) {
-		n = len(t.ring)
-	}
-	out := make([]VisitPing, 0, n)
-	for i := len(t.ring) - 1; i >= len(t.ring)-n; i-- {
-		out = append(out, t.ring[i])
-	}
-	return out
 }
 
 // Subscribe returns a channel of live pings and a function to unsubscribe.

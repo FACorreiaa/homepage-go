@@ -35,14 +35,12 @@ type ProjectItem struct {
 	// most three and omits the block entirely when the slice is empty.
 	Highlights []string
 
-	// Proof slots: templates render these only when populated.
-	Metrics         []ProjectMetric
-	Testimonial     Testimonial
+	// Proof slot: templates render the screenshot only when it is set.
 	ScreenshotAsset string
 	ScreenshotAlt   string
 
 	// Gallery is the case-study strip on a project's detail page: a row of
-	// shots under one label and one caption. Like the other proof slots it
+	// shots under one label and one caption. Like the screenshot it
 	// stays empty until real images exist, and the whole section is absent
 	// when it is — never an empty frame standing in for one.
 	Gallery        []GalleryShot
@@ -94,19 +92,7 @@ type GalleryShot struct {
 	Alt string
 }
 
-type ProjectMetric struct {
-	Value string // e.g. "38ms"
-	Label string // e.g. "p95 API latency"
-}
-
-type Testimonial struct {
-	Quote  string
-	Author string
-	Role   string // e.g. "Founder, Fandemic"
-}
-
 type TrustItem struct {
-	Icon  string
 	Value string
 	Label string
 }

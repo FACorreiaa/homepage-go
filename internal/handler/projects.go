@@ -8,17 +8,14 @@ import (
 )
 
 var trustItems = []model.TrustItem{
-	{Icon: "GL", Value: "4+", Label: "Countries"},
-	{Icon: "PR", Value: "15+", Label: "Projects Delivered"},
-	{Icon: "YR", Value: "10+", Label: "Years Experience"},
-	{Icon: "TK", Value: "10+", Label: "Technologies"},
+	{Value: "4+", Label: "Countries"},
+	{Value: "15+", Label: "Projects Delivered"},
+	{Value: "10+", Label: "Years Experience"},
+	{Value: "10+", Label: "Technologies"},
 }
 
-// Proof slots (Metrics, Testimonial, ScreenshotAsset) are intentionally empty
-// until real data exists — never fabricate numbers, quotes, or screenshots.
-// Populate like:
-//
-//	Metrics: []model.ProjectMetric{{Value: "38ms", Label: "p95 API latency"}},
+// ScreenshotAsset stays empty until a real screenshot exists — never fabricate
+// numbers, quotes, or screenshots.
 //
 // Featured is the hosted-work gallery. Flip Featured to true when a product
 // should sit in that first section (live public products first).

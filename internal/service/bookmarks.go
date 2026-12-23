@@ -4,7 +4,6 @@ import (
 	"hash/fnv"
 	"io/fs"
 	"math"
-	"path/filepath"
 	"regexp"
 	"sort"
 	"strings"
@@ -44,16 +43,6 @@ func (f VaultFile) ReadMinutes() int {
 	return m
 }
 
-type SidebarItem struct {
-	Slug string
-	Name string
-}
-
-type SidebarCategory struct {
-	Name  string
-	Items []SidebarItem
-}
-
 type CategoryCount struct {
 	Name  string
 	Count int
@@ -74,7 +63,6 @@ type GraphNode struct {
 	FZ float64 `json:"fz"`
 	// Heat is recency in [0,1]: 1 = touched today, decaying over months.
 	Heat float64 `json:"heat"`
-	Deg  int     `json:"-"`
 }
 
 type GraphLink struct {
@@ -90,7 +78,6 @@ type GraphData struct {
 type BookmarkIndex struct {
 	Files     []VaultFile // sorted by Date desc
 	BySlug    map[string]*VaultFile
-	Sidebar   []SidebarCategory
 	GraphData GraphData
 	BuiltAt   time.Time
 }
@@ -374,18 +361,6 @@ func BuildBookmarkIndex(vaultFS fs.FS) BookmarkIndex {
 		bySlug[files[i].Slug] = &files[i]
 	}
 
-	// Sidebar (alphabetical categories and items)
-	grouped := map[string][]SidebarItem{}
-	for _, f := range files {
-		grouped[f.Category] = append(grouped[f.Category], SidebarItem{Slug: f.Slug, Name: f.Name})
-	}
-	sidebar := make([]SidebarCategory, 0, len(grouped))
-	for cat, items := range grouped {
-		sort.Slice(items, func(i, j int) bool { return items[i].Name < items[j].Name })
-		sidebar = append(sidebar, SidebarCategory{Name: cat, Items: items})
-	}
-	sort.Slice(sidebar, func(i, j int) bool { return sidebar[i].Name < sidebar[j].Name })
-
 	// Graph: category hubs on a fibonacci sphere, notes clustered around
 	// their hub with hash-deterministic offsets. Node size encodes note
 	// length + connectivity; heat encodes recency.
@@ -451,7 +426,7 @@ func BuildBookmarkIndex(vaultFS fs.FS) BookmarkIndex {
 		nodes = append(nodes, GraphNode{
 			ID: f.Slug, Name: f.Name, Val: val, Group: grp, Category: f.Category,
 			FX: hub[0] + ox*spread, FY: hub[1] + oy*spread, FZ: hub[2] + oz*spread,
-			Heat: heat, Deg: degree[f.Slug],
+			Heat: heat,
 		})
 		nodeIDs[f.Slug] = true
 		links = append(links, GraphLink{Source: f.Slug, Target: "hub-" + slugify(f.Category)})
@@ -467,7 +442,6 @@ func BuildBookmarkIndex(vaultFS fs.FS) BookmarkIndex {
 	return BookmarkIndex{
 		Files:     files,
 		BySlug:    bySlug,
-		Sidebar:   sidebar,
 		GraphData: GraphData{Nodes: nodes, Links: links},
 		BuiltAt:   time.Now(),
 	}
@@ -709,8 +683,4 @@ func StripFrontmatter(content string) string {
 		}
 	}
 	return content
-}
-
-func FileExt(path string) string {
-	return filepath.Ext(path)
 }

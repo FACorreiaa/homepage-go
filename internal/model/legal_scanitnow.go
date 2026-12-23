@@ -21,7 +21,7 @@ func scanitnowLegal() LegalApp {
 		DeleteBody:    "ScanItNow has no account: your trips, items and prices live only on your iPhone. Deleting the app deletes all of it.",
 	}
 	app.Privacy = LegalDocument{
-		App: "scanitnow", AppName: "ScanItNow", Kind: "privacy",
+		AppName: "ScanItNow", Kind: "privacy",
 		Title:       "ScanItNow Privacy Policy",
 		LastUpdated: updated,
 		Intro:       "ScanItNow adds up your shopping as you go. It is operated by " + operator + ". It works without an account, and we do not collect personal data.",
@@ -50,7 +50,7 @@ func scanitnowLegal() LegalApp {
 		},
 	}
 	app.Terms = LegalDocument{
-		App: "scanitnow", AppName: "ScanItNow", Kind: "terms",
+		AppName: "ScanItNow", Kind: "terms",
 		Title:       "ScanItNow Terms of Use",
 		LastUpdated: updated,
 		Intro:       "These Terms govern your use of ScanItNow (the \"App\") on iPhone, operated by " + operator + ". By downloading or using the App you agree to them.",

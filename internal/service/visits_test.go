@@ -146,29 +146,6 @@ func TestTokenBucketCapsUpstreamCalls(t *testing.T) {
 	assert.False(t, bucket.allow(), "budget is spent")
 }
 
-func TestRingBufferKeepsNewestAndNeverGrows(t *testing.T) {
-	tracker := NewVisitTracker(nil)
-
-	for i := 0; i < ringCapacity+50; i++ {
-		tracker.push(VisitPing{City: "city", Path: "/", Lat: float64(i)})
-	}
-
-	require.Len(t, tracker.ring, ringCapacity)
-
-	recent := tracker.Recent(3)
-	require.Len(t, recent, 3)
-	assert.Equal(t, float64(ringCapacity+49), recent[0].Lat, "newest first")
-	assert.Equal(t, float64(ringCapacity+48), recent[1].Lat)
-}
-
-func TestRecentHandlesEmptyAndOversizedRequests(t *testing.T) {
-	tracker := NewVisitTracker(nil)
-	assert.Empty(t, tracker.Recent(10))
-
-	tracker.push(VisitPing{City: "Porto"})
-	assert.Len(t, tracker.Recent(100), 1)
-}
-
 func TestSubscribeReceivesBroadcast(t *testing.T) {
 	tracker := NewVisitTracker(nil)
 	ch, unsubscribe := tracker.Subscribe()
@@ -247,6 +224,8 @@ func trackerWithDB(t *testing.T) (*VisitTracker, *sql.DB) {
 
 func TestRecordPlotsNothingForPrivateAddresses(t *testing.T) {
 	tracker, _ := trackerWithDB(t)
+	pings, unsubscribe := tracker.Subscribe()
+	defer unsubscribe()
 
 	for _, ip := range []string{"10.0.0.4", "192.168.1.9", "169.254.4.4"} {
 		r := htmlRequest("GET", "/", browserUA)
@@ -259,7 +238,7 @@ func TestRecordPlotsNothingForPrivateAddresses(t *testing.T) {
 	// A LAN address cannot be placed on the globe and must never reach the geo
 	// provider — but it is still a real person reading a real page.
 	assert.Equal(t, 3, tracker.visitorsNow())
-	assert.Empty(t, tracker.Recent(10), "unlocatable addresses must not produce dots")
+	assert.Empty(t, pings, "unlocatable addresses must not produce dots")
 	assert.Empty(t, tracker.VisitsInWindow(t.Context(), 10), "and must not reach the globe payload")
 
 	snap := tracker.Snapshot(t.Context())
@@ -347,25 +326,32 @@ func TestTouchIsIdempotentForOneVisitor(t *testing.T) {
 
 func TestRecordIgnoresUnparseableAddresses(t *testing.T) {
 	tracker, _ := trackerWithDB(t)
+	pings, unsubscribe := tracker.Subscribe()
+	defer unsubscribe()
 
 	r := htmlRequest("GET", "/", browserUA)
 	r.Header.Set("X-Forwarded-For", "not-an-ip")
 	tracker.Record(r)
 
 	assert.Zero(t, tracker.visitorsNow())
-	assert.Empty(t, tracker.Recent(10))
+	assert.Empty(t, pings)
 }
 
 func TestRecordPlacesLoopbackAndStoresNoAddress(t *testing.T) {
 	tracker, conn := trackerWithDB(t)
+	pings, unsubscribe := tracker.Subscribe()
+	defer unsubscribe()
 
 	r := htmlRequest("GET", "/projects", browserUA)
 	r.Header.Set("X-Forwarded-For", "127.0.0.1")
 	tracker.Record(r)
 
-	require.Eventually(t, func() bool { return len(tracker.Recent(1)) == 1 }, 2*time.Second, 10*time.Millisecond)
-
-	ping := tracker.Recent(1)[0]
+	var ping VisitPing
+	select {
+	case ping = <-pings:
+	case <-time.After(2 * time.Second):
+		t.Fatal("the visit was never broadcast")
+	}
 	assert.Equal(t, "PT", ping.CountryCode)
 	assert.Equal(t, "/projects", ping.Path)
 
