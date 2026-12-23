@@ -19,7 +19,6 @@ import (
 	"myapp/ui/pages"
 
 	"github.com/joho/godotenv"
-	"github.com/templui/templui/utils"
 )
 
 func main() {
@@ -283,5 +282,4 @@ func setupAssets(mux *http.ServeMux) {
 		http.StripPrefix("/assets/", files).ServeHTTP(w, r)
 	})
 	mux.Handle("GET /assets/", assetHandler)
-	utils.SetupScriptRoutes(mux, isDev)
 }

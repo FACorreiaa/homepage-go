@@ -28,16 +28,9 @@ RUN --mount=type=cache,target=/go/pkg/mod \
 COPY --link . .
 
 # Build the Tailwind CSS file.
-# We also include templUI component templates, so Tailwind sees their classes too.
-RUN --mount=type=cache,target=/go/pkg/mod \
-    TEMPLUI_PATH="$(go list -mod=mod -m -f '{{.Dir}}' github.com/templui/templui)" && \
-    test -n "$TEMPLUI_PATH" && \
-    test -d "$TEMPLUI_PATH/components" && \
-    printf '%s\n' \
+RUN printf '%s\n' \
       '@source "./**/*.templ";' \
       '@source "./assets/static/*.js";' \
-      "@source \"$TEMPLUI_PATH/components/button/**/*.templ\";" \
-      "@source \"$TEMPLUI_PATH/components/icon/**/*.templ\";" \
       > ./assets/css/sources.generated.css && \
     tailwindcss -i ./assets/css/input.css -o ./assets/css/output.css --minify
 

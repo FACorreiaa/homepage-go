@@ -15,12 +15,9 @@ tasks:
     desc: Watch Tailwind CSS changes
     cmds:
       - |
-        TEMPLUI_PATH="$(go list -mod=mod -m -f {{`'{{.Dir}}'`}} github.com/templui/templui)" && \
         printf '%s\n' \
           '@source "./**/*.templ";' \
           '@source "./assets/static/*.js";' \
-          "@source \"$TEMPLUI_PATH/components/button/**/*.templ\";" \
-          "@source \"$TEMPLUI_PATH/components/icon/**/*.templ\";" \
           > ./assets/css/sources.generated.css && \
         tailwindcss -i ./assets/css/input.css -o ./assets/css/output.css --watch
 
