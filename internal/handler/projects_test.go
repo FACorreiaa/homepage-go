@@ -3,6 +3,7 @@ package handler_test
 import (
 	"net/http"
 	"net/http/httptest"
+	"regexp"
 	"strings"
 	"testing"
 
@@ -21,6 +22,10 @@ const (
 	luminaTestFlightURL = "https://testflight.apple.com/join/s1qKaww4"
 )
 
+// websiteButton matches the live-site link on a detail page, which must be
+// absent for a project that is not deployed.
+var websiteButton = regexp.MustCompile(`<a href="[^"]+" target="_blank"[^>]*>\s*Website`)
+
 func TestProjectsList(t *testing.T) {
 	r := httptest.NewRequest("GET", "/projects", nil)
 	w := httptest.NewRecorder()
@@ -35,7 +40,7 @@ func TestProjectsList(t *testing.T) {
 	// Uniform grid: no flagship hero, every featured card has the same anatomy.
 	assert.NotContains(t, body, "project-feature-card--flagship")
 	assert.Equal(t, 10, strings.Count(body, `class="project-feature-card project-showcase-card`),
-		"featured list is Norviq, Rumosol, Lugarly, LuminaVault, Aaru, ScanItNow, Aegis Terra, Tattoo Platform, HermesVault, Fandemic")
+		"featured list is Norviq, Rumosol, Lugarly, LuminaVault, Aaru, ScanItNow, Aegis Terra, Tattoo Platform, The Last Light, Fandemic")
 	assert.Contains(t, body, `href="/projects/tattoo-platform"`)
 	assert.Contains(t, body, "Clients, VIP tiers and campaigns for tattoo studios")
 	assert.Contains(t, body, "Know your shopping total before the till")
@@ -63,6 +68,28 @@ func TestProjectsList(t *testing.T) {
 	assert.Contains(t, body, "Live · TestFlight")
 	assert.Contains(t, body, `href="/projects/goknox"`)
 	assert.Contains(t, body, "writes a whole Go web app laid out like Laravel")
+	assert.Contains(t, body, "/assets/static/projects/the-last-light-icon.webp")
+	for _, slug := range []string{"the-last-light", "seshat", "skyvisor", "feeds", "go-utils"} {
+		assert.Contains(t, body, `href="/projects/`+slug+`"`)
+	}
+}
+
+// Which projects are Featured is the owner's choice (2026-12-23). A count alone
+// would let one project replace another unnoticed.
+func TestProjectsListFeaturedSet(t *testing.T) {
+	w := httptest.NewRecorder()
+	handler.ProjectsList(w, httptest.NewRequest(http.MethodGet, "/projects", nil))
+	featured, _, found := strings.Cut(w.Body.String(), "Additional work")
+	assert.True(t, found, "the page has an Additional work section after the featured one")
+
+	var got []string
+	for _, m := range regexp.MustCompile(`aria-label="View [^"]+ case study"`).FindAllString(featured, -1) {
+		got = append(got, strings.TrimSuffix(strings.TrimPrefix(m, `aria-label="View `), ` case study"`))
+	}
+	assert.Equal(t, []string{
+		"Norviq", "Rumosol", "Lugarly", "LuminaVault", "Aaru Media Manager",
+		"ScanItNow", "Aegis Terra", "Tattoo Platform", "The Last Light", "Fandemic",
+	}, got)
 }
 
 func TestProjectDetail(t *testing.T) {
@@ -81,6 +108,11 @@ func TestProjectDetail(t *testing.T) {
 		{"aegis terra case study", "aegis-terra", http.StatusOK},
 		{"tattoo platform case study", "tattoo-platform", http.StatusOK},
 		{"goknox", "goknox", http.StatusOK},
+		{"the last light case study", "the-last-light", http.StatusOK},
+		{"seshat case study", "seshat", http.StatusOK},
+		{"skyvisor case study", "skyvisor", http.StatusOK},
+		{"feeds", "feeds", http.StatusOK},
+		{"go-utils", "go-utils", http.StatusOK},
 		{"unknown slug", "does-not-exist", http.StatusNotFound},
 	}
 	for _, tt := range tests {
@@ -116,17 +148,39 @@ func TestProjectDetail(t *testing.T) {
 				assert.Contains(t, w.Body.String(), "/assets/static/projects/scanitnow/store-01.webp")
 			}
 			if tt.slug == "postitheka" {
-				assert.Contains(t, w.Body.String(), "write once, choose the destinations")
+				body := w.Body.String()
+				assert.Contains(t, body, "write once, choose the destinations")
+				assert.Contains(t, body, `href="https://postitheka.facorreia.com"`)
+				assert.NotContains(t, body, "not deployed")
 			}
 			if tt.slug == "goknox" {
 				body := w.Body.String()
 				assert.Contains(t, body, `href="https://github.com/FACorreiaa/go-knox"`)
 				assert.Contains(t, body, "Nothing registers itself")
 			}
+			if tt.slug == "the-last-light" {
+				assert.Contains(t, w.Body.String(), "Checked against the original")
+			}
+			if tt.slug == "seshat" {
+				assert.Contains(t, w.Body.String(), "Real Swift, no setup")
+				assert.Contains(t, w.Body.String(), "not deployed yet")
+				assert.NotRegexp(t, websiteButton, w.Body.String())
+			}
+			if tt.slug == "skyvisor" {
+				assert.Contains(t, w.Body.String(), "Development is paused")
+				assert.NotRegexp(t, websiteButton, w.Body.String())
+			}
+			if tt.slug == "feeds" {
+				assert.Contains(t, w.Body.String(), `href="https://github.com/FACorreiaa/FCFeeds"`)
+			}
+			if tt.slug == "go-utils" {
+				assert.Contains(t, w.Body.String(), `href="https://github.com/FACorreiaa/go-utils"`)
+			}
 			if tt.slug == "aegis-terra" {
 				assert.Contains(t, w.Body.String(), "One map, many sources")
 				assert.Contains(t, w.Body.String(), "does not replace national emergency services")
 				assert.Contains(t, w.Body.String(), `href="https://aegis.facorreia.com"`)
+				assert.Regexp(t, websiteButton, w.Body.String())
 			}
 			if tt.slug == "tattoo-platform" {
 				body := w.Body.String()
@@ -174,6 +228,7 @@ func TestProjectDetailShowsConnector(t *testing.T) {
 		{"lugarly", "Lugarly", "https://api.lociai.fyi/mcp", "https://lugarly.com/mcp"},
 		{"luminavault", "LuminaVault", "https://api.luminavault.fyi/v1/mcp", "https://app.luminavault.fyi/connect"},
 		{"aaru", "Aaru", "https://api.aaruapp.com/v1/mcp", "https://aaruapp.com/mcp"},
+		{"postitheka", "Postitheka", "https://postitheka.facorreia.com/v1/mcp", "https://postitheka.facorreia.com/connect/"},
 	}
 	for _, c := range cases {
 		t.Run(c.slug, func(t *testing.T) {
@@ -187,7 +242,7 @@ func TestProjectDetailShowsConnector(t *testing.T) {
 			assert.Contains(t, body, "Create a custom connector named "+c.name+". It is a remote MCP server using streamable HTTP at "+c.mcpURL+".")
 			assert.Contains(t, body, "secure credential prompt")
 			assert.Contains(t, body, `href="`+c.guideURL+`"`)
-			for _, prefix := range []string{"lv_", "nvq_pat_", "nk_", "loci_sk_", "aaru_mcp_"} {
+			for _, prefix := range []string{"lv_", "nvq_pat_", "nk_", "loci_sk_", "aaru_mcp_", "pst_mcp_"} {
 				assert.NotContains(t, body, prefix, "a setup message must never carry a key")
 			}
 		})
