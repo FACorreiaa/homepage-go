@@ -182,18 +182,16 @@ func TestFetchAllDoesNotLogUnconfiguredOrHealthyApps(t *testing.T) {
 	assert.Empty(t, logs.String())
 }
 
-// Tattoo Platform has accounts but no metrics endpoint yet, so it waits
-// for a URL and reads "not connected yet".
-func TestRegistryTattooPlatformUnconfigured(t *testing.T) {
-	t.Setenv("TATTOO_METRICS_URL", "")
-	var found bool
+// The board lists the apps in use, in this order. Seshat and Skyvisor are not on it.
+func TestRegistryApps(t *testing.T) {
+	t.Setenv("TATTOO_METRICS_URL", "https://tattoo.example/api/internal/metrics")
+	var slugs []string
 	for _, app := range NewAppMetricsService().apps {
-		if app.Slug != "tattoo-platform" {
-			continue
+		slugs = append(slugs, app.Slug)
+		if app.Slug == "tattoo-platform" {
+			assert.Equal(t, "https://tattoo.example/api/internal/metrics", app.URL)
+			assert.False(t, app.Visitors, "its count is accounts, so it is in the total")
 		}
-		found = true
-		assert.False(t, app.Visitors)
-		assert.Empty(t, app.URL)
 	}
-	assert.True(t, found, "tattoo-platform is on the /apps board")
+	assert.Equal(t, []string{"luminavault", "norviq", "lugarly", "rumosol", "aaru", "tattoo-platform", "evenwatch"}, slugs)
 }
