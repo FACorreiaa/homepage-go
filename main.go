@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"net/http"
+	"net/url"
 	"os"
 	"runtime"
 	"strings"
@@ -141,12 +142,7 @@ func main() {
 	mux.Handle("POST /admin/blog/{slug}", protectedAdmin)
 
 	// 404
-	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		w.WriteHeader(http.StatusNotFound)
-		if err := pages.ErrorPage(404, "Page Not Found").Render(r.Context(), w); err != nil {
-			http.Error(w, "Failed to render page", http.StatusInternalServerError)
-		}
-	})
+	mux.HandleFunc("/", notFound(mux))
 
 	port := getEnvOrDefault("PORT", "8090")
 	// gomaxprocs is what the runtime took from the container's CPU limit. The
@@ -157,6 +153,38 @@ func main() {
 	if err := http.ListenAndServe(":"+port, withVisitTracking(visitTracker, withRequestPath(mux))); err != nil {
 		panic(err)
 	}
+}
+
+// notFound answers every path no route matched. A page asked for with a
+// trailing slash ("/projects/") is sent to the page itself; the rest get the
+// 404 page. It redirects only to a route mux knows, so an unknown path stays a
+// plain 404 and the target can never be another site.
+func notFound(mux *http.ServeMux) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		if target, ok := withoutTrailingSlash(mux, r); ok {
+			http.Redirect(w, r, target, http.StatusMovedPermanently)
+			return
+		}
+		w.WriteHeader(http.StatusNotFound)
+		if err := pages.ErrorPage(404, "Page Not Found").Render(r.Context(), w); err != nil {
+			http.Error(w, "Failed to render page", http.StatusInternalServerError)
+		}
+	}
+}
+
+func withoutTrailingSlash(mux *http.ServeMux, r *http.Request) (string, bool) {
+	if r.Method != http.MethodGet && r.Method != http.MethodHead {
+		return "", false
+	}
+	path, found := strings.CutSuffix(r.URL.Path, "/")
+	if !found || path == "" {
+		return "", false
+	}
+	page := &http.Request{Method: r.Method, Host: r.Host, URL: &url.URL{Path: path, RawQuery: r.URL.RawQuery}}
+	if _, pattern := mux.Handler(page); pattern == "" || pattern == "/" {
+		return "", false
+	}
+	return page.URL.String(), true
 }
 
 // withRequestPath exposes the request path to templates for canonical/og:url tags.

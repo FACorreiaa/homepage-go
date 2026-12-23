@@ -69,3 +69,42 @@ func TestAssetHandlerAppliesPolicy(t *testing.T) {
 	assert.Equal(t, http.StatusOK, w.Code)
 	assert.Equal(t, revalidate, w.Header().Get("Cache-Control"))
 }
+
+// A page asked for with a trailing slash goes to the page itself. Anything
+// that is not a page stays a 404, and is never turned into a redirect.
+func TestNotFoundRedirectsTrailingSlash(t *testing.T) {
+	mux := http.NewServeMux()
+	ok := func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(http.StatusOK) }
+	mux.HandleFunc("GET /{$}", ok)
+	mux.HandleFunc("GET /projects", ok)
+	mux.HandleFunc("GET /projects/{slug}", ok)
+	mux.HandleFunc("POST /admin/logout", ok)
+	mux.HandleFunc("/", notFound(mux))
+
+	tests := []struct {
+		name, method, target string
+		status               int
+		location             string
+	}{
+		{"root", "GET", "/", http.StatusOK, ""},
+		{"page", "GET", "/projects", http.StatusOK, ""},
+		{"page with slash", "GET", "/projects/", http.StatusMovedPermanently, "/projects"},
+		{"head", "HEAD", "/projects/", http.StatusMovedPermanently, "/projects"},
+		{"detail with slash", "GET", "/projects/norviq/", http.StatusMovedPermanently, "/projects/norviq"},
+		{"query survives", "GET", "/projects/?utm=a&b=c", http.StatusMovedPermanently, "/projects?utm=a&b=c"},
+		{"unknown", "GET", "/nope", http.StatusNotFound, ""},
+		{"unknown with slash", "GET", "/nope/", http.StatusNotFound, ""},
+		{"post is not redirected", "POST", "/projects/", http.StatusNotFound, ""},
+		{"post-only route", "GET", "/admin/logout/", http.StatusNotFound, ""},
+		{"backslash host", "GET", "/%5Cevil.com/", http.StatusNotFound, ""},
+		{"encoded slash host", "GET", "/%2Fevil.com/", http.StatusNotFound, ""},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			w := httptest.NewRecorder()
+			mux.ServeHTTP(w, httptest.NewRequest(tt.method, tt.target, nil))
+			assert.Equal(t, tt.status, w.Code)
+			assert.Equal(t, tt.location, w.Header().Get("Location"))
+		})
+	}
+}
