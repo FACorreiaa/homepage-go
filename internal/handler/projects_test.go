@@ -162,7 +162,7 @@ func TestProjectDetail(t *testing.T) {
 				assert.Contains(t, w.Body.String(), "Checked against the original")
 			}
 			if tt.slug == "seshat" {
-				assert.Contains(t, w.Body.String(), "Swift that runs in the browser")
+				assert.Contains(t, w.Body.String(), "Real Swift, no setup")
 				assert.Contains(t, w.Body.String(), "not deployed yet")
 				assert.NotRegexp(t, websiteButton, w.Body.String())
 			}

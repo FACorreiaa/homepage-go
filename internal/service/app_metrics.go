@@ -93,7 +93,7 @@ func NewAppMetricsService() *AppMetricsService {
 		{
 			Name:        "Seshat",
 			Slug:        "seshat",
-			Description: "Interactive coding lessons with live in-browser execution.",
+			Description: "Interactive Swift lessons with exercises that are compiled and checked.",
 			URL:         os.Getenv("SESHAT_METRICS_URL"),
 		},
 		{
