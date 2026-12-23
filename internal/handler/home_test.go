@@ -122,7 +122,7 @@ func TestHomeFeaturedWork(t *testing.T) {
 	assert.True(t, seen["lugarly"], "home featured includes Lugarly, got %v", seen)
 	assert.True(t, seen["luminavault"], "home featured includes LuminaVault, got %v", seen)
 	assert.True(t, seen["aaru"], "home featured includes Aaru, got %v", seen)
-	assert.True(t, seen["aegis-terra"], "home featured includes Aegis Terra, got %v", seen)
+	assert.True(t, seen["aegis-terra"], "home featured includes Evenwatch, got %v", seen)
 	assert.True(t, seen["tattoo-platform"], "home featured includes Tattoo Platform, got %v", seen)
 	// The live products lead; the two in development follow.
 	assert.Less(t, strings.Index(body, `href="/projects/luminavault"`), strings.Index(body, `href="/projects/aaru"`))

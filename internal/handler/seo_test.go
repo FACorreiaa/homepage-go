@@ -44,7 +44,7 @@ func TestLLMsTxt(t *testing.T) {
 		"- LuminaVault: https://api.luminavault.fyi/v1/mcp",
 		"- Aaru: https://api.aaruapp.com/v1/mcp",
 		"- Postitheka: https://postitheka.facorreia.com/v1/mcp",
-		"Aegis Terra (https://aegis.facorreia.com",
+		"Evenwatch (https://evenwatch.facorreia.com",
 		"Postitheka (https://postitheka.facorreia.com",
 	} {
 		if !strings.Contains(body, want) {

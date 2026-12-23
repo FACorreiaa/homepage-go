@@ -10,7 +10,7 @@ import (
 
 // homeFeaturedSlugs are the case studies the landing page carries before
 // handing off to /projects, in the order they appear. The five live products
-// lead; Aegis Terra and Tattoo Platform follow as the work in progress. Seven
+// lead; Evenwatch and Tattoo Platform follow as the work in progress. Seven
 // leaves the two-column grid with one card on the last row. Each slug must be
 // Featured in allProjects; a test checks it.
 var homeFeaturedSlugs = []string{"norviq", "rumosol", "lugarly", "luminavault", "aaru", "aegis-terra", "tattoo-platform"}
