@@ -13,7 +13,10 @@ mkdir -p "$BACKUP_DIR"
 docker compose exec -T "$SERVICE" sh -c '
   set -eu
   cd /var/lib/facorreia-site
-  tar -czf - studio.sqlite blog_stats.json 2>/dev/null
+  # blog_stats.json is only on installs older than the removal of blog view counts.
+  set -- studio.sqlite
+  if [ -f blog_stats.json ]; then set -- "$@" blog_stats.json; fi
+  tar -czf - "$@" 2>/dev/null
 ' > "$OUT"
 
 echo "backup written: $OUT"

@@ -14,81 +14,53 @@ templ ProjectLuminavault(p model.ProjectItem) {
 		OGImage:     p.LogoAsset,
 		ExtraJSONLD: layouts.ProjectJSONLD(p.Slug, p.Title, p.Description, p.LogoAsset),
 	}) {
-		<div class="public-shell min-h-screen">
-			<section class="mx-auto max-w-7xl px-4 py-20 md:py-32">
-				<a href="/projects" class="mb-12 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
-					@modules.UIIcon("arrow-left", "h-4 w-4")
-					All projects
-				</a>
-				<div class="grid gap-10 lg:grid-cols-[0.68fr_0.32fr] lg:items-end">
+		<div class="pb-20 md:pb-28">
+			<section class="page pt-8 md:pt-12">
+				@modules.BackLink("/projects", "All projects")
+				<div class="mt-6 grid gap-12 lg:grid-cols-[0.62fr_0.38fr] lg:items-center">
 					<div>
-						<h1 class="hero-title max-w-6xl font-semibold">
-							Your second brain,
-							<span class="inline-type-image" style="background-image:url('/assets/static/projects/luminavault-banner.webp')"></span>
-							built to think with you.
-						</h1>
-						<p class="mt-8 max-w-3xl text-xl leading-9 text-muted-foreground">LuminaVault is a private second brain on the web and iPhone: save links, notes, and personal knowledge into organized Spaces, then use Hermes to reason across what you captured.</p>
-						<div class="mt-10 flex flex-wrap gap-3">
+						<div class="mb-6 flex items-center gap-4">
+							<img src={ p.LogoAsset } alt="" width="56" height="56" class="h-14 w-14 rounded-xl"/>
+							<p class="text-lg font-semibold">LuminaVault</p>
+						</div>
+						<h1 class="hero-title font-semibold">Your second brain, built to think with you.</h1>
+						<p class="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground md:text-xl">LuminaVault is a private second brain on the web and iPhone: save links, notes, and personal knowledge into organized Spaces, then use Hermes to reason across what you captured.</p>
+						<div class="mt-8 flex flex-wrap gap-3">
 							if p.HasLiveLink {
-								<a href={ templ.SafeURL(p.LiveLink) } target="_blank" rel="noopener noreferrer" class="rounded-full bg-foreground px-7 py-3 text-sm font-semibold text-background">Open the web app</a>
+								<a href={ templ.SafeURL(p.LiveLink) } target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open the web app</a>
 							}
 							if p.AppStoreLink != "" {
-								<a href={ templ.SafeURL(p.AppStoreLink) } target="_blank" rel="noopener noreferrer" class="rounded-full border border-border bg-background/70 px-7 py-3 text-sm font-semibold backdrop-blur transition-colors hover:bg-accent">Join on TestFlight</a>
+								<a href={ templ.SafeURL(p.AppStoreLink) } target="_blank" rel="noopener noreferrer" class="btn">Join on TestFlight</a>
 							}
-							<a href="/blog/hermes-personal-assistant" class="rounded-full border border-border bg-background/70 px-7 py-3 text-sm font-semibold backdrop-blur transition-colors hover:bg-accent">Read About Hermes</a>
+							<a href="/blog/hermes-personal-assistant" class="btn">Read about Hermes</a>
 						</div>
 					</div>
-					<div class="public-image-wrap aspect-[4/5]" data-motion="image-scale">
-						<img src="/assets/static/projects/lumina/scene.webp" alt="LuminaVault app scene" width="720" height="900" class="h-full w-full object-cover transition-transform duration-700 ease-out hover:scale-105"/>
+					<div class="public-image-wrap aspect-[4/5]">
+						<img src="/assets/static/projects/lumina/scene.webp" alt="LuminaVault app scene" width="720" height="900" class="h-full w-full object-cover"/>
 					</div>
 				</div>
 			</section>
 			@modules.ProjectDemo(p)
-			<section class="mx-auto max-w-7xl px-4 py-24 md:py-40" data-motion="pinned-split">
-				<div class="grid gap-12 lg:grid-cols-[0.36fr_0.64fr]">
-					<div data-motion-pin>
-						<h2 class="section-title font-semibold">Capture, structure, ask, remember.</h2>
-						<p class="mt-6 text-lg leading-8 text-muted-foreground">The product is intentionally narrow: native capture, private structure, and grounded agent workflows.</p>
-					</div>
-					<div class="space-y-5" data-motion-track>
-						for _, step := range []model.LuminaStep{{"01","Save","Add links and notes from the web or your phone as you discover them."},{"02","Organize","Place information into Spaces so your vault reflects how you actually think."},{"03","Ask Hermes","Use Hermes to summarize, connect, retrieve, and reason across what you saved."},{"04","Build memory","Over time, your saved context becomes a more useful personal knowledge base."}} {
-							<div class="public-card rounded-lg p-7 md:p-9">
-								<div class="mb-5 grid h-10 w-10 place-items-center rounded-md bg-muted">
-									@modules.UIIcon("check", "h-5 w-5")
-								</div>
-								<h3 class="text-3xl font-semibold">{ step.Title }</h3>
-								<p class="mt-3 text-base leading-7 text-muted-foreground">{ step.Body }</p>
-							</div>
-						}
-					</div>
-				</div>
+			<section class="page pt-16 md:pt-24">
+				<h2 class="section-title mb-8 font-semibold">How LuminaVault works</h2>
+				@modules.StepList([]model.DetailFeature{
+					{Title: "Save", Body: "Add links and notes from the web or your phone as you discover them."},
+					{Title: "Organize", Body: "Place information into Spaces so your vault reflects how you actually think."},
+					{Title: "Ask Hermes", Body: "Use Hermes to summarize, connect, retrieve, and reason across what you saved."},
+					{Title: "Build memory", Body: "Over time, your saved context becomes a more useful personal knowledge base."},
+				})
 			</section>
 			@modules.ProjectConnector(p)
-			<section class="mx-auto max-w-7xl px-4 pb-32 md:pb-48">
-				<div class="grid grid-flow-dense gap-px overflow-hidden rounded-lg bg-border md:grid-cols-12">
-					for i, f := range []model.DetailFeature{{"Intelligent memory","Save links and notes into a vault Hermes can understand."},{"Spaces for structure","Organize knowledge by project, topic, or area of life."},{"Hermes as your agent","Hermes works with saved context rather than isolated prompts."},{"Privacy and control","LuminaVault is for people who care where their knowledge lives."},{"Capture on web and iPhone","A second brain only works if capture is close at hand."}} {
-						<div class={ luminaFeatureClass(i) }>
-							<h3 class="text-2xl font-semibold">{ f.Title }</h3>
-							<p class="mt-3 text-sm leading-6 text-muted-foreground">{ f.Body }</p>
-						</div>
-					}
-				</div>
-				<p class="mx-auto mt-8 max-w-3xl text-center text-sm leading-6 text-muted-foreground">Current focus: individual use, native iOS capture, a live web app, structured memory, and grounded Hermes workflows.</p>
+			<section class="page pt-16 md:pt-24">
+				<h2 class="section-title mb-8 font-semibold">What LuminaVault does</h2>
+				@modules.FeatureList([]model.DetailFeature{
+					{Title: "Intelligent memory", Body: "Save links and notes into a vault Hermes can understand."},
+					{Title: "Spaces for structure", Body: "Organize knowledge by project, topic, or area of life."},
+					{Title: "Hermes as your agent", Body: "Hermes works with saved context rather than isolated prompts."},
+					{Title: "Privacy and control", Body: "LuminaVault is for people who care where their knowledge lives."},
+					{Title: "Capture on web and iPhone", Body: "A second brain only works if capture is close at hand."},
+				})
 			</section>
 		</div>
-	}
-}
-
-func luminaFeatureClass(i int) string {
-	base := "bg-card p-7 md:p-9 "
-	switch i {
-	case 0:
-		return base + "md:col-span-7"
-	case 1:
-		return base + "md:col-span-5"
-	case 2, 3, 4:
-		return base + "md:col-span-4"
-	default:
-		return base + "md:col-span-4"
 	}
 }

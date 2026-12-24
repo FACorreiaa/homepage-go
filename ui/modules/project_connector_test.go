@@ -22,7 +22,7 @@ func TestProjectConnectorIsSilentWhenEmpty(t *testing.T) {
 	assert.Empty(t, strings.TrimSpace(renderConnector(t, model.ProjectItem{Title: "ScanItNow"})))
 
 	var sb strings.Builder
-	require.NoError(t, ProjectMCPChip(model.ProjectItem{Title: "ScanItNow"}).Render(context.Background(), &sb))
+	require.NoError(t, ProjectMCPLabel(model.ProjectItem{Title: "ScanItNow"}).Render(context.Background(), &sb))
 	assert.Empty(t, strings.TrimSpace(sb.String()))
 }
 

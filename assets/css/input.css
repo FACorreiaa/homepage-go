@@ -63,11 +63,6 @@
      visitor who is here now, --trail marks one who was here today. */
   --signal: oklch(0.62 0.15 152);
   --trail: oklch(0.66 0.12 72);
-
-  /* Go's brand cyan, for the "you're hiring" panel rule on the home page. A
-     fixed brand colour rather than a theme token, so it is the same in both
-     themes. */
-  --go: oklch(0.72 0.13 217);
 }
 
 .dark {
@@ -85,7 +80,6 @@
 
   --signal: oklch(0.78 0.17 152);
   --trail: oklch(0.72 0.13 72);
-  --go: oklch(0.76 0.13 217);
 }
 
 @layer base {
@@ -114,34 +108,57 @@
 }
 
 @layer components {
-  .public-shell {
-    position: relative;
+  /* The one page container. Every section sits in it, so left edges line up
+     from the bar to the footer. */
+  .page {
     width: 100%;
-    max-width: 100%;
-    overflow-x: hidden;
-    background:
-      radial-gradient(circle at 50% -10%, color-mix(in oklab, var(--primary) 14%, transparent), transparent 32rem),
-      linear-gradient(180deg, color-mix(in oklab, var(--muted) 52%, transparent), var(--background) 34rem);
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
   }
 
-  .public-shell::before {
-    content: "";
-    pointer-events: none;
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    opacity: 0.26;
-    background-image:
-      linear-gradient(color-mix(in oklab, var(--foreground) 5%, transparent) 1px, transparent 1px),
-      linear-gradient(90deg, color-mix(in oklab, var(--foreground) 5%, transparent) 1px, transparent 1px);
-    background-size: 64px 64px;
-    mask-image: linear-gradient(to bottom, black, transparent 70%);
+  .btn {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    padding: 0.5rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition:
+      background-color 150ms ease-out,
+      opacity 150ms ease-out,
+      transform 150ms ease-out;
+  }
+
+  .btn:hover {
+    background: var(--accent);
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  /* One per view. */
+  .btn-primary,
+  .btn-primary:hover {
+    border-color: transparent;
+    background: var(--foreground);
+    color: var(--background);
+  }
+
+  .btn-primary:hover {
+    opacity: 0.9;
   }
 
   .hero-title {
-    font-size: clamp(3rem, 7.2vw, 7.25rem);
-    line-height: 0.92;
-    letter-spacing: 0;
+    font-size: clamp(2.5rem, 5vw, 4.25rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
   }
 
   /* The wordmark opens the first screen, so it may run a little past
@@ -202,216 +219,46 @@
   }
 
   .section-title {
-    font-size: clamp(2.5rem, 5vw, 5.75rem);
-    line-height: 0.96;
-    letter-spacing: 0;
-  }
-
-  .inline-type-image {
-    display: inline-block;
-    width: clamp(4.75rem, 10vw, 9rem);
-    height: clamp(2rem, 4vw, 3.25rem);
-    margin-inline: 0.25em;
-    border-radius: 999px;
-    vertical-align: middle;
-    background-size: cover;
-    background-position: center;
-    box-shadow: inset 0 0 0 1px color-mix(in oklab, white 24%, transparent);
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
   }
 
   .public-card {
-    border: 1px solid color-mix(in oklab, var(--border) 82%, transparent);
-    background: color-mix(in oklab, var(--card) 90%, transparent);
-    box-shadow: 0 24px 80px color-mix(in oklab, var(--foreground) 8%, transparent);
-    backdrop-filter: blur(16px);
+    border: 1px solid var(--border);
+    background: var(--card);
   }
 
   [x-cloak] {
     display: none !important;
   }
 
-  .project-showcase-card,
-  .project-feature-card {
-    box-shadow: 0 12px 40px color-mix(in oklab, var(--foreground) 5%, transparent);
-  }
-
-  /* Compact card: the only trace of the per-project tone is a hairline on the
-     left edge, the way a prompt marks a line. */
+  /* The title's link covers the whole card; the store and website links are
+     raised above it, so one card is one target without nesting anchors. */
   .project-feature-card {
     position: relative;
-    transition:
-      border-color 200ms cubic-bezier(0.23, 1, 0.32, 1),
-      background-color 200ms cubic-bezier(0.23, 1, 0.32, 1),
-      box-shadow 200ms cubic-bezier(0.23, 1, 0.32, 1),
-      transform 250ms cubic-bezier(0.23, 1, 0.32, 1);
+    transition: background-color 150ms ease-out;
   }
 
-  .project-feature-card::before {
+  .project-card-link::after {
     content: "";
     position: absolute;
-    inset: 0 auto 0 0;
-    width: 3px;
-    background: var(--project-tone-b);
-    pointer-events: none;
-  }
-
-  .project-tag-pill {
-    display: inline-flex;
-    align-items: center;
-    min-height: 1.75rem;
-    border: 1px solid color-mix(in oklab, var(--border) 88%, transparent);
-    border-radius: 9999px;
-    padding: 0.3rem 0.75rem;
-    background: color-mix(in oklab, var(--muted) 55%, transparent);
-    color: color-mix(in oklab, var(--foreground) 68%, transparent);
-    font-size: 0.75rem;
-    font-weight: 500;
-    line-height: 1;
-  }
-
-  .project-meta-chip {
-    display: inline-flex;
-    align-items: center;
-    min-height: 1.75rem;
-    border: 1px solid color-mix(in oklab, var(--border) 88%, transparent);
-    border-radius: 0.375rem;
-    padding: 0.25rem 0.625rem;
-    background: color-mix(in oklab, var(--background) 58%, transparent);
-    color: color-mix(in oklab, var(--foreground) 68%, transparent);
-    font-size: 0.75rem;
-    font-weight: 600;
-    line-height: 1;
-  }
-
-  .project-art-shell {
-    position: relative;
-    display: grid;
-    place-items: center;
-    isolation: isolate;
-    overflow: hidden;
-    color: var(--foreground);
-    background:
-      radial-gradient(circle at 24% 22%, color-mix(in oklab, white 38%, transparent), transparent 18rem),
-      linear-gradient(135deg, var(--project-tone-a), var(--project-tone-b));
-  }
-
-  .project-art-grid {
-    pointer-events: none;
-    position: absolute;
     inset: 0;
-    z-index: 0;
-    opacity: 0.16;
-    background-image:
-      linear-gradient(color-mix(in oklab, var(--foreground) 14%, transparent) 1px, transparent 1px),
-      linear-gradient(90deg, color-mix(in oklab, var(--foreground) 14%, transparent) 1px, transparent 1px);
-    background-size: 34px 34px;
-    mask-image: radial-gradient(circle at 50% 44%, black, transparent 72%);
+    border-radius: inherit;
   }
 
-  .project-app-mark,
-  .project-mini-mark {
-    display: grid;
-    place-items: center;
-    overflow: hidden;
-    border: 1px solid color-mix(in oklab, white 32%, transparent);
-    background:
-      linear-gradient(180deg, color-mix(in oklab, white 84%, transparent), color-mix(in oklab, white 56%, transparent)),
-      color-mix(in oklab, var(--background) 72%, transparent);
-    box-shadow:
-      inset 0 1px 0 color-mix(in oklab, white 62%, transparent),
-      0 8px 24px color-mix(in oklab, var(--foreground) 12%, transparent);
+  .project-feature-card:has(.project-card-link:focus-visible) {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
   }
 
   .project-app-mark {
-    border-radius: 1.1rem;
-  }
-
-  .project-status {
-    font-weight: 600;
-    color: var(--signal);
-  }
-
-  .project-highlights li {
-    position: relative;
-    padding-left: 1.1rem;
-    color: color-mix(in oklab, var(--foreground) 82%, transparent);
-  }
-
-  .project-highlights li::before {
-    content: "\25B8";
-    position: absolute;
-    left: 0;
-    top: 0;
-    color: var(--muted-foreground);
-    font-family: var(--font-mono);
-  }
-
-  .project-mini-mark {
-    height: 2.75rem;
-    width: 2.75rem;
+    display: grid;
+    place-items: center;
     flex-shrink: 0;
-    border-radius: 0.8rem;
-  }
-
-  .project-index-card {
-    box-shadow: 0 12px 40px color-mix(in oklab, var(--foreground) 5%, transparent);
-  }
-
-  .project-tone-slate {
-    --project-tone-a: oklch(0.88 0.018 250);
-    --project-tone-b: oklch(0.68 0.045 245);
-  }
-
-  .project-tone-emerald {
-    --project-tone-a: oklch(0.9 0.042 165);
-    --project-tone-b: oklch(0.66 0.085 170);
-  }
-
-  .project-tone-ink {
-    --project-tone-a: oklch(0.78 0.018 260);
-    --project-tone-b: oklch(0.46 0.03 260);
-  }
-
-  .project-tone-rust {
-    --project-tone-a: oklch(0.88 0.055 55);
-    --project-tone-b: oklch(0.64 0.09 42);
-  }
-
-  .project-tone-steel {
-    --project-tone-a: oklch(0.9 0.015 210);
-    --project-tone-b: oklch(0.63 0.055 215);
-  }
-
-  .texture-noise::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    opacity: 0.35;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
-  }
-
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .project-feature-card:hover,
-    .project-showcase-card:hover {
-      transform: translateY(-3px);
-      border-color: color-mix(in oklab, var(--foreground) 18%, var(--border));
-      box-shadow: 0 18px 60px color-mix(in oklab, var(--foreground) 9%, transparent);
-    }
-
-    .project-app-mark {
-      transition: transform 300ms cubic-bezier(0.23, 1, 0.32, 1);
-    }
-
-    .project-feature-card:hover .project-app-mark {
-      transform: translateY(-2px);
-    }
-
-    .project-art-grid {
-      transition: opacity 250ms cubic-bezier(0.23, 1, 0.32, 1);
-    }
+    overflow: hidden;
+    border-radius: 1rem;
+    background: var(--muted);
   }
 
   /* FC2S stamp. Square, not pill: the chrome is rounded-full, the mark is a
@@ -459,7 +306,7 @@
   .public-image-wrap {
     overflow: hidden;
     border-radius: 0.5rem;
-    background: color-mix(in oklab, var(--muted) 70%, transparent);
+    background: var(--muted);
   }
 
   .prose-public {
@@ -477,12 +324,9 @@
     text-underline-offset: 0.18em;
   }
 
-  /* Ops strip — the only element that breaks the page container. Reads as an
-     instrument panel: hairline rules, mono figures, no card chrome. */
+  /* Ops strip — this server's own numbers, hairline rules and no card. */
   .ops-strip {
     border-block: 1px solid var(--border);
-    background: color-mix(in oklab, var(--card) 55%, transparent);
-    backdrop-filter: blur(6px);
   }
 
   .ops-metric {
@@ -493,15 +337,13 @@
   }
 
   .ops-metric > .ops-metric-label {
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.16em;
+    font-size: 0.8125rem;
     color: var(--muted-foreground);
   }
 
   .ops-metric > .ops-metric-value {
-    font-family: var(--font-mono);
-    font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+    font-size: 1.5rem;
+    font-weight: 600;
     line-height: 1;
     font-variant-numeric: tabular-nums;
   }
@@ -511,55 +353,13 @@
     color: var(--signal);
   }
 
-  /* Fork panels — deliberately equal weight. Neither path is the default. */
   .fork-panel {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 1.75rem;
-    background: color-mix(in oklab, var(--card) 72%, transparent);
-    transition: border-color 250ms cubic-bezier(0.23, 1, 0.32, 1);
-  }
-
-  .fork-panel:hover {
-    border-color: color-mix(in oklab, var(--foreground) 28%, var(--border));
-  }
-
-  /* The coloured rule that turns the panels into an index. --rule defaults to
-     the ordinary border, so a panel without a modifier looks exactly as it did
-     before this existed. */
-  .fork-panel {
-    --rule: var(--border);
-    border-left: 2px solid var(--rule);
-  }
-
-  .fork-panel--trail {
-    --rule: var(--trail);
-  }
-
-  .fork-panel--go {
-    --rule: var(--go);
-  }
-
-  .fork-panel--signal {
-    --rule: var(--signal);
-  }
-
-  .fork-panel--ink {
-    --rule: color-mix(in oklab, var(--foreground) 40%, transparent);
-  }
-
-  /* The rule is the panel's identity; the hover border must not repaint it. */
-  .fork-panel:hover {
-    border-left-color: var(--rule);
-  }
-
-  .fork-panel > .fork-panel-label {
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.16em;
-    color: var(--muted-foreground);
   }
 
   /* Globe canvas. Transparent by design — the page background is the void the
@@ -575,8 +375,6 @@
     overflow: hidden;
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    background:
-      radial-gradient(circle at 50% 45%, color-mix(in oklab, var(--foreground) 5%, transparent), transparent 60%);
   }
 
   .globe-stage > canvas {
@@ -589,11 +387,10 @@
   .globe-legend {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem 1.25rem;
+    gap: 0.5rem 1.5rem;
     max-width: 56rem;
     margin: 1rem auto 0;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: 0.875rem;
     color: var(--muted-foreground);
   }
 
@@ -611,70 +408,33 @@
     border-radius: 9999px;
   }
 
-  /* Stat panels — the two data lists get the same card treatment as the globe
-     above them, so the page reads as three blocks rather than three systems. */
   .stat-panel {
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 1.5rem;
-    background: color-mix(in oklab, var(--card) 72%, transparent);
   }
 
   .stat-panel > .stat-panel-title {
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.18em;
-    color: var(--muted-foreground);
+    font-weight: 600;
   }
 
-  .stat-panel > .stat-panel-empty {
+  .stat-panel-empty {
     margin-top: 1.5rem;
     font-size: 0.9375rem;
     color: var(--muted-foreground);
   }
 
-  /* App cards — the portfolio board on /apps. Same chrome as .stat-panel;
-     the figure is the hero, the copy is caption. An app that did not answer
-     gets a muted dash rather than a fake zero. */
+  /* App cards — one product and its count. An app that did not answer gets a
+     muted dash rather than a fake zero. */
   .app-card {
     display: flex;
     flex-direction: column;
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 1.5rem;
-    background: color-mix(in oklab, var(--card) 72%, transparent);
-    transition: border-color 250ms cubic-bezier(0.23, 1, 0.32, 1);
-  }
-
-  .app-card:hover {
-    border-color: color-mix(in oklab, var(--foreground) 28%, var(--border));
-  }
-
-  .app-card > .app-card-eyebrow {
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.18em;
-    color: var(--muted-foreground);
-  }
-
-  .app-card > .app-card-value {
-    margin-top: 1.25rem;
-    font-family: var(--font-mono);
-    font-size: clamp(2.25rem, 4.5vw, 3.5rem);
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .app-card > .app-card-value[data-live="true"] {
-    color: var(--signal);
-  }
-
-  .app-card > .app-card-value-empty {
-    color: var(--muted-foreground);
   }
 
   .app-card > .app-card-name {
-    margin-top: 1.5rem;
     font-size: 1.125rem;
     font-weight: 600;
     letter-spacing: -0.01em;
@@ -687,17 +447,26 @@
     color: var(--muted-foreground);
   }
 
-  .app-card > .app-card-status {
+  .app-card-figure {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
     margin-top: auto;
-    padding-top: 1.25rem;
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.08em;
+    padding-top: 1.5rem;
+    font-size: 0.875rem;
     color: var(--muted-foreground);
   }
 
-  .app-card[data-state="unavailable"] > .app-card-status {
-    color: var(--destructive, var(--muted-foreground));
+  .app-card-value {
+    font-size: 2.25rem;
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: var(--foreground);
+  }
+
+  .app-card-value-empty {
+    color: var(--muted-foreground);
   }
 
   .stat-list {
@@ -740,7 +509,6 @@
 
   .stat-row-value {
     flex: none;
-    font-family: var(--font-mono);
     font-size: 0.875rem;
     font-variant-numeric: tabular-nums;
     color: var(--muted-foreground);

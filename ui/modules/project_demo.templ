@@ -14,14 +14,14 @@ import (
 // poster until the visitor presses play (preload="none").
 templ ProjectDemo(p model.ProjectItem) {
 	if p.Demo.Video != "" {
-		<section class="mx-auto max-w-7xl px-4 pb-24 md:pb-32" aria-label={ p.Title + " walkthrough" }>
-			<div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-border pb-5">
-				<h2 class="text-2xl font-semibold md:text-3xl">See it work</h2>
-				<p class="font-mono text-xs tracking-[0.16em] text-muted-foreground">Product walkthrough</p>
-			</div>
-			<figure class="mt-10">
+		<section class="page pt-16 md:pt-24" aria-label={ p.Title + " walkthrough" }>
+			<h2 class="section-title font-semibold">Product walkthrough</h2>
+			if p.Demo.Caption != "" {
+				<p class="mt-3 text-muted-foreground">{ p.Demo.Caption }</p>
+			}
+			<div class="mt-8">
 				<video
-					class="aspect-video w-full rounded-lg border border-border bg-muted"
+					class="aspect-video w-full rounded-lg bg-muted"
 					controls
 					playsinline
 					preload="none"
@@ -34,10 +34,7 @@ templ ProjectDemo(p model.ProjectItem) {
 					<source src={ assets.URL(p.Demo.Video) } type="video/mp4"/>
 					<a href={ templ.SafeURL(assets.URL(p.Demo.Video)) }>Download the { p.Title } walkthrough</a>
 				</video>
-				if p.Demo.Caption != "" {
-					<figcaption class="mt-8 max-w-xl text-base leading-7 text-muted-foreground">{ p.Demo.Caption }</figcaption>
-				}
-			</figure>
+			</div>
 		</section>
 	}
 }

@@ -15,44 +15,43 @@ templ Stats(stats service.StatsSnapshot) {
 		ActivePage:  "stats",
 		Description: "A live map of who is reading facorreia.com right now, plotted at city resolution from this server's own traffic.",
 	}) {
-		<div class="public-shell min-h-screen">
-			<section class="mx-auto max-w-6xl px-4 pt-24 md:pt-32">
-				<p class="font-mono text-xs tracking-[0.18em] text-muted-foreground">SITE TELEMETRY / LIVE</p>
-				<h1 class="hero-title mt-6 max-w-4xl font-semibold">Who's here right now.</h1>
-				<p class="mt-8 max-w-2xl text-lg leading-8 text-muted-foreground md:text-xl">
-					Every dot is a real visit to this site in the last 24 hours, placed at city resolution.
-					No IP addresses are stored, no cookies are set, and nothing here goes to anyone else.
+		<div class="pb-20 md:pb-28">
+			<section class="page pt-14 md:pt-20">
+				<h1 class="hero-title font-semibold">Live traffic</h1>
+				<p class="mt-5 max-w-3xl text-lg leading-8 text-muted-foreground">
+					Every dot is a visit to this site in the last 24 hours, placed at city resolution.
+					No IP addresses are stored and no cookies are set.
 				</p>
 			</section>
-			<section class="mx-auto max-w-6xl px-4 pt-14">
+			@statsOpsStrip(stats)
+			<section class="page pt-10">
 				<div class="globe-stage" id="globe-stage" data-globe>
 					<p
 						id="globe-status"
-						class="absolute inset-0 grid place-items-center px-6 text-center font-mono text-xs text-muted-foreground"
+						class="absolute inset-0 grid place-items-center px-6 text-center text-sm text-muted-foreground"
 					>
-						loading map…
+						Loading map…
 					</p>
 				</div>
 				<ul class="globe-legend">
-					<li>drag to rotate · scroll to zoom</li>
 					<li>
 						<span class="globe-legend-swatch" style="background: var(--signal)"></span>
-						here now
+						Here now
 					</li>
 					<li>
 						<span class="globe-legend-swatch" style="background: var(--trail)"></span>
-						last 24 hours
+						Last 24 hours
 					</li>
-					<li>the dark half of the map is the real night side</li>
+					<li>The dark half is where it is night</li>
+					<li>Drag to rotate, scroll to zoom</li>
 				</ul>
 			</section>
-			@statsOpsStrip(stats)
-			<section class="mx-auto max-w-6xl px-4 pt-16 pb-24 md:pb-32">
+			<section class="page pt-14">
 				<div class="grid gap-6 md:grid-cols-2">
 					<div class="stat-panel" data-reveal>
-						<h2 class="stat-panel-title">WHERE FROM / LAST 24H</h2>
+						<h2 class="stat-panel-title">Countries, last 24 hours</h2>
 						if len(stats.TopCountries) == 0 {
-							<p class="stat-panel-empty">Nobody yet today. You're the first.</p>
+							<p class="stat-panel-empty">Nobody yet today.</p>
 						} else {
 							<ul class="stat-list">
 								for _, country := range stats.TopCountries {
@@ -60,7 +59,7 @@ templ Stats(stats service.StatsSnapshot) {
 										@statRowBar(sharePct(country.Visits, maxCountryVisits(stats.TopCountries)))
 										<span class="stat-row-label">
 											<span aria-hidden="true">{ country.Flag }</span>
-											<span class="font-mono text-sm">{ country.Code }</span>
+											<span class="text-sm">{ country.Code }</span>
 										</span>
 										<span class="stat-row-value">{ fmt.Sprintf("%d", country.Visits) }</span>
 									</li>
@@ -69,7 +68,7 @@ templ Stats(stats service.StatsSnapshot) {
 						}
 					</div>
 					<div class="stat-panel" data-reveal>
-						<h2 class="stat-panel-title">WHAT THEY READ / LAST 24H</h2>
+						<h2 class="stat-panel-title">Pages, last 24 hours</h2>
 						if len(stats.TopPaths) == 0 {
 							<p class="stat-panel-empty">No page views recorded in the window.</p>
 						} else {
@@ -77,7 +76,7 @@ templ Stats(stats service.StatsSnapshot) {
 								for _, path := range stats.TopPaths {
 									<li class="stat-row">
 										@statRowBar(sharePct(path.Visits, maxPathVisits(stats.TopPaths)))
-										<a href={ templ.SafeURL(path.Path) } class="stat-row-label truncate font-mono text-sm underline underline-offset-4 transition-colors hover:text-muted-foreground">{ path.Path }</a>
+										<a href={ templ.SafeURL(path.Path) } class="stat-row-label truncate text-sm underline underline-offset-4 transition-colors hover:text-muted-foreground">{ path.Path }</a>
 										<span class="stat-row-value">{ fmt.Sprintf("%d", path.Visits) }</span>
 									</li>
 								}
@@ -85,11 +84,17 @@ templ Stats(stats service.StatsSnapshot) {
 						}
 					</div>
 				</div>
-				<p class="mt-14 max-w-2xl text-sm leading-6 text-muted-foreground">
-					How this works: the server salts and hashes each visitor's address, looks the network up
-					to a city, rounds the coordinates to a ~55km cell, and throws the address away. Rows are
-					deleted after 24 hours. Rotating the salt unlinks everything stored before it.
-				</p>
+				<details class="group mt-10 text-sm">
+					<summary class="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 font-semibold">
+						How visits are counted
+						<span class="text-muted-foreground transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+					</summary>
+					<p class="max-w-3xl leading-6 text-muted-foreground">
+						The server salts and hashes each visitor's address, looks the network up
+						to a city, rounds the coordinates to a ~55km cell, and throws the address away. Rows are
+						deleted after 24 hours. Rotating the salt unlinks everything stored before it.
+					</p>
+				</details>
 			</section>
 		</div>
 		@templ.Raw(`<script type="importmap">{"imports":{"three":"/assets/static/vendor/three/three.module.min.js","three/webgpu":"/assets/static/vendor/three/webgpu-stub.js","three/examples/jsm/":"/assets/static/vendor/three/addons/"}}</script>`)
@@ -97,26 +102,24 @@ templ Stats(stats service.StatsSnapshot) {
 	}
 }
 
-// statsOpsStrip mirrors the landing page's strip. It owns its own container
-// because .ops-strip is the one element on the site that breaks the page
-// gutter — nesting it inside a max-w section double-pads it and misaligns it.
+// statsOpsStrip mirrors the landing page's strip.
 templ statsOpsStrip(stats service.StatsSnapshot) {
-	<section class="ops-strip mt-14" aria-label="Live site telemetry" data-reveal>
-		<div class="mx-auto grid max-w-6xl grid-cols-2 gap-x-8 px-4 md:grid-cols-4">
+	<section class="ops-strip mt-10" aria-label="Live site telemetry">
+		<div class="page grid grid-cols-2 gap-x-8 md:grid-cols-4">
 			<div class="ops-metric">
-				<span class="ops-metric-label">VISITORS NOW</span>
+				<span class="ops-metric-label">Visitors now</span>
 				<span class="ops-metric-value" data-live="true" data-metric="visitorsNow">{ fmt.Sprintf("%d", stats.VisitorsNow) }</span>
 			</div>
 			<div class="ops-metric">
-				<span class="ops-metric-label">VIEWS 24H</span>
+				<span class="ops-metric-label">Views, last 24 hours</span>
 				<span class="ops-metric-value" data-metric="views24h">{ fmt.Sprintf("%d", stats.Views24h) }</span>
 			</div>
 			<div class="ops-metric">
-				<span class="ops-metric-label">VISITORS 24H</span>
+				<span class="ops-metric-label">Visitors, last 24 hours</span>
 				<span class="ops-metric-value" data-metric="visitors24h">{ fmt.Sprintf("%d", stats.Visitors24h) }</span>
 			</div>
 			<div class="ops-metric">
-				<span class="ops-metric-label">COUNTRIES 24H</span>
+				<span class="ops-metric-label">Countries, last 24 hours</span>
 				<span class="ops-metric-value" data-metric="countries24h">{ fmt.Sprintf("%d", stats.Countries24h) }</span>
 			</div>
 		</div>

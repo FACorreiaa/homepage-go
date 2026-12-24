@@ -38,8 +38,8 @@ func TestHomeConversionPaths(t *testing.T) {
 	assert.Contains(t, body, `href="/curriculum"`)
 	assert.Contains(t, body, `href="/projects"`)
 
-	assert.Contains(t, body, "YOU NEED A CONTRACTOR")
-	assert.Contains(t, body, "YOU'RE HIRING")
+	assert.Contains(t, body, "You need a contractor")
+	assert.Contains(t, body, "You&#39;re hiring")
 }
 
 // The cover is the first thing rendered and the only thing on the first screen,
@@ -83,27 +83,23 @@ func TestHomeMarqueeTrackIsDoubled(t *testing.T) {
 func TestHomeIndexGrid(t *testing.T) {
 	body := renderHome(t)
 
-	assert.Equal(t, 4, strings.Count(body, `class="fork-panel fork-panel--`), "four index panels")
+	assert.Equal(t, 4, strings.Count(body, `class="fork-panel"`), "four index panels")
 
-	// Each panel carries its own rule colour; a repeated modifier means two
-	// panels are wearing the same one.
-	for _, mod := range []string{"trail", "go", "signal", "ink"} {
-		assert.Equal(t, 1, strings.Count(body, "fork-panel--"+mod), "one panel per rule colour: "+mod)
-	}
+	// The contractor and hiring paths carry equal weight, so the only filled
+	// button is the bar's own (rendered twice: desktop and drawer).
+	assert.Equal(t, 2, strings.Count(body, "btn-primary"), "no panel outranks another")
 
 	assert.Contains(t, body, `href="/blog"`)
 	assert.Contains(t, body, `href="/bookmarks"`)
-	assert.Contains(t, body, "WRITING")
-	assert.Contains(t, body, "THE ARCHIVE")
+	assert.Contains(t, body, ">Blog</h2>")
+	assert.Contains(t, body, ">Bookmarks</h2>")
 }
 
 func TestHomeFeaturedWork(t *testing.T) {
 	body := renderHome(t)
 
-	// Count card roots, not the --flagship modifier which also contains the class name.
-	cards := strings.Count(body, `class="project-feature-card project-showcase-card`)
+	cards := strings.Count(body, `class="project-feature-card `)
 	assert.Equal(t, 7, cards, "landing page shows exactly seven featured projects")
-	assert.Equal(t, 7, strings.Count(body, "project-showcase-card"))
 
 	// Uniform 2-col grid: the flagship hero is gone, so no card can outgrow its row.
 	assert.NotContains(t, body, "project-feature-card--flagship")
@@ -137,7 +133,7 @@ func TestHomeOpsStrip(t *testing.T) {
 
 	// The strip is the evidence for the claim in the hero. Its labels are the
 	// contract; the numbers behind them change every request.
-	for _, label := range []string{"SERVING FROM", "UPTIME", "VIEWS 24H", "VISITORS NOW"} {
+	for _, label := range []string{"Serving from", "Uptime", "Views, last 24 hours", "Visitors now"} {
 		assert.Contains(t, body, label)
 	}
 	assert.Contains(t, body, `data-live="true"`)
@@ -180,7 +176,7 @@ func TestHomeRendersWithoutScripts(t *testing.T) {
 	withoutScripts := regexp.MustCompile(`(?s)<script.*?</script>`).ReplaceAllString(body, "")
 	assert.Contains(t, withoutScripts, "One engineer, the whole stack, in production.")
 	assert.Contains(t, withoutScripts, `href="/proposal"`)
-	assert.Contains(t, withoutScripts, "project-showcase-card")
+	assert.Contains(t, withoutScripts, "project-feature-card")
 }
 
 // The reel plays for everyone, so it must cost nothing until it is near the

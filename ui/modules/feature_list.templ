@@ -1,0 +1,40 @@
+package modules
+
+import (
+	"strconv"
+
+	"myapp/internal/model"
+)
+
+// FeatureList is a borderless grid of short titled paragraphs. With no cell
+// backgrounds, a last row that is not full simply ends.
+templ FeatureList(items []model.DetailFeature) {
+	<div class="grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
+		for _, f := range items {
+			<div>
+				<h3 class="text-lg font-semibold">{ f.Title }</h3>
+				<p class="mt-2 leading-7 text-muted-foreground">{ f.Body }</p>
+			</div>
+		}
+	</div>
+}
+
+// StepList is the numbered "how it works" list on a product page.
+templ StepList(items []model.DetailFeature) {
+	<ol class="grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
+		for i, s := range items {
+			<li>
+				<h3 class="text-lg font-semibold">{ strconv.Itoa(i + 1) }. { s.Title }</h3>
+				<p class="mt-2 leading-7 text-muted-foreground">{ s.Body }</p>
+			</li>
+		}
+	</ol>
+}
+
+// BackLink is the way up from a detail page to its list.
+templ BackLink(href, label string) {
+	<a href={ templ.SafeURL(href) } class="inline-flex min-h-11 items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground">
+		@UIIcon("arrow-left", "h-4 w-4")
+		{ label }
+	</a>
+}

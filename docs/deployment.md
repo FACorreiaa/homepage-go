@@ -295,9 +295,9 @@ Because the process restarts, anything held only in memory resets:
 - `VISITORS NOW` drops to 0 and refills as people arrive.
 - The SSE broadcaster drops its subscribers; browsers reconnect on their own
   (`EventSource` retries automatically).
-- Uptime restarts, which is what `UPTIME` on the landing page is showing.
+- Uptime restarts, which is what "Uptime" on the landing page is showing.
 
-Anything on the PVC survives: SQLite, blog stats, and the visitor salt.
+Anything on the PVC survives: SQLite and the visitor salt.
 
 ---
 

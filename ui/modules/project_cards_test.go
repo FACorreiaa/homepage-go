@@ -21,7 +21,7 @@ func renderCard(t *testing.T, p model.ProjectItem) string {
 func renderSection(t *testing.T, projects []model.ProjectItem, cta bool) string {
 	t.Helper()
 	var sb strings.Builder
-	require.NoError(t, FeaturedProjectsSection(projects, "Featured projects", "", cta).Render(context.Background(), &sb))
+	require.NoError(t, FeaturedProjectsSection(projects, "Featured projects", cta).Render(context.Background(), &sb))
 	return sb.String()
 }
 
@@ -29,7 +29,7 @@ func renderSection(t *testing.T, projects []model.ProjectItem, cta bool) string 
 // is all-or-nothing, like the gallery.
 func TestFeatureCardOmitsEmptyHighlights(t *testing.T) {
 	body := renderCard(t, model.ProjectItem{Slug: "x", Title: "X", Description: "d"})
-	assert.NotContains(t, body, "Highlights")
+	assert.Contains(t, body, ">d</p>", "the description stands in when there are no highlights")
 	assert.NotContains(t, body, "project-highlights")
 }
 
@@ -38,7 +38,7 @@ func TestFeatureCardCapsHighlightsAtThree(t *testing.T) {
 		Slug: "x", Title: "X", Description: "d",
 		Highlights: []string{"one", "two", "three", "four"},
 	})
-	assert.Contains(t, body, "Highlights")
+	assert.Contains(t, body, "project-highlights")
 	assert.Equal(t, 3, strings.Count(body, "<li"), "card shows at most three highlights")
 	assert.NotContains(t, body, "four")
 }
@@ -48,17 +48,17 @@ func TestFeatureCardCapsHighlightsAtThree(t *testing.T) {
 func TestFeatureCardRendersCompactLogo(t *testing.T) {
 	body := renderCard(t, model.ProjectItem{
 		Slug: "x", Title: "X", Description: "d", Tagline: "short pitch",
-		LogoAsset: "/assets/static/projects/x.webp", Status: "Live", RoleTag: "Independent",
-		DisplayGroup: "Web products", Tags: []string{"Go", "SwiftUI", "Postgres", "Redis"},
+		LogoAsset: "/assets/static/projects/x.webp", Status: "In development", RoleTag: "Independent",
+		Tags: []string{"Go", "SwiftUI", "Postgres", "Redis"},
 	})
-	assert.Contains(t, body, `width="72"`)
+	assert.Contains(t, body, `width="64"`)
 	assert.NotContains(t, body, "project-art-stage")
 	assert.Contains(t, body, "short pitch")
-	assert.Contains(t, body, "[Web products]")
+	assert.Contains(t, body, "In development")
 	assert.Contains(t, body, `href="/projects/x"`)
 	// Three stack chips, not four.
-	assert.Equal(t, 3, strings.Count(body, "project-meta-chip"))
-	assert.NotContains(t, body, ">Redis<")
+	assert.Contains(t, body, "Go, SwiftUI, Postgres")
+	assert.NotContains(t, body, "Redis")
 }
 
 func TestFeatureCardFallsBackToInitials(t *testing.T) {
@@ -77,7 +77,7 @@ func TestFeaturedSectionHasNoFlagship(t *testing.T) {
 	projects := []model.ProjectItem{{Slug: "a", Title: "A"}, {Slug: "b", Title: "B"}, {Slug: "c", Title: "C"}}
 	body := renderSection(t, projects, false)
 	assert.NotContains(t, body, "flagship")
-	assert.Equal(t, 3, strings.Count(body, `class="project-feature-card project-showcase-card`))
+	assert.Equal(t, 3, strings.Count(body, `class="project-feature-card `))
 }
 
 func TestFeatureCardLabelsTestFlightLink(t *testing.T) {
@@ -109,10 +109,28 @@ func TestFeatureCardLabelsMacAppStoreLink(t *testing.T) {
 	assert.Contains(t, body, "platform=mac")
 }
 
-func TestFeatureCardShowsMCPChipOnlyWithConnector(t *testing.T) {
+func TestFeatureCardShowsMCPOnlyWithConnector(t *testing.T) {
 	withMCP := renderCard(t, model.ProjectItem{Slug: "lugarly", Title: "Lugarly", Connector: model.ProjectConnector{Name: "Lugarly", MCPURL: "https://api.lociai.fyi/mcp"}})
 	assert.Contains(t, withMCP, `title="Connects to AI assistants over MCP"`)
 
 	without := renderCard(t, model.ProjectItem{Slug: "scanitnow", Title: "ScanItNow"})
 	assert.NotContains(t, without, `title="Connects to AI assistants over MCP"`)
+}
+
+// A live product already says so with its link, so its card carries no status;
+// anything else is the exception a visitor has to notice.
+func TestFeatureCardShowsStatusOnlyWhenNotLive(t *testing.T) {
+	live := renderCard(t, model.ProjectItem{Slug: "x", Title: "X", Description: "d", Status: "Live", HasLiveLink: true, LiveLink: "https://x.example"})
+	assert.NotContains(t, live, "project-status")
+	assert.Contains(t, live, "x.example")
+
+	coming := renderCard(t, model.ProjectItem{Slug: "x", Title: "X", Description: "d", Status: "Coming to the App Store"})
+	assert.Contains(t, coming, "Coming to the App Store")
+}
+
+// The whole card is one link to the case study, so there must be exactly one.
+func TestFeatureCardHasOneCaseStudyLink(t *testing.T) {
+	body := renderCard(t, model.ProjectItem{Slug: "x", Title: "X", Description: "d", HasLiveLink: true, LiveLink: "https://x.example"})
+	assert.Equal(t, 1, strings.Count(body, `href="/projects/x"`))
+	assert.Contains(t, body, "project-card-link")
 }

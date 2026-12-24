@@ -36,19 +36,17 @@ func TestProjectsList(t *testing.T) {
 	assert.Contains(t, body, `href="`+norviqAppStoreURL+`"`)
 	assert.Contains(t, body, "norviq.org")
 	assert.Contains(t, body, "Featured projects")
-	assert.Contains(t, body, "Hosted products and systems I shipped and still stand behind.")
 	// Uniform grid: no flagship hero, every featured card has the same anatomy.
 	assert.NotContains(t, body, "project-feature-card--flagship")
-	assert.Equal(t, 10, strings.Count(body, `class="project-feature-card project-showcase-card`),
+	assert.Equal(t, 10, strings.Count(body, `class="project-feature-card `),
 		"featured list is Norviq, Rumosol, Lugarly, LuminaVault, Aaru, ScanItNow, Evenwatch, Tattoo Platform, The Last Light, Fandemic")
 	assert.Contains(t, body, `href="/projects/tattoo-platform"`)
 	assert.Contains(t, body, "Clients, VIP tiers and campaigns for tattoo studios")
 	assert.Contains(t, body, "Know your shopping total before the till")
 	assert.Contains(t, body, `href="/projects/postitheka"`)
-	assert.Contains(t, body, "/assets/static/projects/postitheka-icon.webp")
 	assert.Contains(t, body, `href="/projects/aegis-terra"`)
 	assert.Contains(t, body, "/assets/static/projects/evenwatch-icon.webp")
-	assert.Contains(t, body, "Highlights")
+	assert.Contains(t, body, "project-highlights")
 	assert.Contains(t, body, "One private shelf for everything you watch and read")
 	assert.Contains(t, body, `href="https://aaruapp.com"`)
 	assert.Contains(t, body, `href="`+aaruAppStoreURL+`"`)
@@ -65,7 +63,7 @@ func TestProjectsList(t *testing.T) {
 	assert.Contains(t, body, `href="`+luminaWebsiteURL+`"`)
 	assert.Contains(t, body, `href="`+luminaTestFlightURL+`"`)
 	assert.Contains(t, body, "app.luminavault.fyi")
-	assert.Contains(t, body, "Live · TestFlight")
+	assert.Contains(t, body, "TestFlight")
 	assert.Contains(t, body, `href="/projects/goknox"`)
 	assert.Contains(t, body, "writes a whole Go web app laid out like Laravel")
 	assert.Contains(t, body, "/assets/static/projects/the-last-light-icon.webp")
@@ -153,6 +151,7 @@ func TestProjectDetail(t *testing.T) {
 			if tt.slug == "postitheka" {
 				body := w.Body.String()
 				assert.Contains(t, body, "write once, choose the destinations")
+				assert.Contains(t, body, "/assets/static/projects/postitheka-icon.webp")
 				assert.Contains(t, body, `href="https://postitheka.facorreia.com"`)
 				assert.NotContains(t, body, "not deployed")
 			}
