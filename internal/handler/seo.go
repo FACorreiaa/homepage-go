@@ -103,7 +103,6 @@ func (h *SitemapHandler) Serve(w http.ResponseWriter, r *http.Request) {
 		{"/curriculum", "monthly", 0.8},
 		{"/stack", "monthly", 0.6},
 		{"/blog", "weekly", 0.8},
-		{"/bookmarks", "weekly", 0.6},
 		{"/proposal", "monthly", 0.7},
 		{"/stats", "daily", 0.4},
 	}
@@ -145,6 +144,12 @@ func (h *SitemapHandler) Serve(w http.ResponseWriter, r *http.Request) {
 	}
 	if h.Store != nil {
 		idx := h.Store.Index()
+		// Like the site's own links, list the page only when it has notes.
+		if len(idx.Files) > 0 {
+			set.URLs = append(set.URLs, sitemapURL{
+				Loc: siteBase + "/bookmarks", LastMod: today, ChangeFreq: "weekly", Priority: 0.6,
+			})
+		}
 		for i := range idx.Files {
 			f := &idx.Files[i]
 			set.URLs = append(set.URLs, sitemapURL{
