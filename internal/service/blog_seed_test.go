@@ -58,3 +58,25 @@ func TestSeedBlogPostsKeepsAdminEdits(t *testing.T) {
 	require.NoError(t, err, "a new file still becomes a post")
 	require.Equal(t, "Second", second.Title)
 }
+
+// A post whose header does not parse is skipped at start, which kept the Norviq
+// post off the site for months: a title with a colon needs quotes.
+func TestEveryRepoPostReachesTheSite(t *testing.T) {
+	conn, err := db.Open(":memory:")
+	require.NoError(t, err)
+	t.Cleanup(func() { require.NoError(t, conn.Close()) })
+	q, ctx := db.New(conn), context.Background()
+	require.NoError(t, SeedBlogPosts(ctx, q, content.Blog))
+
+	files, err := fs.Glob(content.Blog, "blog/*.md")
+	require.NoError(t, err)
+	require.NotEmpty(t, files)
+	for _, f := range files {
+		slug := strings.TrimSuffix(strings.TrimPrefix(f, "blog/"), ".md")
+		post, err := q.GetBlogPostBySlug(ctx, slug)
+		require.NoError(t, err, f)
+		require.NotEmpty(t, post.Title, f)
+		require.NotEmpty(t, post.Summary, f)
+		require.Regexp(t, `^\d{4}-\d{2}-\d{2}$`, post.Date, f)
+	}
+}
