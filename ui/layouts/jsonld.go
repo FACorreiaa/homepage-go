@@ -10,9 +10,14 @@ import (
 
 const personID = siteBaseURL + "/#person"
 
+// BlogPostURL is a post's public address, whatever host serves the page.
+func BlogPostURL(slug string) string {
+	return siteBaseURL + "/blog/" + slug
+}
+
 // BlogPostJSONLD returns BlogPosting + BreadcrumbList for a blog detail page.
 func BlogPostJSONLD(slug, title, summary, category, date, updatedAt, imageURL string) string {
-	pageURL := siteBaseURL + "/blog/" + slug
+	pageURL := BlogPostURL(slug)
 	published := parseDateISO(date)
 	modified := parseDateISO(updatedAt)
 	if modified == "" {
