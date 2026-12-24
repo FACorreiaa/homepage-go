@@ -354,36 +354,6 @@ var allProjects = []model.ProjectItem{
 		},
 	},
 	{Slug: "go-utils", Title: "go-utils", RoleTag: "Independent", Description: "A small library of generic Go helpers: retry backoff, ISO 8601 durations, pointers, slices, strings and validation.", Outcome: "Shared by this site and by the Rumosol and Lugarly backends, so each helper is written and tested once.", Tags: []string{"Go", "Generics", "Library"}, Category: "Developer tool / Go library", DisplayGroup: "Developer tools", GithubLink: "https://github.com/FACorreiaa/go-utils", HasLiveLink: false, Icon: "GU", Status: "Public library"},
-	{
-		Slug:         "seshat",
-		Title:        "Seshat",
-		RoleTag:      "Independent",
-		Description:  "Short Swift and SwiftUI lessons, each with an exercise you write on the page and have checked in moments. No Xcode and nothing to install.",
-		Outcome:      "The lessons, the exercise checker and accounts are built. It is not deployed yet.",
-		Tags:         []string{"Go", "templ", "htmx", "Swift", "WebAssembly", "PostgreSQL"},
-		Category:     "Web / Learning",
-		DisplayGroup: "Web products",
-		GithubLink:   "Private",
-		HasLiveLink:  false,
-		Icon:         "SH",
-		Status:       "Built, not deployed",
-		Tagline:      "Learn Swift by writing it, with nothing to install",
-	},
-	{
-		Slug:         "skyvisor",
-		Title:        "Skyvisor",
-		RoleTag:      "Independent",
-		Description:  "A flight tracker with a live map, airport boards, saved flights and alerts, where one Go API serves the web app, the mobile clients and AI assistants.",
-		Outcome:      "Built but never launched. Development is paused, and the live flights idea has moved to Evenwatch.",
-		Tags:         []string{"Go", "templ", "htmx", "MapLibre", "SwiftUI", "MCP"},
-		Category:     "Web & iOS / Aviation",
-		DisplayGroup: "Web & iOS products",
-		GithubLink:   "Private",
-		HasLiveLink:  false,
-		Icon:         "SV",
-		Status:       "Paused",
-		Tagline:      "Flights, airports and alerts on one live map",
-	},
 	{Slug: "hermesvault-backend", Title: "HermesVault Backend", RoleTag: "Independent", Description: "The API behind LuminaVault: a Go service that stores each person's vault, searches it by meaning with pgvector, and works with the Hermes agent, whose kb-compile job turns raw Markdown into a linked wiki.", Outcome: "Runs in production on Kubernetes. It began in Swift and was moved to Go one module at a time, with no change for the apps that use it.", Tags: []string{"Go", "Echo", "PostgreSQL", "pgvector", "Docker"}, Category: "Backend API", DisplayGroup: "Backend systems", GithubLink: "Private", HasLiveLink: false, Icon: "HB", LogoAsset: "/assets/static/projects/hermesvault-icon.webp", Status: "Live, internal", Tagline: "The Go API behind LuminaVault", Highlights: []string{"kb-compile job: raw Markdown into a linked wiki", "pgvector semantic search, per-tenant vaults, JWT auth", "Moved from Swift to Go module by module, while live"}},
 	{Slug: "feeds", Title: "feeds", RoleTag: "Independent", Description: "The news feed service my products share. It polls each RSS, Atom or JSON Feed source once on behalf of all of them, and serves headlines, sources and links, never article text.", Outcome: "Runs in production behind Norviq, LuminaVault, Rumosol and Lugarly, with no API keys and no outside vendor.", Tags: []string{"Go", "RSS", "JSON Feed", "Kubernetes"}, Category: "Backend service", DisplayGroup: "Private infrastructure", GithubLink: "https://github.com/FACorreiaa/FCFeeds", HasLiveLink: false, Icon: "FD", Status: "Live, internal"},
 	{Slug: "hermes", Title: "Hermes", RoleTag: "Independent", Description: "A private gateway and automation hub hosted on a VPS, acting as a central coordinator for AI models, webhooks, and personal services.", Outcome: "Personal infra gateway for model routing, webhooks, and small automations.", Tags: []string{"Docker", "VPS", "Gateway", "Swift", "API"}, Category: "Backend API", DisplayGroup: "Private infrastructure", GithubLink: "Private", HasLiveLink: false, Icon: "HM", Status: "Private infra"},
@@ -580,38 +550,6 @@ func detailFor(p model.ProjectItem) model.ProjectDetailData {
 			},
 			TechStack:   []string{"Godot 4", "GDScript", "Swift", "SpriteKit"},
 			BackendNote: "In development; not released yet.",
-		}
-	case "seshat":
-		return model.ProjectDetailData{
-			Project: p,
-			Tagline: "Learn Swift and SwiftUI in short lessons, writing real code on the page and having it checked.",
-			LongDesc: []string{
-				"Each lesson explains one idea, then gives you an exercise to solve on the same page. The lessons run from variables and optionals to actors and task groups.",
-				"The server compiles your Swift to WebAssembly in a container, then runs the result in a sandbox with no access to files or the network.",
-			},
-			Features: []model.DetailFeature{
-				{Title: "Real Swift, no setup", Body: "Your code goes through the real Swift compiler. There is no Xcode and no toolchain to install."},
-				{Title: "Checked answers", Body: "Every submission is compiled and tested against the exercise, so you know whether it works."},
-				{Title: "From your own editor", Body: "The lessons and the checker are also available over MCP, so you can work through the course from an AI coding tool."},
-			},
-			TechStack:   []string{"Go", "templ", "htmx", "Alpine", "Tailwind", "PostgreSQL", "Swift", "WebAssembly"},
-			BackendNote: "Built and tested; not deployed yet.",
-		}
-	case "skyvisor":
-		return model.ProjectDetailData{
-			Project: p,
-			Tagline: "A flight tracker: live map, airport boards, saved flights and alerts.",
-			LongDesc: []string{
-				"Skyvisor puts aircraft positions, airport arrivals and departures, and the flights you follow in one place. One Go API holds the product rules, and the web app, the mobile clients and an MCP server all use it.",
-				"It was built but never launched. Development is paused, and the live flights idea has moved to Evenwatch, the hazard map.",
-			},
-			Features: []model.DetailFeature{
-				{Title: "Live flight map", Body: "Aircraft on a full-screen map, with the status and progress of the flight you pick."},
-				{Title: "Airport boards", Body: "Arrivals and departures for an airport, with delays."},
-				{Title: "One API, every client", Body: "Web, mobile and AI assistants read the same data under the same rules."},
-			},
-			TechStack:   []string{"Go", "templ", "htmx", "Alpine", "MapLibre", "PostgreSQL", "SwiftUI", "OpenAPI", "MCP"},
-			BackendNote: "Development is paused.",
 		}
 	case "fandemic":
 		return model.ProjectDetailData{

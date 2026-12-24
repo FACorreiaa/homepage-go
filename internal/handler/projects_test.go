@@ -69,9 +69,12 @@ func TestProjectsList(t *testing.T) {
 	assert.Contains(t, body, `href="/projects/goknox"`)
 	assert.Contains(t, body, "writes a whole Go web app laid out like Laravel")
 	assert.Contains(t, body, "/assets/static/projects/the-last-light-icon.webp")
-	for _, slug := range []string{"the-last-light", "seshat", "skyvisor", "feeds", "go-utils"} {
+	for _, slug := range []string{"the-last-light", "feeds", "go-utils"} {
 		assert.Contains(t, body, `href="/projects/`+slug+`"`)
 	}
+	// Taken off the site by the owner (2026-12-24).
+	assert.NotContains(t, body, "Seshat")
+	assert.NotContains(t, body, "Skyvisor")
 }
 
 // Which projects are Featured is the owner's choice (2026-12-23). A count alone
@@ -109,8 +112,8 @@ func TestProjectDetail(t *testing.T) {
 		{"tattoo platform case study", "tattoo-platform", http.StatusOK},
 		{"goknox", "goknox", http.StatusOK},
 		{"the last light case study", "the-last-light", http.StatusOK},
-		{"seshat case study", "seshat", http.StatusOK},
-		{"skyvisor case study", "skyvisor", http.StatusOK},
+		{"seshat removed", "seshat", http.StatusNotFound},
+		{"skyvisor removed", "skyvisor", http.StatusNotFound},
 		{"feeds", "feeds", http.StatusOK},
 		{"go-utils", "go-utils", http.StatusOK},
 		{"unknown slug", "does-not-exist", http.StatusNotFound},
@@ -160,15 +163,6 @@ func TestProjectDetail(t *testing.T) {
 			}
 			if tt.slug == "the-last-light" {
 				assert.Contains(t, w.Body.String(), "Checked against the original")
-			}
-			if tt.slug == "seshat" {
-				assert.Contains(t, w.Body.String(), "Real Swift, no setup")
-				assert.Contains(t, w.Body.String(), "not deployed yet")
-				assert.NotRegexp(t, websiteButton, w.Body.String())
-			}
-			if tt.slug == "skyvisor" {
-				assert.Contains(t, w.Body.String(), "Development is paused")
-				assert.NotRegexp(t, websiteButton, w.Body.String())
 			}
 			if tt.slug == "feeds" {
 				assert.Contains(t, w.Body.String(), `href="https://github.com/FACorreiaa/FCFeeds"`)
