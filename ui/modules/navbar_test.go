@@ -17,7 +17,7 @@ var navDestinations = []string{
 func renderNavbar(t *testing.T, active string) string {
 	t.Helper()
 	var sb strings.Builder
-	require.NoError(t, Navbar(active).Render(context.Background(), &sb))
+	require.NoError(t, Navbar(active).Render(WithBookmarks(context.Background(), true), &sb))
 	return sb.String()
 }
 
@@ -86,4 +86,26 @@ func TestNavbarCarriesFC2SBrandMark(t *testing.T) {
 	assert.Contains(t, body, `aria-label="FC2S home, Fernando Correia Software Studio"`)
 	assert.GreaterOrEqual(t, strings.Count(body, ">F</span>"), 2)
 	assert.GreaterOrEqual(t, strings.Count(body, ">2</span>"), 2)
+}
+
+// With no notes, a Bookmarks link would lead to an empty page.
+func TestBookmarksLinkNeedsNotes(t *testing.T) {
+	for _, tc := range []struct {
+		name        string
+		has         bool
+		nav, footer int
+	}{
+		{"with notes", true, 2, 1},
+		{"without notes", false, 0, 0},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			ctx := WithBookmarks(context.Background(), tc.has)
+			var nav, footer strings.Builder
+			require.NoError(t, Navbar("home").Render(ctx, &nav))
+			require.NoError(t, Footer().Render(ctx, &footer))
+			assert.Equal(t, tc.nav, strings.Count(nav.String(), `href="/bookmarks"`))
+			assert.Equal(t, tc.footer, strings.Count(footer.String(), `href="/bookmarks"`))
+			assert.Contains(t, footer.String(), `href="/blog"`, "the other links stay")
+		})
+	}
 }

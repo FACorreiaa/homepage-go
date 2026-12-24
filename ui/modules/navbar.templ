@@ -13,7 +13,9 @@ templ Navbar(activePage string) {
 				@navLink("/curriculum", "CV", activePage == "curriculum")
 				@navLink("/stack", "Stack", activePage == "stack")
 				@navLink("/blog", "Blog", activePage == "blog")
-				@navLink("/bookmarks", "Bookmarks", activePage == "bookmarks")
+				if HasBookmarks(ctx) {
+					@navLink("/bookmarks", "Bookmarks", activePage == "bookmarks")
+				}
 				@navLink("/play", "Play", activePage == "play")
 				@navLink("/stats", "Live", activePage == "stats")
 				// GitHub is the first thing to go when the bar is tight: it is a
@@ -103,7 +105,9 @@ templ Navbar(activePage string) {
 							@mobileNavLink("/curriculum", "CV", activePage == "curriculum")
 							@mobileNavLink("/stack", "Stack", activePage == "stack")
 							@mobileNavLink("/blog", "Blog", activePage == "blog")
-							@mobileNavLink("/bookmarks", "Bookmarks", activePage == "bookmarks")
+							if HasBookmarks(ctx) {
+								@mobileNavLink("/bookmarks", "Bookmarks", activePage == "bookmarks")
+							}
 							@mobileNavLink("/play", "Play", activePage == "play")
 							@mobileNavLink("/stats", "Live", activePage == "stats")
 							<a href="https://github.com/FACorreiaa" target="_blank" rel="noopener noreferrer" @click="open=false" class="flex min-h-11 items-center rounded-md px-3 py-3 text-base text-muted-foreground hover:bg-accent hover:text-foreground">

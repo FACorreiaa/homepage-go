@@ -9,6 +9,7 @@ import (
 
 	"myapp/assets"
 	"myapp/internal/handler"
+	"myapp/ui/modules"
 
 	"github.com/stretchr/testify/assert"
 )
@@ -22,8 +23,14 @@ import (
 // so the page renders without a database.
 func renderHome(t *testing.T) string {
 	t.Helper()
+	return renderHomeWith(t, true)
+}
+
+func renderHomeWith(t *testing.T, hasBookmarks bool) string {
+	t.Helper()
 	h := &handler.HomeHandler{}
 	r := httptest.NewRequest("GET", "/", nil)
+	r = r.WithContext(modules.WithBookmarks(r.Context(), hasBookmarks))
 	w := httptest.NewRecorder()
 	h.Show(w, r)
 	assert.Equal(t, http.StatusOK, w.Code)
@@ -93,6 +100,14 @@ func TestHomeIndexGrid(t *testing.T) {
 	assert.Contains(t, body, `href="/bookmarks"`)
 	assert.Contains(t, body, ">Blog</h2>")
 	assert.Contains(t, body, ">Bookmarks</h2>")
+}
+
+// An empty vault leaves nothing to open, so nothing on the page points there.
+func TestHomeHidesBookmarksWithoutNotes(t *testing.T) {
+	body := renderHomeWith(t, false)
+
+	assert.Equal(t, 3, strings.Count(body, `class="fork-panel"`), "the other panels stay")
+	assert.NotContains(t, body, `href="/bookmarks"`)
 }
 
 func TestHomeFeaturedWork(t *testing.T) {

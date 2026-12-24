@@ -362,6 +362,11 @@
     padding: 1.75rem;
   }
 
+  /* An odd last panel (no Bookmarks) fills its row instead of leaving a hole. */
+  .fork-panel:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
   /* Globe canvas. Transparent by design — the page background is the void the
      dot-matrix earth sits in, so it themes with the rest of the site. */
   .globe-stage {

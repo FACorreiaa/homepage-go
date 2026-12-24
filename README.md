@@ -122,7 +122,7 @@ do not need a host folder at `/var/lib/facorreia-site`.
 ## Production (legacy)
 
 The production compose file runs the Go app on port `8090`, stores SQLite and
-blog analytics in a named Docker volume, and mounts the vault read-only.
+the visitor salt in a named Docker volume, and mounts the vault read-only.
 
 Override these for production:
 

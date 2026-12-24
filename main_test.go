@@ -4,6 +4,10 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"testing"
+	"testing/fstest"
+
+	"myapp/internal/service"
+	"myapp/ui/modules"
 
 	"github.com/stretchr/testify/assert"
 )
@@ -105,6 +109,26 @@ func TestNotFoundRedirectsTrailingSlash(t *testing.T) {
 			mux.ServeHTTP(w, httptest.NewRequest(tt.method, tt.target, nil))
 			assert.Equal(t, tt.status, w.Code)
 			assert.Equal(t, tt.location, w.Header().Get("Location"))
+		})
+	}
+}
+
+func TestWithBookmarksFollowsTheVault(t *testing.T) {
+	for _, tc := range []struct {
+		name  string
+		vault fstest.MapFS
+		want  bool
+	}{
+		{"empty vault", fstest.MapFS{}, false},
+		{"one note", fstest.MapFS{"raw/Go/note.md": {Data: []byte("A note.")}}, true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			var got bool
+			h := withBookmarks(service.NewBookmarkStore(tc.vault), http.HandlerFunc(func(_ http.ResponseWriter, r *http.Request) {
+				got = modules.HasBookmarks(r.Context())
+			}))
+			h.ServeHTTP(httptest.NewRecorder(), httptest.NewRequest(http.MethodGet, "/", nil))
+			assert.Equal(t, tc.want, got)
 		})
 	}
 }
