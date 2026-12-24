@@ -60,3 +60,20 @@ func TestUnknownLegalAppIs404(t *testing.T) {
 		assert.Equal(t, http.StatusNotFound, w.Code, tc.path)
 	}
 }
+
+func TestTheLastLightLegalPagesRender(t *testing.T) {
+	support := legalRequest(t, "/support/{app}", "/support/the-last-light", handler.LegalSupport)
+	assert.Equal(t, http.StatusOK, support.Code)
+	assert.Contains(t, support.Body.String(), "The Last Light")
+	assert.Contains(t, support.Body.String(), `href="/privacy/the-last-light"`)
+	assert.Contains(t, support.Body.String(), `href="/projects/the-last-light"`)
+
+	privacy := legalRequest(t, "/privacy/{app}", "/privacy/the-last-light", handler.LegalPrivacy)
+	assert.Equal(t, http.StatusOK, privacy.Code)
+	assert.Contains(t, privacy.Body.String(), "The Last Light Privacy Policy")
+	assert.Contains(t, privacy.Body.String(), "never connects to the internet")
+
+	terms := legalRequest(t, "/terms/{app}", "/terms/the-last-light", handler.LegalTerms)
+	assert.Equal(t, http.StatusOK, terms.Code)
+	assert.Contains(t, terms.Body.String(), "The Last Light Terms of Use")
+}
