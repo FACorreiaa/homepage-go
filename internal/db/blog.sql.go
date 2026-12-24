@@ -102,6 +102,34 @@ func (q *Queries) ListBlogPosts(ctx context.Context) ([]ListBlogPostsRow, error)
 	return items, nil
 }
 
+const seedBlogPost = `-- name: SeedBlogPost :exec
+INSERT INTO blog_posts (slug, title, summary, category, date, body)
+VALUES (?, ?, ?, ?, ?, ?)
+ON CONFLICT(slug) DO NOTHING
+`
+
+type SeedBlogPostParams struct {
+	Slug     string
+	Title    string
+	Summary  string
+	Category string
+	Date     string
+	Body     string
+}
+
+// Adds a post that is not there yet, and leaves one that is alone.
+func (q *Queries) SeedBlogPost(ctx context.Context, arg SeedBlogPostParams) error {
+	_, err := q.db.ExecContext(ctx, seedBlogPost,
+		arg.Slug,
+		arg.Title,
+		arg.Summary,
+		arg.Category,
+		arg.Date,
+		arg.Body,
+	)
+	return err
+}
+
 const updateBlogPost = `-- name: UpdateBlogPost :exec
 UPDATE blog_posts
 SET title = ?, summary = ?, category = ?, date = ?, body = ?, updated_at = datetime('now')
@@ -125,39 +153,6 @@ func (q *Queries) UpdateBlogPost(ctx context.Context, arg UpdateBlogPostParams) 
 		arg.Date,
 		arg.Body,
 		arg.Slug,
-	)
-	return err
-}
-
-const upsertBlogPost = `-- name: UpsertBlogPost :exec
-INSERT INTO blog_posts (slug, title, summary, category, date, body, updated_at)
-VALUES (?, ?, ?, ?, ?, ?, datetime('now'))
-ON CONFLICT(slug) DO UPDATE SET
-    title      = excluded.title,
-    summary    = excluded.summary,
-    category   = excluded.category,
-    date       = excluded.date,
-    body       = excluded.body,
-    updated_at = excluded.updated_at
-`
-
-type UpsertBlogPostParams struct {
-	Slug     string
-	Title    string
-	Summary  string
-	Category string
-	Date     string
-	Body     string
-}
-
-func (q *Queries) UpsertBlogPost(ctx context.Context, arg UpsertBlogPostParams) error {
-	_, err := q.db.ExecContext(ctx, upsertBlogPost,
-		arg.Slug,
-		arg.Title,
-		arg.Summary,
-		arg.Category,
-		arg.Date,
-		arg.Body,
 	)
 	return err
 }
