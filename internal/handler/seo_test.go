@@ -6,6 +6,9 @@ import (
 	"net/http/httptest"
 	"strings"
 	"testing"
+	"testing/fstest"
+
+	"myapp/internal/service"
 )
 
 func TestRobotsListsLLMsTxt(t *testing.T) {
@@ -50,5 +53,33 @@ func TestLLMsTxt(t *testing.T) {
 		if !strings.Contains(body, want) {
 			t.Fatalf("llms.txt missing %q:\n%s", want, body)
 		}
+	}
+}
+
+func TestSitemapListsBookmarksOnlyWithNotes(t *testing.T) {
+	const page = "<loc>https://facorreia.com/bookmarks</loc>"
+	for _, tc := range []struct {
+		name  string
+		vault fstest.MapFS
+		want  bool
+	}{
+		{"empty vault", fstest.MapFS{}, false},
+		{"one note", fstest.MapFS{"raw/Go/note.md": {Data: []byte("A note.")}}, true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			h := &SitemapHandler{Store: service.NewBookmarkStore(tc.vault)}
+			rec := httptest.NewRecorder()
+			h.Serve(rec, httptest.NewRequestWithContext(context.Background(), http.MethodGet, "/sitemap.xml", nil))
+			body := rec.Body.String()
+			if got := strings.Contains(body, page); got != tc.want {
+				t.Fatalf("bookmarks page listed = %v, want %v:\n%s", got, tc.want, body)
+			}
+			if got := strings.Contains(body, "https://facorreia.com/bookmarks/"); got != tc.want {
+				t.Fatalf("note listed = %v, want %v:\n%s", got, tc.want, body)
+			}
+			if !strings.Contains(body, "<loc>https://facorreia.com/blog</loc>") {
+				t.Fatalf("sitemap lost /blog:\n%s", body)
+			}
+		})
 	}
 }
