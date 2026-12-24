@@ -16,6 +16,9 @@ type blogFrontmatter struct {
 	Date     string `yaml:"date" toml:"date"`
 }
 
+// SeedBlogPosts adds the repo's posts that the database does not have yet. A
+// post that is already there belongs to the admin area, so changing its file
+// does not change the site.
 func SeedBlogPosts(ctx context.Context, q *db.Queries, blogFS fs.FS) error {
 	entries, err := fs.ReadDir(blogFS, "blog")
 	if err != nil {
@@ -35,7 +38,7 @@ func SeedBlogPosts(ctx context.Context, q *db.Queries, blogFS fs.FS) error {
 			continue
 		}
 		slug := strings.TrimSuffix(e.Name(), ".md")
-		if err := q.UpsertBlogPost(ctx, db.UpsertBlogPostParams{
+		if err := q.SeedBlogPost(ctx, db.SeedBlogPostParams{
 			Slug:     slug,
 			Title:    fm.Title,
 			Summary:  fm.Summary,

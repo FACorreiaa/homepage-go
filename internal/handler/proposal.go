@@ -86,7 +86,8 @@ func (h *ProposalHandler) Submit(w http.ResponseWriter, r *http.Request) {
 	}
 
 	service.SendLeadNotification(os.Getenv("DISCORD_WEBHOOK_URL"), db.ProposalLead{
-		Name: name, Email: email, ProjectType: projectType, Details: details,
+		Name: name, Email: email, Company: lead.Company, ProjectType: projectType,
+		Budget: lead.Budget, Timeline: lead.Timeline, Details: details,
 	})
 
 	if htmx.IsHTMX(r) {
