@@ -96,9 +96,9 @@ func TestAppsPageVisitors(t *testing.T) {
 	require.NoError(t, pages.Apps(results).Render(context.Background(), &sb))
 	body := sb.String()
 
-	assert.Contains(t, body, "EVENWATCH / VISITORS, 30 DAYS")
-	assert.Contains(t, body, "NORVIQ / USERS")
-	assert.Contains(t, body, "web visitors, each browser once a day; no address stored")
+	assert.Contains(t, body, "visitors, last 30 days")
+	assert.Contains(t, body, "<span>users</span>")
+	assert.Contains(t, body, "Web visitors, each browser once a day; no address stored")
 	assert.Contains(t, body, `data-metric="reporting">2<`)
 	assert.Contains(t, body, `data-metric="usersTotal">40<`)
 }

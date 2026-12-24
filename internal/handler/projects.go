@@ -7,15 +7,7 @@ import (
 	"myapp/ui/pages"
 )
 
-var trustItems = []model.TrustItem{
-	{Value: "4+", Label: "Countries"},
-	{Value: "15+", Label: "Projects Delivered"},
-	{Value: "10+", Label: "Years Experience"},
-	{Value: "10+", Label: "Technologies"},
-}
-
-// ScreenshotAsset stays empty until a real screenshot exists — never fabricate
-// numbers, quotes, or screenshots.
+// Never fabricate numbers, quotes, or screenshots here.
 //
 // Featured is the hosted-work gallery. Flip Featured to true when a product
 // should sit in that first section (live public products first).
@@ -27,8 +19,6 @@ var allProjects = []model.ProjectItem{
 		Description:  "A private financial command center for holdings, research, targets, and spending — available on the web and as a native iPhone app.",
 		Outcome:      "I own and maintain the full stack in production: SwiftUI, Go, PostgreSQL, and Redis on Hetzner, secured with MFA, passkeys, and Face ID.",
 		Tags:         []string{"Go", "SwiftUI", "Web", "PostgreSQL", "Redis", "Hetzner VPS"},
-		Category:     "Full Stack / Web & iOS",
-		DisplayGroup: "Web & iOS products",
 		GithubLink:   "Private",
 		LiveLink:     "https://norviq.org",
 		AppStoreLink: "https://apps.apple.com/pt/app/norviq/id6765849578?l=en-GB",
@@ -36,7 +26,7 @@ var allProjects = []model.ProjectItem{
 		Featured:     true,
 		Icon:         "NV",
 		LogoAsset:    "/assets/static/projects/norviq-icon-v2.webp",
-		Status:       "Live · App Store",
+		Status:       "Live",
 		Tagline:      "Private financial command center, web + iPhone",
 		Highlights: []string{
 			"Holdings, watchlists, allocation with live pricing",
@@ -65,22 +55,20 @@ var allProjects = []model.ProjectItem{
 		},
 	},
 	{
-		Slug:         "rumosol",
-		Title:        "Rumosol",
-		RoleTag:      "Independent",
-		Description:  "One coach with one memory: goals, training, meals, sleep, and check-ins, available on the web, in Telegram, and inside any tool that speaks MCP.",
-		Outcome:      "Live at rumosol.com. Advice is fitted to the life it has been logging, not to the last ten messages.",
-		Tags:         []string{"Go", "templ", "PostgreSQL", "MCP", "Telegram"},
-		Category:     "Full Stack / AI Coach",
-		DisplayGroup: "Web products",
-		GithubLink:   "Private",
-		LiveLink:     "https://rumosol.com",
-		HasLiveLink:  true,
-		Featured:     true,
-		Icon:         "RS",
-		LogoAsset:    "/assets/static/projects/rumosol-icon.webp",
-		Status:       "Live",
-		Tagline:      "AI operating system for personal growth",
+		Slug:        "rumosol",
+		Title:       "Rumosol",
+		RoleTag:     "Independent",
+		Description: "One coach with one memory: goals, training, meals, sleep, and check-ins, available on the web, in Telegram, and inside any tool that speaks MCP.",
+		Outcome:     "Live at rumosol.com. Advice is fitted to the life it has been logging, not to the last ten messages.",
+		Tags:        []string{"Go", "templ", "PostgreSQL", "MCP", "Telegram"},
+		GithubLink:  "Private",
+		LiveLink:    "https://rumosol.com",
+		HasLiveLink: true,
+		Featured:    true,
+		Icon:        "RS",
+		LogoAsset:   "/assets/static/projects/rumosol-icon.webp",
+		Status:      "Live",
+		Tagline:     "AI operating system for personal growth",
 		Highlights: []string{
 			"Persistent memory across goals, training, meals, and sleep",
 			"Same coach on web, Telegram, and MCP",
@@ -102,22 +90,20 @@ var allProjects = []model.ProjectItem{
 		},
 	},
 	{
-		Slug:         "lugarly",
-		Title:        "Lugarly",
-		RoleTag:      "Independent",
-		Description:  "Describe a city and a mood. Lugarly streams back an itinerary of real places you can edit, save, compare, and open again when you are standing there.",
-		Outcome:      "Live at lugarly.com. The plan persists outside the chat, with weather, hours, and a two-city compare for weekend decisions.",
-		Tags:         []string{"Go", "Connect RPC", "SolidStart", "PostgreSQL", "PostGIS"},
-		Category:     "Full Stack / Travel",
-		DisplayGroup: "Web products",
-		GithubLink:   "Private",
-		LiveLink:     "https://lugarly.com",
-		HasLiveLink:  true,
-		Featured:     true,
-		Icon:         "LG",
-		LogoAsset:    "/assets/static/projects/lugarly-icon.webp",
-		Status:       "Live",
-		Tagline:      "A travel planner that produces a trip you can keep",
+		Slug:        "lugarly",
+		Title:       "Lugarly",
+		RoleTag:     "Independent",
+		Description: "Describe a city and a mood. Lugarly streams back an itinerary of real places you can edit, save, compare, and open again when you are standing there.",
+		Outcome:     "Live at lugarly.com. The plan persists outside the chat, with weather, hours, and a two-city compare for weekend decisions.",
+		Tags:        []string{"Go", "Connect RPC", "SolidStart", "PostgreSQL", "PostGIS"},
+		GithubLink:  "Private",
+		LiveLink:    "https://lugarly.com",
+		HasLiveLink: true,
+		Featured:    true,
+		Icon:        "LG",
+		LogoAsset:   "/assets/static/projects/lugarly-icon.webp",
+		Status:      "Live",
+		Tagline:     "A travel planner that produces a trip you can keep",
 		Highlights: []string{
 			"Streamed itineraries of real places, mapped and editable",
 			"Two-city compare with weather, logistics, and feasibility",
@@ -145,8 +131,6 @@ var allProjects = []model.ProjectItem{
 		Description:  "A private second brain on the web and iPhone for people who want to own their memory: organized Spaces plus Hermes, an AI agent that reasons only over what you've saved.",
 		Outcome:      "Live at app.luminavault.fyi and on TestFlight — capture becomes structured, searchable memory, and every AI answer is grounded in your own vault, self-hostable end to end.",
 		Tags:         []string{"SwiftUI", "Web", "Hermes Agent", "Spaces", "AI Memory"},
-		Category:     "Web & iOS / AI Memory",
-		DisplayGroup: "Web & iOS products",
 		GithubLink:   "Private",
 		LiveLink:     "https://app.luminavault.fyi",
 		AppStoreLink: "https://testflight.apple.com/join/s1qKaww4",
@@ -154,7 +138,7 @@ var allProjects = []model.ProjectItem{
 		Featured:     true,
 		Icon:         "LV",
 		LogoAsset:    "/assets/static/projects/luminavault-icon-v2.webp",
-		Status:       "Live · TestFlight",
+		Status:       "Live",
 		Tagline:      "Self-hosted second brain, web + iPhone",
 		Highlights: []string{
 			"Screenshots, photos, Maps, HealthKit saved as Markdown",
@@ -179,8 +163,6 @@ var allProjects = []model.ProjectItem{
 		Description:     "A private-first library for the movies, shows, anime and books you care about. Track what you want, what you are in the middle of and what you have finished, and bring the history you already keep on Trakt, IMDb, Letterboxd or Goodreads.",
 		Outcome:         "Live at aaruapp.com and on the App Store for iPhone and Mac. Web and Apple apps share one Go API; the library is private by default, and imports keep working when an upstream catalog goes down.",
 		Tags:            []string{"SwiftUI", "Go", "PostgreSQL", "TanStack Start", "Cloudflare Workers"},
-		Category:        "Web & iOS / Media Library",
-		DisplayGroup:    "Web & iOS products",
 		GithubLink:      "Private",
 		LiveLink:        "https://aaruapp.com",
 		AppStoreLink:    "https://apps.apple.com/pt/app/aaru-media-manager/id6821299076?l=en-GB",
@@ -189,7 +171,7 @@ var allProjects = []model.ProjectItem{
 		Featured:        true,
 		Icon:            "AA",
 		LogoAsset:       "/assets/static/projects/aaru-icon-v2.webp",
-		Status:          "Live · App Store (iPhone + Mac)",
+		Status:          "Live",
 		Tagline:         "One private shelf for everything you watch and read",
 		Highlights: []string{
 			"Films, shows, anime and books with episode-level progress",
@@ -208,21 +190,19 @@ var allProjects = []model.ProjectItem{
 		},
 	},
 	{
-		Slug:         "scanitnow",
-		Title:        "ScanItNow",
-		RoleTag:      "Independent",
-		Description:  "Scan each product as you shop and watch a running total against the limit you set for the trip. Prices are remembered per store, and everything works offline in the aisle.",
-		Outcome:      "Built local-first in SwiftUI and SwiftData: no account, no tracking, and a total that never waits for signal.",
-		Tags:         []string{"SwiftUI", "SwiftData", "VisionKit", "Swift Charts", "StoreKit 2"},
-		Category:     "iOS App",
-		DisplayGroup: "iOS products",
-		GithubLink:   "Private",
-		HasLiveLink:  false,
-		Featured:     true,
-		Icon:         "SN",
-		LogoAsset:    "/assets/static/projects/scanitnow-icon-v2.webp",
-		Status:       "Coming to the App Store",
-		Tagline:      "Know your shopping total before the till",
+		Slug:        "scanitnow",
+		Title:       "ScanItNow",
+		RoleTag:     "Independent",
+		Description: "Scan each product as you shop and watch a running total against the limit you set for the trip. Prices are remembered per store, and everything works offline in the aisle.",
+		Outcome:     "Built local-first in SwiftUI and SwiftData: no account, no tracking, and a total that never waits for signal.",
+		Tags:        []string{"SwiftUI", "SwiftData", "VisionKit", "Swift Charts", "StoreKit 2"},
+		GithubLink:  "Private",
+		HasLiveLink: false,
+		Featured:    true,
+		Icon:        "SN",
+		LogoAsset:   "/assets/static/projects/scanitnow-icon-v2.webp",
+		Status:      "Coming to the App Store",
+		Tagline:     "Know your shopping total before the till",
 		Highlights: []string{
 			"Barcode scanning with a live total and limit bar",
 			"Remembers each product's price per store",
@@ -239,21 +219,19 @@ var allProjects = []model.ProjectItem{
 		},
 	},
 	{
-		Slug:         "postitheka",
-		Title:        "Postitheka",
-		RoleTag:      "Independent",
-		Description:  "Write a post once, with text, photos or video, choose where it goes, and Postitheka publishes it to each destination, with the outcome shown per platform.",
-		Outcome:      "Live at postitheka.facorreia.com, with an iPhone app in TestFlight testing. Discord publishes today; the other platforms are built and wait on each platform's developer access.",
-		Tags:         []string{"Go", "River", "PostgreSQL", "React", "SwiftUI", "Cloudflare R2"},
-		Category:     "Web & iOS / Cross-posting",
-		DisplayGroup: "Web & iOS products",
-		GithubLink:   "Private",
-		LiveLink:     "https://postitheka.facorreia.com",
-		HasLiveLink:  true,
-		Icon:         "PT",
-		LogoAsset:    "/assets/static/projects/postitheka-icon.webp",
-		Status:       "Live · Web",
-		Tagline:      "Write once, post to many platforms",
+		Slug:        "postitheka",
+		Title:       "Postitheka",
+		RoleTag:     "Independent",
+		Description: "Write a post once, with text, photos or video, choose where it goes, and Postitheka publishes it to each destination, with the outcome shown per platform.",
+		Outcome:     "Live at postitheka.facorreia.com, with an iPhone app in TestFlight testing. Discord publishes today; the other platforms are built and wait on each platform's developer access.",
+		Tags:        []string{"Go", "River", "PostgreSQL", "React", "SwiftUI", "Cloudflare R2"},
+		GithubLink:  "Private",
+		LiveLink:    "https://postitheka.facorreia.com",
+		HasLiveLink: true,
+		Icon:        "PT",
+		LogoAsset:   "/assets/static/projects/postitheka-icon.webp",
+		Status:      "Live",
+		Tagline:     "Write once, post to many platforms",
 		Highlights: []string{
 			"Every destination's limits checked before the post is accepted",
 			"Each platform succeeds, retries or fails on its own",
@@ -266,22 +244,20 @@ var allProjects = []model.ProjectItem{
 		},
 	},
 	{
-		Slug:         "aegis-terra",
-		Title:        "Evenwatch",
-		RoleTag:      "Independent",
-		Description:  "A live map of what is happening on Earth right now: earthquakes, wildfires, floods, storms, volcanoes and official weather warnings, gathered from agencies such as USGS, NOAA, GDACS, NASA and MeteoAlarm into one view.",
-		Outcome:      "Live at evenwatch.facorreia.com. The iPhone and Mac app is in development, and one Go backend feeds both.",
-		Tags:         []string{"Go", "PostGIS", "River", "React", "MapLibre", "SwiftUI"},
-		Category:     "Web + iOS + macOS / Hazard map",
-		DisplayGroup: "Web & iOS products",
-		GithubLink:   "Private",
-		LiveLink:     "https://evenwatch.facorreia.com",
-		HasLiveLink:  true,
-		Featured:     true,
-		Icon:         "EW",
-		LogoAsset:    "/assets/static/projects/evenwatch-icon.webp",
-		Status:       "Live · Web",
-		Tagline:      "What is happening on Earth right now, and where",
+		Slug:        "aegis-terra",
+		Title:       "Evenwatch",
+		RoleTag:     "Independent",
+		Description: "A live map of what is happening on Earth right now: earthquakes, wildfires, floods, storms, volcanoes and official weather warnings, gathered from agencies such as USGS, NOAA, GDACS, NASA and MeteoAlarm into one view.",
+		Outcome:     "Live at evenwatch.facorreia.com. The iPhone and Mac app is in development, and one Go backend feeds both.",
+		Tags:        []string{"Go", "PostGIS", "River", "React", "MapLibre", "SwiftUI"},
+		GithubLink:  "Private",
+		LiveLink:    "https://evenwatch.facorreia.com",
+		HasLiveLink: true,
+		Featured:    true,
+		Icon:        "EW",
+		LogoAsset:   "/assets/static/projects/evenwatch-icon.webp",
+		Status:      "Live",
+		Tagline:     "What is happening on Earth right now, and where",
 		Highlights: []string{
 			"Earthquakes to volcanoes, many sources in one live map",
 			"The source's own severity shown next to the derived one",
@@ -291,20 +267,18 @@ var allProjects = []model.ProjectItem{
 	{
 		// "Tattoo Platform" is the working name; the product name and domain
 		// are not decided yet. Change Title here when they are.
-		Slug:         "tattoo-platform",
-		Title:        "Tattoo Platform",
-		RoleTag:      "Independent",
-		Description:  "Studio software for tattoo artists: one place for clients, VIP tiers, campaigns and guest artists, where today the work is split across Instagram, WhatsApp and a calendar. Each studio is its own space, kept apart by the database itself.",
-		Outcome:      "The foundation, the client CRM, VIP ranking, campaigns and guest artists are built and tested. AI intake, the agenda, the portfolio and a design shop come next, ahead of a pilot with a studio in Portugal.",
-		Tags:         []string{"Go", "PostgreSQL RLS", "River", "React", "TanStack Router", "OpenAPI"},
-		Category:     "Web / Multi-tenant SaaS",
-		DisplayGroup: "Web products",
-		GithubLink:   "Private",
-		HasLiveLink:  false,
-		Featured:     true,
-		Icon:         "TP",
-		Status:       "In development",
-		Tagline:      "Clients, VIP tiers and campaigns for tattoo studios",
+		Slug:        "tattoo-platform",
+		Title:       "Tattoo Platform",
+		RoleTag:     "Independent",
+		Description: "Studio software for tattoo artists: one place for clients, VIP tiers, campaigns and guest artists, where today the work is split across Instagram, WhatsApp and a calendar. Each studio is its own space, kept apart by the database itself.",
+		Outcome:     "The foundation, the client CRM, VIP ranking, campaigns and guest artists are built and tested. AI intake, the agenda, the portfolio and a design shop come next, ahead of a pilot with a studio in Portugal.",
+		Tags:        []string{"Go", "PostgreSQL RLS", "River", "React", "TanStack Router", "OpenAPI"},
+		GithubLink:  "Private",
+		HasLiveLink: false,
+		Featured:    true,
+		Icon:        "TP",
+		Status:      "In development",
+		Tagline:     "Clients, VIP tiers and campaigns for tattoo studios",
 		Highlights: []string{
 			"VIP score from real visits, with Bronze to Black tiers",
 			"Campaigns by email or a WhatsApp send queue, consent first",
@@ -312,21 +286,19 @@ var allProjects = []model.ProjectItem{
 		},
 	},
 	{
-		Slug:         "the-last-light",
-		Title:        "The Last Light",
-		RoleTag:      "Independent",
-		Description:  "A chapter-based action RPG and platformer, set in a dying world where three civilizations fight over why the light is failing. Built in Godot for iPhone, Mac, Windows and Steam.",
-		Outcome:      "All four chapters can be played from start to finish. The art is being painted now, chapter by chapter, and sound comes next.",
-		Tags:         []string{"Godot 4", "GDScript", "Game design", "iOS", "macOS", "Windows"},
-		Category:     "Game / Action RPG",
-		DisplayGroup: "Games",
-		GithubLink:   "Private",
-		HasLiveLink:  false,
-		Featured:     true,
-		Icon:         "LL",
-		LogoAsset:    "/assets/static/projects/the-last-light-icon.webp",
-		Status:       "In development",
-		Tagline:      "A 2D action RPG about a world losing its light",
+		Slug:        "the-last-light",
+		Title:       "The Last Light",
+		RoleTag:     "Independent",
+		Description: "A chapter-based action RPG and platformer, set in a dying world where three civilizations fight over why the light is failing. Built in Godot for iPhone, Mac, Windows and Steam.",
+		Outcome:     "All four chapters can be played from start to finish. The art is being painted now, chapter by chapter, and sound comes next.",
+		Tags:        []string{"Godot 4", "GDScript", "Game design", "iOS", "macOS", "Windows"},
+		GithubLink:  "Private",
+		HasLiveLink: false,
+		Featured:    true,
+		Icon:        "LL",
+		LogoAsset:   "/assets/static/projects/the-last-light-icon.webp",
+		Status:      "In development",
+		Tagline:     "A 2D action RPG about a world losing its light",
 		Highlights: []string{
 			"Four chapters, seven playable leads",
 			"Deterministic simulation at a fixed 60 steps a second",
@@ -334,39 +306,37 @@ var allProjects = []model.ProjectItem{
 		},
 	},
 	{
-		Slug:         "goknox",
-		Title:        "goknox",
-		RoleTag:      "Independent",
-		Description:  "A command-line tool that writes a whole Go web app laid out like Laravel, then gets out of the way. The generated code is plain Go that imports Echo, pgx, River and templ directly, with no framework underneath and nothing to upgrade later.",
-		Outcome:      "All four planned phases are done: two UIs, optional server-side rendering and PWA, and a deploy guide that works for any host. CI generates four apps on every push and tests, serves and builds each one.",
-		Tags:         []string{"Go", "Echo", "pgx", "River", "templ", "React", "Inertia"},
-		Category:     "Developer tool / Go CLI",
-		DisplayGroup: "Developer tools",
-		GithubLink:   "https://github.com/FACorreiaa/go-knox",
-		HasLiveLink:  false,
-		Icon:         "GK",
-		Status:       "Open source",
-		Tagline:      "Writes a whole Go web app, then gets out of the way",
+		Slug:        "goknox",
+		Title:       "goknox",
+		RoleTag:     "Independent",
+		Description: "A command-line tool that writes a whole Go web app laid out like Laravel, then gets out of the way. The generated code is plain Go that imports Echo, pgx, River and templ directly, with no framework underneath and nothing to upgrade later.",
+		Outcome:     "All four planned phases are done: two UIs, optional server-side rendering and PWA, and a deploy guide that works for any host. CI generates four apps on every push and tests, serves and builds each one.",
+		Tags:        []string{"Go", "Echo", "pgx", "River", "templ", "React", "Inertia"},
+		GithubLink:  "https://github.com/FACorreiaa/go-knox",
+		HasLiveLink: false,
+		Icon:        "GK",
+		Status:      "Open source",
+		Tagline:     "Writes a whole Go web app, then gets out of the way",
 		Highlights: []string{
 			"Laravel's layout in plain Go you own",
 			"templ with htmx, or React through Inertia",
 			"Auth, jobs, workflows, live updates and tests included",
 		},
 	},
-	{Slug: "go-utils", Title: "go-utils", RoleTag: "Independent", Description: "A small library of generic Go helpers: retry backoff, ISO 8601 durations, pointers, slices, strings and validation.", Outcome: "Shared by this site and by the Rumosol and Lugarly backends, so each helper is written and tested once.", Tags: []string{"Go", "Generics", "Library"}, Category: "Developer tool / Go library", DisplayGroup: "Developer tools", GithubLink: "https://github.com/FACorreiaa/go-utils", HasLiveLink: false, Icon: "GU", Status: "Public library"},
-	{Slug: "hermesvault-backend", Title: "HermesVault Backend", RoleTag: "Independent", Description: "The API behind LuminaVault: a Go service that stores each person's vault, searches it by meaning with pgvector, and works with the Hermes agent, whose kb-compile job turns raw Markdown into a linked wiki.", Outcome: "Runs in production on Kubernetes. It began in Swift and was moved to Go one module at a time, with no change for the apps that use it.", Tags: []string{"Go", "Echo", "PostgreSQL", "pgvector", "Docker"}, Category: "Backend API", DisplayGroup: "Backend systems", GithubLink: "Private", HasLiveLink: false, Icon: "HB", LogoAsset: "/assets/static/projects/hermesvault-icon.webp", Status: "Live, internal", Tagline: "The Go API behind LuminaVault", Highlights: []string{"kb-compile job: raw Markdown into a linked wiki", "pgvector semantic search, per-tenant vaults, JWT auth", "Moved from Swift to Go module by module, while live"}},
-	{Slug: "feeds", Title: "feeds", RoleTag: "Independent", Description: "The news feed service my products share. It polls each RSS, Atom or JSON Feed source once on behalf of all of them, and serves headlines, sources and links, never article text.", Outcome: "Runs in production behind Norviq, LuminaVault, Rumosol and Lugarly, with no API keys and no outside vendor.", Tags: []string{"Go", "RSS", "JSON Feed", "Kubernetes"}, Category: "Backend service", DisplayGroup: "Private infrastructure", GithubLink: "https://github.com/FACorreiaa/FCFeeds", HasLiveLink: false, Icon: "FD", Status: "Live, internal"},
-	{Slug: "hermes", Title: "Hermes", RoleTag: "Independent", Description: "A private gateway and automation hub hosted on a VPS, acting as a central coordinator for AI models, webhooks, and personal services.", Outcome: "Personal infra gateway for model routing, webhooks, and small automations.", Tags: []string{"Docker", "VPS", "Gateway", "Swift", "API"}, Category: "Backend API", DisplayGroup: "Private infrastructure", GithubLink: "Private", HasLiveLink: false, Icon: "HM", Status: "Private infra"},
-	{Slug: "hermesvault-client", Title: "HermesVault Client", RoleTag: "Independent", Description: "Native iOS app with Vision-based OCR, native capture of photos, notes, and HealthKit data.", Outcome: "Capture client for photos, notes, OCR, and personal data ingestion.", Tags: []string{"SwiftUI", "SwiftData", "Vision OCR", "AVFoundation"}, Category: "iOS App", DisplayGroup: "iOS products", GithubLink: "Private", HasLiveLink: false, Icon: "HC", Status: "In development"},
-	{Slug: "hermes-integrations", Title: "Hermes Integrations", RoleTag: "Independent", Description: "Messaging integrations for Hermes: Discord, Slack, and Telegram bots for remote commands and instant knowledge capture.", Outcome: "Chat-based capture and command surfaces for personal services.", Tags: []string{"Swift", "Discord API", "Slack API", "Telegram Bot API", "Webhooks"}, Category: "Integrations / Services", DisplayGroup: "Private infrastructure", GithubLink: "Private", HasLiveLink: false, Icon: "HI", Status: "Private infra", ScreenshotAsset: "/assets/static/projects/hermes-integrations-logs.webp", ScreenshotAlt: "Hermes agent log stream showing cron scheduler jobs delivering to Telegram and plugin discovery registering 54 providers"},
-	{Slug: "fandemic", Title: "Fandemic", RoleTag: "Client Work", Description: "Client delivery for a real-time community platform: I built the Go backend — auth, membership, and live group chat over WebSockets — plus client-side product work.", Outcome: "Shipped with an OpenAPI spec so client teams integrated quickly; JWT-secured sessions and PostgreSQL persistence delivered on schedule.", Tags: []string{"Go", "REST API", "WebSocket", "JWT", "PostgreSQL"}, Category: "Backend / Client Work", DisplayGroup: "Client delivery", GithubLink: "Private", HasLiveLink: false, Featured: true, Icon: "FN", LogoAsset: "/assets/static/projects/fandemic-icon.webp", Status: "Delivered", Tagline: "Go backend for a real-time community platform", Highlights: []string{"Group chat over WebSockets with presence", "JWT auth, scoped permissions, hardened endpoints", "OpenAPI spec for fast client integration"}},
-	{Slug: "pamozi-crm", Title: "Pamozi CRM", RoleTag: "Client Work", Description: "Platform for managing data, users and stock for an NGO providing used glasses to communities in need.", Outcome: "Operational CRM for inventory, users, and field data.", Tags: []string{"Go", "Server Side Rendering", "Templ", "HTMX", "PostgreSQL"}, Category: "Backend API", DisplayGroup: "Client delivery", GithubLink: "https://github.com/FACorreiaa/glasses-management-platform", LiveLink: "https://pamozi.de", HasLiveLink: true, Icon: "PC", Status: "Live"},
-	{Slug: "ios-ecommerce", Title: "iOS E-Commerce App", RoleTag: "Client Work", Description: "Native iOS e-commerce application with Apple Pay integration and smooth animations.", Outcome: "Native storefront flow with payments and polished mobile interactions.", Tags: []string{"Swift", "SwiftUI", "CoreData", "Combine"}, Category: "iOS App", DisplayGroup: "Client delivery", GithubLink: "https://github.com/FACorreiaa", HasLiveLink: false, Icon: "IE", Status: "Delivered"},
-	{Slug: "android-fitness-tracker", Title: "Android Fitness Tracker", RoleTag: "Client Work", Description: "Native Android fitness tracking app integrating health APIs, built with Kotlin and Jetpack Compose.", Outcome: "Mobile fitness tracker with native health integrations.", Tags: []string{"Kotlin", "Jetpack Compose", "Android SDK"}, Category: "Android App", DisplayGroup: "Client delivery", GithubLink: "https://github.com/FACorreiaa", HasLiveLink: false, Icon: "AF", Status: "Delivered"},
-	{Slug: "web-dashboard-mvp", Title: "Web Dashboard MVP", RoleTag: "Client Work", Description: "Responsive, high-performance web dashboard with real-time analytics for enterprise business needs.", Outcome: "Fast analytics MVP for internal business workflows.", Tags: []string{"React", "TypeScript", "Tailwind CSS"}, Category: "Web App", DisplayGroup: "Client delivery", GithubLink: "https://github.com/FACorreiaa", LiveLink: "https://facorreia.com", HasLiveLink: true, Icon: "WD", Status: "Live"},
-	{Slug: "financial-services-platform", Title: "Financial Services Platform", RoleTag: "Client Work", Description: "Modular web services for finance sector with Go, Postgres, MSSQL, and GraphQL.", Outcome: "Service modules for financial data processing and delivery.", Tags: []string{"Go", "GraphQL", "Postgres", "MSSQL"}, Category: "Backend", DisplayGroup: "Client delivery", GithubLink: "https://github.com/FACorreiaa", HasLiveLink: false, Icon: "FS", Status: "Delivered"},
-	{Slug: "network-tracking-app", Title: "Network Tracking App", RoleTag: "Client Work", Description: "Web version of mobile network tracking application using React and Rust with real-time telemetry.", Outcome: "Telemetry-heavy web interface connected to mobile network data.", Tags: []string{"React", "Rust", "gRPC", "OTLP"}, Category: "Full Stack", DisplayGroup: "Client delivery", GithubLink: "https://github.com/FACorreiaa", HasLiveLink: false, Icon: "NT", Status: "Delivered"},
-	{Slug: "social-learning-platform", Title: "Social Learning Platform", RoleTag: "Client Work", Description: "Cross-platform mobile and web app with React Native and TypeScript, full backoffice configuration.", Outcome: "Cross-platform learning product with configurable backoffice workflows.", Tags: []string{"React Native", "TypeScript", "Go"}, Category: "Mobile", DisplayGroup: "Client delivery", GithubLink: "https://github.com/FACorreiaa", HasLiveLink: false, Icon: "SL", Status: "Delivered"},
+	{Slug: "go-utils", Title: "go-utils", RoleTag: "Independent", Description: "A small library of generic Go helpers: retry backoff, ISO 8601 durations, pointers, slices, strings and validation.", Outcome: "Shared by this site and by the Rumosol and Lugarly backends, so each helper is written and tested once.", Tags: []string{"Go", "Generics", "Library"}, GithubLink: "https://github.com/FACorreiaa/go-utils", HasLiveLink: false, Icon: "GU", Status: "Public library"},
+	{Slug: "hermesvault-backend", Title: "HermesVault Backend", RoleTag: "Independent", Description: "The API behind LuminaVault: a Go service that stores each person's vault, searches it by meaning with pgvector, and works with the Hermes agent, whose kb-compile job turns raw Markdown into a linked wiki.", Outcome: "Runs in production on Kubernetes. It began in Swift and was moved to Go one module at a time, with no change for the apps that use it.", Tags: []string{"Go", "Echo", "PostgreSQL", "pgvector", "Docker"}, GithubLink: "Private", HasLiveLink: false, Icon: "HB", LogoAsset: "/assets/static/projects/hermesvault-icon.webp", Status: "Live, internal", Tagline: "The Go API behind LuminaVault", Highlights: []string{"kb-compile job: raw Markdown into a linked wiki", "pgvector semantic search, per-tenant vaults, JWT auth", "Moved from Swift to Go module by module, while live"}},
+	{Slug: "feeds", Title: "feeds", RoleTag: "Independent", Description: "The news feed service my products share. It polls each RSS, Atom or JSON Feed source once on behalf of all of them, and serves headlines, sources and links, never article text.", Outcome: "Runs in production behind Norviq, LuminaVault, Rumosol and Lugarly, with no API keys and no outside vendor.", Tags: []string{"Go", "RSS", "JSON Feed", "Kubernetes"}, GithubLink: "https://github.com/FACorreiaa/FCFeeds", HasLiveLink: false, Icon: "FD", Status: "Live, internal"},
+	{Slug: "hermes", Title: "Hermes", RoleTag: "Independent", Description: "A private gateway and automation hub hosted on a VPS, acting as a central coordinator for AI models, webhooks, and personal services.", Outcome: "Personal infra gateway for model routing, webhooks, and small automations.", Tags: []string{"Docker", "VPS", "Gateway", "Swift", "API"}, GithubLink: "Private", HasLiveLink: false, Icon: "HM", Status: "Private infra"},
+	{Slug: "hermesvault-client", Title: "HermesVault Client", RoleTag: "Independent", Description: "Native iOS app with Vision-based OCR, native capture of photos, notes, and HealthKit data.", Outcome: "Capture client for photos, notes, OCR, and personal data ingestion.", Tags: []string{"SwiftUI", "SwiftData", "Vision OCR", "AVFoundation"}, GithubLink: "Private", HasLiveLink: false, Icon: "HC", Status: "In development"},
+	{Slug: "hermes-integrations", Title: "Hermes Integrations", RoleTag: "Independent", Description: "Messaging integrations for Hermes: Discord, Slack, and Telegram bots for remote commands and instant knowledge capture.", Outcome: "Chat-based capture and command surfaces for personal services.", Tags: []string{"Swift", "Discord API", "Slack API", "Telegram Bot API", "Webhooks"}, GithubLink: "Private", HasLiveLink: false, Icon: "HI", Status: "Private infra"},
+	{Slug: "fandemic", Title: "Fandemic", RoleTag: "Client Work", Description: "Client delivery for a real-time community platform: I built the Go backend — auth, membership, and live group chat over WebSockets — plus client-side product work.", Outcome: "Shipped with an OpenAPI spec so client teams integrated quickly; JWT-secured sessions and PostgreSQL persistence delivered on schedule.", Tags: []string{"Go", "REST API", "WebSocket", "JWT", "PostgreSQL"}, GithubLink: "Private", HasLiveLink: false, Featured: true, Icon: "FN", LogoAsset: "/assets/static/projects/fandemic-icon.webp", Status: "Delivered", Tagline: "Go backend for a real-time community platform", Highlights: []string{"Group chat over WebSockets with presence", "JWT auth, scoped permissions, hardened endpoints", "OpenAPI spec for fast client integration"}},
+	{Slug: "pamozi-crm", Title: "Pamozi CRM", RoleTag: "Client Work", Description: "Platform for managing data, users and stock for an NGO providing used glasses to communities in need.", Outcome: "Operational CRM for inventory, users, and field data.", Tags: []string{"Go", "Server Side Rendering", "Templ", "HTMX", "PostgreSQL"}, GithubLink: "https://github.com/FACorreiaa/glasses-management-platform", LiveLink: "https://pamozi.de", HasLiveLink: true, Icon: "PC", Status: "Live"},
+	{Slug: "ios-ecommerce", Title: "iOS E-Commerce App", RoleTag: "Client Work", Description: "Native iOS e-commerce application with Apple Pay integration and smooth animations.", Outcome: "Native storefront flow with payments and polished mobile interactions.", Tags: []string{"Swift", "SwiftUI", "CoreData", "Combine"}, GithubLink: "https://github.com/FACorreiaa", HasLiveLink: false, Icon: "IE", Status: "Delivered"},
+	{Slug: "android-fitness-tracker", Title: "Android Fitness Tracker", RoleTag: "Client Work", Description: "Native Android fitness tracking app integrating health APIs, built with Kotlin and Jetpack Compose.", Outcome: "Mobile fitness tracker with native health integrations.", Tags: []string{"Kotlin", "Jetpack Compose", "Android SDK"}, GithubLink: "https://github.com/FACorreiaa", HasLiveLink: false, Icon: "AF", Status: "Delivered"},
+	{Slug: "web-dashboard-mvp", Title: "Web Dashboard MVP", RoleTag: "Client Work", Description: "Responsive, high-performance web dashboard with real-time analytics for enterprise business needs.", Outcome: "Fast analytics MVP for internal business workflows.", Tags: []string{"React", "TypeScript", "Tailwind CSS"}, GithubLink: "https://github.com/FACorreiaa", LiveLink: "https://facorreia.com", HasLiveLink: true, Icon: "WD", Status: "Live"},
+	{Slug: "financial-services-platform", Title: "Financial Services Platform", RoleTag: "Client Work", Description: "Modular web services for finance sector with Go, Postgres, MSSQL, and GraphQL.", Outcome: "Service modules for financial data processing and delivery.", Tags: []string{"Go", "GraphQL", "Postgres", "MSSQL"}, GithubLink: "https://github.com/FACorreiaa", HasLiveLink: false, Icon: "FS", Status: "Delivered"},
+	{Slug: "network-tracking-app", Title: "Network Tracking App", RoleTag: "Client Work", Description: "Web version of mobile network tracking application using React and Rust with real-time telemetry.", Outcome: "Telemetry-heavy web interface connected to mobile network data.", Tags: []string{"React", "Rust", "gRPC", "OTLP"}, GithubLink: "https://github.com/FACorreiaa", HasLiveLink: false, Icon: "NT", Status: "Delivered"},
+	{Slug: "social-learning-platform", Title: "Social Learning Platform", RoleTag: "Client Work", Description: "Cross-platform mobile and web app with React Native and TypeScript, full backoffice configuration.", Outcome: "Cross-platform learning product with configurable backoffice workflows.", Tags: []string{"React Native", "TypeScript", "Go"}, GithubLink: "https://github.com/FACorreiaa", HasLiveLink: false, Icon: "SL", Status: "Delivered"},
 }
 
 func projectBySlug(slug string) (model.ProjectItem, bool) {
@@ -378,26 +348,10 @@ func projectBySlug(slug string) (model.ProjectItem, bool) {
 	return model.ProjectItem{}, false
 }
 
+// detailFor is the case-study copy. Norviq and LuminaVault have their own pages
+// and never reach it.
 func detailFor(p model.ProjectItem) model.ProjectDetailData {
 	switch p.Slug {
-	case "norviq":
-		return model.ProjectDetailData{
-			Project:  p,
-			Tagline:  "A private financial command center for portfolios, research, targets, and spending — synced across web and iPhone.",
-			LongDesc: []string{"Norviq gives active investors one calm workspace for holdings, watchlists, due diligence, target scenarios, expenses, and reports.", "It is available in the browser and as a native SwiftUI app, with secure account access, passkeys, MFA, Face ID, exports, and account deletion built in."},
-			Features: []model.DetailFeature{
-				{Title: "Portfolio clarity", Body: "Track holdings, watchlists, performance, and allocation with current pricing."},
-				{Title: "Research and targets", Body: "Capture thesis, risks, and catalysts, then model base, bear, and bull scenarios."},
-				{Title: "Private by design", Body: "Passkeys, MFA, Face ID, private notes, data export, and in-app account deletion."},
-			},
-			TechStack: []string{"SwiftUI", "Swift Charts", "Go", "PostgreSQL", "Redis", "Docker", "RevenueCat"},
-			SocialLinks: []model.DetailLink{
-				{Label: "Instagram", URL: "https://instagram.com/norviqplan"},
-				{Label: "X (Twitter)", URL: "https://x.com/NorviqPlanner"},
-				{Label: "Discord", URL: "https://discord.gg/3QVkas3rH"},
-			},
-			BackendNote: "Powered by api.norviq.org",
-		}
 	case "scanitnow":
 		return model.ProjectDetailData{
 			Project: p,
@@ -428,7 +382,6 @@ func detailFor(p model.ProjectItem) model.ProjectDetailData {
 				{Title: "Everywhere you already are", Body: "Web and Telegram share one thread. Through MCP, Rumosol can file a check-in or pull a summary from the agent you already use."},
 			},
 			TechStack:   []string{"Go", "templ", "HTMX", "Alpine", "PostgreSQL", "MCP", "Telegram", "Docker"},
-			BackendNote: "Live at rumosol.com.",
 			BannerAsset: "/assets/static/projects/rumosol/banner.webp",
 		}
 	case "lugarly":
@@ -445,25 +398,7 @@ func detailFor(p model.ProjectItem) model.ProjectDetailData {
 				{Title: "MCP from day one", Body: "A hosted, authenticated remote MCP server so your existing AI client can build and save real itineraries."},
 			},
 			TechStack:   []string{"Go", "Connect RPC", "SolidStart", "PostgreSQL", "PostGIS", "pgvector", "Mapbox", "Stripe"},
-			BackendNote: "Live at lugarly.com. API on api.lugarly.com.",
 			BannerAsset: "/assets/static/projects/lugarly/banner.webp",
-		}
-	case "luminavault":
-		return model.ProjectDetailData{
-			Project: p,
-			Tagline: "Your second brain, self-hosted. Private, AI-powered memory layer you actually own.",
-			LongDesc: []string{
-				"LuminaVault is a self-improving memory layer for researchers and analysts who want a living second brain they truly own — on the web and on iPhone.",
-				"One tap with kb-compile turns raw inputs into a smart, searchable wiki.",
-			},
-			Features: []model.DetailFeature{
-				{Title: "Effortless capture", Body: "Screenshots, photos, Apple Maps, and HealthKit saved as clean Markdown."},
-				{Title: "kb-compile engine", Body: "Turns raw notes into a queryable knowledge base with pgvector semantic search."},
-				{Title: "100% yours", Body: "Self-hosted via Docker. Per-tenant vault, JWT auth, BYO LLM key."},
-			},
-			TechStack:   []string{"SwiftUI", "SwiftData", "Vision OCR", "Go", "Echo", "PostgreSQL", "pgvector", "Docker"},
-			BackendNote: "Live at app.luminavault.fyi. iOS on TestFlight.",
-			BannerAsset: "/assets/static/projects/luminavault-banner.webp",
 		}
 	case "aaru":
 		return model.ProjectDetailData{
@@ -478,8 +413,7 @@ func detailFor(p model.ProjectItem) model.ProjectDetailData {
 				{Title: "Imports that stay one-way", Body: "Trakt, IMDb, Letterboxd and Goodreads come in once; after that, Aaru is the source of truth."},
 				{Title: "Private by default", Body: "A new account has no visible surface. Anything social is opt-in and friends-only."},
 			},
-			TechStack:   []string{"SwiftUI", "Go", "PostgreSQL", "SolidJS", "TanStack Start", "Cloudflare Workers"},
-			BackendNote: "Live at aaruapp.com and on the App Store for iPhone and Mac.",
+			TechStack: []string{"SwiftUI", "Go", "PostgreSQL", "SolidJS", "TanStack Start", "Cloudflare Workers"},
 		}
 	case "postitheka":
 		return model.ProjectDetailData{
@@ -494,8 +428,7 @@ func detailFor(p model.ProjectItem) model.ProjectDetailData {
 				{Title: "Independent after", Body: "One job per platform. Rate limits wait as long as the platform asks; failures can be sent again from Sent."},
 				{Title: "Official APIs only", Body: "No scraping and no automating a platform's app. Discord publishes today; the others follow as each platform grants access."},
 			},
-			TechStack:   []string{"Go", "River", "PostgreSQL", "sqlc", "React", "Vite", "SwiftUI", "Cloudflare R2"},
-			BackendNote: "Live on the web; the iPhone app is in TestFlight testing.",
+			TechStack: []string{"Go", "River", "PostgreSQL", "sqlc", "React", "Vite", "SwiftUI", "Cloudflare R2"},
 		}
 	case "aegis-terra":
 		return model.ProjectDetailData{
@@ -513,8 +446,7 @@ func detailFor(p model.ProjectItem) model.ProjectDetailData {
 				{Title: "Your places, on your device", Body: "Save a country or draw a region, and the web app alerts you to changes there while it is open. No account, and the list stays in your browser."},
 				{Title: "Ask about the map", Body: "Ask a question in plain words and get an answer drawn from the same records, with links to the events it used."},
 			},
-			TechStack:   []string{"Go", "Echo", "River", "PostgreSQL", "PostGIS", "sqlc", "OpenAPI", "React", "TypeScript", "MapLibre", "SwiftUI", "MapKit", "Cloudflare Pages", "Kubernetes"},
-			BackendNote: "Live on the web since December 2026; the iPhone and Mac app comes next.",
+			TechStack: []string{"Go", "Echo", "River", "PostgreSQL", "PostGIS", "sqlc", "OpenAPI", "React", "TypeScript", "MapLibre", "SwiftUI", "MapKit", "Cloudflare Pages", "Kubernetes"},
 		}
 	case "tattoo-platform":
 		return model.ProjectDetailData{
@@ -532,8 +464,7 @@ func detailFor(p model.ProjectItem) model.ProjectDetailData {
 				{Title: "Three languages, one origin", Body: "Portuguese (Portugal), English and Spanish from the first screen, sign-in by email link, and the web app and API served from one origin with a bundle-size budget enforced in CI."},
 				{Title: "Coming next", Body: "An AI intake chat that collects the idea, size and placement while the artist is busy, with a sketch on a body outline; the agenda; the portfolio; and a design shop where an exclusive design retires once it sells."},
 			},
-			TechStack:   []string{"Go", "Echo", "OpenAPI", "sqlc", "PostgreSQL", "Row-level security", "River", "React", "TanStack Router", "Paraglide", "React Aria", "Kubernetes"},
-			BackendNote: "In development, ahead of a pilot with one studio.",
+			TechStack: []string{"Go", "Echo", "OpenAPI", "sqlc", "PostgreSQL", "Row-level security", "River", "React", "TanStack Router", "Paraglide", "React Aria", "Kubernetes"},
 		}
 	case "the-last-light":
 		return model.ProjectDetailData{
@@ -548,8 +479,7 @@ func detailFor(p model.ProjectItem) model.ProjectDetailData {
 				{Title: "The same result every time", Body: "The game logic runs at a fixed 60 steps a second and is separate from the drawing, so a recorded run always plays back the same way."},
 				{Title: "Checked against the original", Body: "Recorded runs from the Swift version replay in the Godot version, and the two are compared frame by frame."},
 			},
-			TechStack:   []string{"Godot 4", "GDScript", "Swift", "SpriteKit"},
-			BackendNote: "In development; not released yet.",
+			TechStack: []string{"Godot 4", "GDScript", "Swift", "SpriteKit"},
 		}
 	case "fandemic":
 		return model.ProjectDetailData{
@@ -561,8 +491,7 @@ func detailFor(p model.ProjectItem) model.ProjectDetailData {
 				{Title: "Secure by default", Body: "JWT authentication, scoped permissions, and hardened API endpoints."},
 				{Title: "Documented API", Body: "OpenAPI spec so client teams could integrate quickly and reliably."},
 			},
-			TechStack:   []string{"Go", "REST API", "WebSocket", "JWT", "PostgreSQL", "OpenAPI"},
-			BackendNote: "Backend delivered as client work.",
+			TechStack: []string{"Go", "REST API", "WebSocket", "JWT", "PostgreSQL", "OpenAPI"},
 		}
 	case "hermes-integrations":
 		return model.ProjectDetailData{
@@ -575,7 +504,6 @@ func detailFor(p model.ProjectItem) model.ProjectDetailData {
 				{Title: "Plugin provider registry", Body: "Startup discovery registers 54 plugins spanning web search, browser automation, and image and video generation providers."},
 			},
 			TechStack:   []string{"Swift", "Telegram Bot API", "Discord API", "Slack API", "Webhooks", "Cron", "Docker"},
-			BackendNote: "Runs as private infrastructure on a VPS.",
 			BannerAsset: "/assets/static/projects/hermes-integrations-logs.webp",
 		}
 	case "goknox":
@@ -595,12 +523,12 @@ func detailFor(p model.ProjectItem) model.ProjectDetailData {
 			TechStack: []string{"Go", "Echo", "pgx", "goose", "River", "DBOS", "templ", "htmx", "Alpine", "React", "Inertia", "Tailwind", "Vite+"},
 		}
 	default:
-		return model.ProjectDetailData{Project: p, Tagline: p.Category, LongDesc: []string{p.Description}, TechStack: p.Tags}
+		return model.ProjectDetailData{Project: p, Tagline: p.Description, TechStack: p.Tags}
 	}
 }
 
 func ProjectsList(w http.ResponseWriter, r *http.Request) {
-	if err := pages.Projects(trustItems, allProjects).Render(r.Context(), w); err != nil {
+	if err := pages.Projects(allProjects).Render(r.Context(), w); err != nil {
 		http.Error(w, "Failed to render page", http.StatusInternalServerError)
 	}
 }

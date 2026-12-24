@@ -1,6 +1,8 @@
 package pages
 
 import (
+	"strings"
+
 	"myapp/internal/model"
 	"myapp/ui/layouts"
 	"myapp/ui/modules"
@@ -14,108 +16,62 @@ templ ProjectDetail(d model.ProjectDetailData) {
 		OGImage:     d.Project.LogoAsset,
 		ExtraJSONLD: layouts.ProjectJSONLD(d.Project.Slug, d.Project.Title, d.Project.Description, d.Project.LogoAsset),
 	}) {
-		<div class="public-shell min-h-screen">
-			<section class="mx-auto max-w-7xl px-4 py-20 md:py-32">
-				<a href="/projects" class="mb-12 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
-					@modules.UIIcon("arrow-left", "h-4 w-4")
-					All projects
-				</a>
-				<div class="grid gap-10 lg:grid-cols-[0.72fr_0.28fr] lg:items-end">
-					<div>
-						<h1 class="hero-title max-w-6xl font-semibold">{ d.Project.Title }</h1>
-						<p class="mt-6 max-w-3xl text-xl leading-9 text-muted-foreground">{ d.Tagline }</p>
-						if d.Project.Outcome != "" {
-							<p class="mt-6 max-w-3xl border-l border-border pl-4 text-base leading-7 text-foreground/82">{ d.Project.Outcome }</p>
-						}
-					</div>
-					<div class="public-card rounded-lg p-5">
-						<div class="mb-4 flex items-center gap-3">
-							<div class="grid h-12 w-12 place-items-center overflow-hidden rounded-full border border-border bg-background">
-								if d.Project.LogoAsset != "" {
-									<img src={ d.Project.LogoAsset } alt={ d.Project.Title } width="48" height="48" class="h-full w-full object-cover"/>
-								} else {
-									<span class="font-mono text-xs">{ d.Project.Icon }</span>
-								}
-							</div>
-							<div>
-								<p class="text-sm font-semibold">{ d.Project.Category }</p>
-								<p class="text-sm text-muted-foreground">{ d.Project.RoleTag }</p>
-							</div>
-						</div>
-						<div class="flex flex-wrap gap-2">
-							for _, t := range d.TechStack {
-								<span class="rounded-full bg-muted px-3 py-1 text-xs text-muted-foreground">{ t }</span>
-							}
-						</div>
-					</div>
+		<div class="pb-20 md:pb-28">
+			<section class="page pt-8 md:pt-12">
+				@modules.BackLink("/projects", "All projects")
+				<div class="mt-6 flex items-center gap-5">
+					if d.Project.LogoAsset != "" {
+						<img src={ d.Project.LogoAsset } alt="" width="72" height="72" class="h-14 w-14 shrink-0 rounded-2xl object-cover md:h-[4.5rem] md:w-[4.5rem]"/>
+					}
+					<h1 class="hero-title font-semibold">{ d.Project.Title }</h1>
 				</div>
-				if d.BannerAsset != "" {
-					<div class="public-image-wrap mt-14 aspect-[16/7]" data-motion="image-scale">
-						<img src={ d.BannerAsset } alt={ d.Project.Title + " banner" } class="h-full w-full object-cover transition-transform duration-700 ease-out hover:scale-105"/>
+				<p class="mt-6 max-w-3xl text-lg leading-8 text-muted-foreground md:text-xl">{ d.Tagline }</p>
+				if modules.HasProjectLinks(d.Project) {
+					<div class="mt-8 flex flex-wrap gap-3">
+						@modules.ProjectLinks(d.Project)
 					</div>
-				} else {
-					@modules.ProjectVisual(d.Project, 0, "mt-14 aspect-[16/7] rounded-lg")
+				}
+				if d.BannerAsset != "" {
+					<div class="public-image-wrap mt-12 aspect-[16/7]">
+						<img src={ d.BannerAsset } alt={ d.Project.Title + " banner" } class="h-full w-full object-cover"/>
+					</div>
 				}
 			</section>
 			@modules.ProjectDemo(d.Project)
-			<section class="mx-auto max-w-7xl px-4 py-24 md:py-36" data-motion="pinned-split">
-				<div class="grid gap-12 lg:grid-cols-[0.38fr_0.62fr]">
-					<div data-motion-pin>
-						<h2 class="section-title max-w-xl font-semibold">The shape of the work.</h2>
-						<div class="mt-8 flex flex-wrap gap-3">
-							if d.Project.HasLiveLink {
-								<a href={ templ.SafeURL(d.Project.LiveLink) } target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-semibold text-background">
-									Website
-									@modules.UIIcon("external", "h-4 w-4")
-								</a>
-							}
-							if d.Project.AppStoreLink != "" {
-								<a href={ templ.SafeURL(d.Project.AppStoreLink) } target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-semibold">
-									{ d.Project.IOSLinkLabel() }
-									@modules.UIIcon("external", "h-4 w-4")
-								</a>
-							}
-							if d.Project.MacAppStoreLink != "" {
-								<a href={ templ.SafeURL(d.Project.MacAppStoreLink) } target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-semibold">
-									Mac App Store
-									@modules.UIIcon("external", "h-4 w-4")
-								</a>
-							}
-							if d.Project.GithubLink != "" && d.Project.GithubLink != "Private" {
-								<a href={ templ.SafeURL(d.Project.GithubLink) } target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-semibold">
-									GitHub
-									@modules.UIIcon("external", "h-4 w-4")
-								</a>
-							}
-							for _, l := range d.SocialLinks {
-								<a href={ templ.SafeURL(l.URL) } target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-semibold">
-									{ l.Label }
-									@modules.UIIcon("external", "h-4 w-4")
-								</a>
-							}
-						</div>
+			<section class="page pt-12 md:pt-20">
+				<div class="grid gap-10 lg:grid-cols-[1fr_16rem] lg:gap-16">
+					<div class="space-y-5 text-lg leading-8">
+						for _, para := range d.LongDesc {
+							<p>{ para }</p>
+						}
+						if d.Project.Outcome != "" {
+							<p>{ d.Project.Outcome }</p>
+						}
 					</div>
-					<div class="space-y-8" data-motion-track>
-						<div class="public-card rounded-lg p-8 md:p-10">
-							for _, para := range d.LongDesc {
-								<p class="mb-5 text-lg leading-9 text-muted-foreground last:mb-0">{ para }</p>
-							}
-						</div>
-						if len(d.Features) > 0 {
-							<div class="grid grid-flow-dense gap-px overflow-hidden rounded-lg bg-border md:grid-cols-2">
-								for _, f := range d.Features {
-									<div class="bg-card p-6">
-										<h3 class="text-xl font-semibold">{ f.Title }</h3>
-										<p class="mt-3 text-sm leading-6 text-muted-foreground">{ f.Body }</p>
-									</div>
-								}
+					<dl class="space-y-6 text-sm leading-6">
+						if d.Project.Status != "" {
+							<div>
+								<dt class="font-semibold">Status</dt>
+								<dd class="mt-1 text-muted-foreground">{ d.Project.Status }</dd>
 							</div>
 						}
-						if d.BackendNote != "" {
-							<p class="text-sm text-muted-foreground">{ d.BackendNote }</p>
+						if d.Project.RoleTag == "Client Work" {
+							<div>
+								<dt class="font-semibold">Role</dt>
+								<dd class="mt-1 text-muted-foreground">Client work</dd>
+							</div>
 						}
-					</div>
+						<div>
+							<dt class="font-semibold">Built with</dt>
+							<dd class="mt-1 text-muted-foreground">{ strings.Join(d.TechStack, ", ") }</dd>
+						</div>
+					</dl>
 				</div>
+				if len(d.Features) > 0 {
+					<div class="mt-14 md:mt-20">
+						@modules.FeatureList(d.Features)
+					</div>
+				}
 			</section>
 			@modules.ProjectGallery(d.Project)
 			@modules.ProjectConnector(d.Project)

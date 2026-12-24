@@ -1,7 +1,6 @@
 package pages
 
 import (
-	"fmt"
 	"strconv"
 
 	"myapp/internal/service"
@@ -17,62 +16,50 @@ templ Apps(results []service.AppMetricsResult) {
 		Description: "Every product this studio runs, with the number of people using each one.",
 		NoIndex:     true,
 	}) {
-		<div class="public-shell min-h-screen">
-			<section class="mx-auto max-w-6xl px-4 pt-24 md:pt-32">
-				<p class="font-mono text-xs tracking-[0.18em] text-muted-foreground">PORTFOLIO / USERS</p>
-				<h1 class="hero-title mt-6 max-w-4xl font-semibold">Who's using what.</h1>
-				<p class="mt-8 max-w-2xl text-lg leading-8 text-muted-foreground md:text-xl">
-					Every product this studio runs, and how many people have an account on it.
-					Each figure is read straight from that app's own database, so this is the
-					real number, not a launch-day estimate.
+		<div class="pb-20 md:pb-28">
+			<section class="page pt-14 md:pt-20">
+				<h1 class="hero-title font-semibold">Apps in production</h1>
+				<p class="mt-5 max-w-3xl text-lg leading-8 text-muted-foreground">
+					How many people have an account on each product.
 				</p>
 			</section>
 			@appsOpsStrip(results)
-			<section class="mx-auto max-w-6xl px-4 pt-16 pb-24 md:pb-32">
+			<section class="page pt-10">
 				if len(results) == 0 {
 					<p class="stat-panel-empty">No apps registered.</p>
 				} else {
-					<div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+					<div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
 						for _, r := range results {
 							@appCard(r)
 						}
 					</div>
 				}
-				<p class="mt-14 max-w-2xl text-sm leading-6 text-muted-foreground">
-					How this works: each backend exposes a single number behind a shared secret,
-					this server asks all of them at once and keeps the answer for a minute. An app
-					that does not answer shows a dash rather than a guess.
-				</p>
 			</section>
 		</div>
 	}
 }
 
-// appsOpsStrip mirrors the stats page strip: hairline rules, mono figures.
+// appsOpsStrip mirrors the stats page strip.
 templ appsOpsStrip(results []service.AppMetricsResult) {
-	<section class="ops-strip mt-14" aria-label="Portfolio totals" data-reveal>
-		<div class="mx-auto grid max-w-6xl grid-cols-2 gap-x-8 px-4 md:grid-cols-4">
+	<section class="ops-strip mt-10" aria-label="Portfolio totals">
+		<div class="page grid grid-cols-3 gap-x-8">
 			<div class="ops-metric">
-				<span class="ops-metric-label">APPS</span>
+				<span class="ops-metric-label">Total users</span>
+				<span class="ops-metric-value" data-metric="usersTotal">{ formatCount(service.TotalUsers(results)) }</span>
+			</div>
+			<div class="ops-metric">
+				<span class="ops-metric-label">Apps</span>
 				<span class="ops-metric-value" data-metric="apps">{ strconv.Itoa(len(results)) }</span>
 			</div>
 			<div class="ops-metric">
-				<span class="ops-metric-label">REPORTING</span>
+				<span class="ops-metric-label">Reporting</span>
 				<span class="ops-metric-value" data-metric="reporting">{ strconv.Itoa(service.ReportingCount(results)) }</span>
-			</div>
-			<div class="ops-metric">
-				<span class="ops-metric-label">USERS TOTAL</span>
-				<span class="ops-metric-value" data-live="true" data-metric="usersTotal">{ formatCount(service.TotalUsers(results)) }</span>
-			</div>
-			<div class="ops-metric">
-				<span class="ops-metric-label">REFRESH</span>
-				<span class="ops-metric-value">60s</span>
 			</div>
 		</div>
 	</section>
 }
 
-// appCard is one product. The count is the hero; everything else is caption.
+// appCard is one product. The status only appears when there is no figure.
 templ appCard(r service.AppMetricsResult) {
 	<article
 		class="app-card"
@@ -80,35 +67,26 @@ templ appCard(r service.AppMetricsResult) {
 		data-app={ r.App.Slug }
 		data-state={ appState(r) }
 	>
-		<p class="app-card-eyebrow">{ fmt.Sprintf("%s / %s", upper(r.App.Slug), unit(r.App)) }</p>
-		if r.Users != nil {
-			<p class="app-card-value" data-live="true">{ formatCount(*r.Users) }</p>
-		} else {
-			<p class="app-card-value app-card-value-empty" aria-label="unavailable">&mdash;</p>
-		}
 		<h2 class="app-card-name">{ r.App.Name }</h2>
 		<p class="app-card-description">{ r.App.Description }</p>
-		<p class="app-card-status">
-			if r.Users != nil && r.App.Visitors {
-				web visitors, each browser once a day; no address stored
-			} else if r.Users != nil {
-				live from the app's database
-			} else if r.Err == service.ErrNotConfigured {
-				not connected yet
+		<p class="app-card-figure">
+			if r.Users != nil {
+				<span class="app-card-value" data-live="true">{ formatCount(*r.Users) }</span>
+				if r.App.Visitors {
+					<span title="Web visitors, each browser once a day; no address stored">visitors, last 30 days</span>
+				} else {
+					<span>users</span>
+				}
 			} else {
-				unavailable right now
+				<span class="app-card-value app-card-value-empty" aria-hidden="true">&mdash;</span>
+				if r.Err == service.ErrNotConfigured {
+					<span>not connected yet</span>
+				} else {
+					<span class="text-destructive">unavailable right now</span>
+				}
 			}
 		</p>
 	</article>
-}
-
-// unit is what an app's figure counts: accounts, or for an app without
-// them, web visitors over 30 days.
-func unit(a service.AppEntry) string {
-	if a.Visitors {
-		return "VISITORS, 30 DAYS"
-	}
-	return "USERS"
 }
 
 func appState(r service.AppMetricsResult) string {
@@ -121,8 +99,7 @@ func appState(r service.AppMetricsResult) string {
 	return "unavailable"
 }
 
-// formatCount groups thousands with a thin space so 12345 reads as 12 345,
-// which sits better in a mono figure than a comma does.
+// formatCount groups thousands with a space: 12345 reads as 12 345.
 func formatCount(n int64) string {
 	s := strconv.FormatInt(n, 10)
 	neg := false
@@ -141,14 +118,4 @@ func formatCount(n int64) string {
 		return "-" + string(out)
 	}
 	return string(out)
-}
-
-func upper(s string) string {
-	b := []byte(s)
-	for i, c := range b {
-		if c >= 'a' && c <= 'z' {
-			b[i] = c - 32
-		}
-	}
-	return string(b)
 }

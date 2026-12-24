@@ -1,0 +1,36 @@
+package modules
+
+import "myapp/internal/model"
+
+// ProjectLinks are a case study's ways out. The first link is the primary one;
+// a project with only a repository gets that as its primary.
+templ ProjectLinks(p model.ProjectItem) {
+	for i, l := range projectLinks(p) {
+		<a href={ templ.SafeURL(l.URL) } target="_blank" rel="noopener noreferrer" class={ "btn", templ.KV("btn-primary", i == 0) }>
+			{ l.Label }
+			@UIIcon("external", "h-4 w-4")
+		</a>
+	}
+}
+
+func HasProjectLinks(p model.ProjectItem) bool {
+	return len(projectLinks(p)) > 0
+}
+
+func projectLinks(p model.ProjectItem) []model.DetailLink {
+	var out []model.DetailLink
+	add := func(label, url string) {
+		if url != "" {
+			out = append(out, model.DetailLink{Label: label, URL: url})
+		}
+	}
+	if p.HasLiveLink {
+		add("Website", p.LiveLink)
+	}
+	add(p.IOSLinkLabel(), p.AppStoreLink)
+	add("Mac App Store", p.MacAppStoreLink)
+	if p.GithubLink != "Private" {
+		add("GitHub", p.GithubLink)
+	}
+	return out
+}

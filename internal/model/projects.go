@@ -3,16 +3,14 @@ package model
 import "strings"
 
 type ProjectItem struct {
-	Slug         string
-	Title        string
-	RoleTag      string
-	Description  string
-	Outcome      string
-	Tags         []string
-	Category     string
-	DisplayGroup string
-	GithubLink   string
-	LiveLink     string
+	Slug        string
+	Title       string
+	RoleTag     string
+	Description string
+	Outcome     string
+	Tags        []string
+	GithubLink  string
+	LiveLink    string
 	// AppStoreLink is the iOS distribution URL: App Store or a public TestFlight join.
 	AppStoreLink string
 	// MacAppStoreLink is the Mac App Store URL. A universal purchase shares
@@ -30,21 +28,17 @@ type ProjectItem struct {
 	// ("Private financial command center, web + iPhone"). Keep it under
 	// ~60 characters; the long form lives in ProjectDetailData.Tagline.
 	Tagline string
-	// Highlights are the three short bullets a featured card shows under the
-	// description. One line each, no trailing period; the card renders at
+	// Highlights are the three short bullets a featured card shows in place of
+	// the description. One line each, no trailing period; the card renders at
 	// most three and omits the block entirely when the slice is empty.
 	Highlights []string
 
-	// Proof slot: templates render the screenshot only when it is set.
-	ScreenshotAsset string
-	ScreenshotAlt   string
-
 	// Gallery is the case-study strip on a project's detail page: a row of
-	// shots under one label and one caption. Like the screenshot it
-	// stays empty until real images exist, and the whole section is absent
-	// when it is — never an empty frame standing in for one.
+	// shots under one label and one caption. It stays empty until real images
+	// exist, and the whole section is absent when it is — never an empty frame
+	// standing in for one.
 	Gallery        []GalleryShot
-	GalleryLabel   string // right-aligned kicker, e.g. "App Store screenshots"
+	GalleryLabel   string // section heading, e.g. "iPhone screenshots"
 	GalleryCaption string
 
 	// Demo is the product walkthrough video on the detail page. Like the
@@ -52,7 +46,7 @@ type ProjectItem struct {
 	Demo ProjectDemo
 
 	// Connector is the product's remote MCP server. When MCPURL is set, the
-	// detail page shows "Connect your AI assistant" and cards show an MCP chip.
+	// detail page shows "Connect your AI assistant" and cards list MCP.
 	Connector ProjectConnector
 }
 
@@ -92,11 +86,6 @@ type GalleryShot struct {
 	Alt string
 }
 
-type TrustItem struct {
-	Value string
-	Label string
-}
-
 type DetailFeature struct {
 	Title string
 	Body  string
@@ -113,15 +102,7 @@ type ProjectDetailData struct {
 	LongDesc    []string
 	Features    []DetailFeature
 	TechStack   []string
-	SocialLinks []DetailLink
-	BackendNote string
 	BannerAsset string
-}
-
-type LuminaStep struct {
-	Num   string
-	Title string
-	Body  string
 }
 
 // IOSLinkLabel is the public name for AppStoreLink.

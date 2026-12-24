@@ -59,7 +59,7 @@ func TestProjectGalleryOmitsBlankLabelAndCaption(t *testing.T) {
 		Gallery: []model.GalleryShot{{Src: "/assets/static/projects/x.webp", Alt: "x"}},
 	})
 
-	assert.Contains(t, body, "Fandemic")
-	assert.NotContains(t, body, "tracking-[0.16em]", "no label element when GalleryLabel is empty")
-	assert.NotContains(t, body, "mt-8 max-w-xl", "no caption element when GalleryCaption is empty")
+	assert.Contains(t, body, "Fandemic gallery")
+	assert.Contains(t, body, ">Screenshots</h2>", "a plain heading when GalleryLabel is empty")
+	assert.NotContains(t, body, "gallery-caption", "no caption element when GalleryCaption is empty")
 }

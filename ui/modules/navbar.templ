@@ -1,8 +1,8 @@
 package modules
 
 templ Navbar(activePage string) {
-	<nav class="sticky top-0 z-50 px-3 py-3">
-		<div class="mx-auto flex max-w-7xl items-center justify-between rounded-full border border-border/70 bg-background/85 px-4 py-2 shadow-[0_18px_60px_rgba(0,0,0,0.08)] backdrop-blur-xl">
+	<nav class="page sticky top-0 z-50 py-3">
+		<div class="flex items-center justify-between rounded-full border border-border bg-background px-4 py-2">
 			<a href="/" class="flex items-center gap-3 font-semibold tracking-tight" aria-label="FC2S home, Fernando Correia Software Studio">
 				@BrandMark(false, "")
 				<span class="hidden text-sm text-muted-foreground sm:inline">Software Studio</span>
@@ -13,7 +13,7 @@ templ Navbar(activePage string) {
 				@navLink("/curriculum", "CV", activePage == "curriculum")
 				@navLink("/stack", "Stack", activePage == "stack")
 				@navLink("/blog", "Blog", activePage == "blog")
-				@navLink("/bookmarks", "Garden", activePage == "bookmarks")
+				@navLink("/bookmarks", "Bookmarks", activePage == "bookmarks")
 				@navLink("/play", "Play", activePage == "play")
 				@navLink("/stats", "Live", activePage == "stats")
 				// GitHub is the first thing to go when the bar is tight: it is a
@@ -29,10 +29,9 @@ templ Navbar(activePage string) {
 				// The label is the widest single item in the bar. Below xl it drops
 				// the verb rather than the button, which is what buys the room to
 				// keep all eight links on screen at laptop width.
-				<a href="/proposal" class="ml-1 inline-flex items-center gap-2 rounded-full bg-foreground px-4 py-2 text-sm font-semibold text-background transition hover:opacity-90 active:scale-[0.97]">
+				<a href="/proposal" class="btn btn-primary ml-1">
 					<span class="hidden xl:inline">Request proposal</span>
 					<span class="xl:hidden">Proposal</span>
-					@UIIcon("arrow-right", "h-4 w-4")
 				</a>
 			</div>
 			<div
@@ -88,7 +87,7 @@ templ Navbar(activePage string) {
 							role="dialog"
 							aria-modal="true"
 							aria-label="Site menu"
-							class="absolute inset-y-0 right-0 flex h-[100dvh] w-full flex-col overflow-y-auto bg-background px-6 pb-8 pt-[max(1.5rem,env(safe-area-inset-top))] shadow-xl min-[640px]:max-w-sm"
+							class="absolute inset-y-0 right-0 flex h-[100dvh] w-full flex-col overflow-y-auto bg-background px-6 pb-8 pt-[max(1.5rem,env(safe-area-inset-top))] min-[640px]:max-w-sm"
 						>
 							<div class="mb-6 flex items-center justify-between">
 								<a href="/" class="flex items-center gap-2 font-semibold" @click="open=false" aria-label="FC2S home, Fernando Correia Software Studio">
@@ -104,20 +103,18 @@ templ Navbar(activePage string) {
 							@mobileNavLink("/curriculum", "CV", activePage == "curriculum")
 							@mobileNavLink("/stack", "Stack", activePage == "stack")
 							@mobileNavLink("/blog", "Blog", activePage == "blog")
-							@mobileNavLink("/bookmarks", "Garden", activePage == "bookmarks")
+							@mobileNavLink("/bookmarks", "Bookmarks", activePage == "bookmarks")
 							@mobileNavLink("/play", "Play", activePage == "play")
 							@mobileNavLink("/stats", "Live", activePage == "stats")
 							<a href="https://github.com/FACorreiaa" target="_blank" rel="noopener noreferrer" @click="open=false" class="flex min-h-11 items-center rounded-md px-3 py-3 text-base text-muted-foreground hover:bg-accent hover:text-foreground">
 								GitHub
 							</a>
 							<div class="mt-auto flex flex-col gap-2 border-t border-border pt-4">
-								<a href="/proposal" @click="open=false" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-foreground px-4 py-2 text-center text-sm font-semibold text-background">
+								<a href="/proposal" @click="open=false" class="btn btn-primary">
 									Request proposal
-									@UIIcon("arrow-right", "h-4 w-4")
 								</a>
-								<a href="mailto:fernando@facorreia.com" @click="open=false" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-border px-4 py-2 text-center text-sm font-semibold">
+								<a href="mailto:fernando@facorreia.com" @click="open=false" class="btn">
 									Email
-									@UIIcon("mail", "h-4 w-4")
 								</a>
 							</div>
 						</nav>
@@ -133,7 +130,7 @@ templ Navbar(activePage string) {
 // rather than collapsing to a hamburger on a screen with room for it.
 templ navLink(href, label string, active bool) {
 	if active {
-		<a href={ templ.SafeURL(href) } class="rounded-full bg-accent px-2 py-1.5 text-sm font-medium xl:px-3">{ label }</a>
+		<a href={ templ.SafeURL(href) } class="rounded-full bg-accent px-2 py-1.5 text-sm xl:px-3">{ label }</a>
 	} else {
 		<a href={ templ.SafeURL(href) } class="rounded-full px-2 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground xl:px-3">{ label }</a>
 	}
@@ -141,7 +138,7 @@ templ navLink(href, label string, active bool) {
 
 templ mobileNavLink(href, label string, active bool) {
 	if active {
-		<a href={ templ.SafeURL(href) } @click="open=false" class="flex min-h-11 items-center rounded-md bg-accent px-3 py-3 text-base font-medium">{ label }</a>
+		<a href={ templ.SafeURL(href) } @click="open=false" class="flex min-h-11 items-center rounded-md bg-accent px-3 py-3 text-base">{ label }</a>
 	} else {
 		<a href={ templ.SafeURL(href) } @click="open=false" class="flex min-h-11 items-center rounded-md px-3 py-3 text-base text-muted-foreground hover:bg-accent hover:text-foreground">{ label }</a>
 	}

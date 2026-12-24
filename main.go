@@ -53,7 +53,6 @@ func main() {
 	// The directory should contain raw/ at its root.
 	vaultFS := os.DirFS(getEnvOrDefault("VAULT_PATH", "./vault"))
 	bookmarkStore := service.NewBookmarkStore(vaultFS)
-	blogTracker := service.NewBlogTracker()
 
 	visitTracker := service.NewVisitTracker(q)
 	visitTracker.Start(ctx)
@@ -88,7 +87,7 @@ func main() {
 	mux.HandleFunc("GET /play", handler.Play)
 
 	// Blog
-	blog := &handler.BlogHandler{Q: q, Tracker: blogTracker}
+	blog := &handler.BlogHandler{Q: q}
 	mux.HandleFunc("GET /blog", blog.List)
 	mux.HandleFunc("GET /blog/{slug}", blog.Post)
 

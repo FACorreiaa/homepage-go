@@ -447,16 +447,6 @@ func BuildBookmarkIndex(vaultFS fs.FS) BookmarkIndex {
 	}
 }
 
-// CrossLinkCount is the number of wikilink edges between notes (the graph
-// also holds one structural edge per note to its category hub).
-func (idx BookmarkIndex) CrossLinkCount() int {
-	n := len(idx.GraphData.Links) - len(idx.Files)
-	if n < 0 {
-		n = 0
-	}
-	return n
-}
-
 // Filter returns one page of notes matching a search query and/or category,
 // plus the total match count. sortKey: "date" (default), "name", "category".
 func (idx BookmarkIndex) Filter(q, category, sortKey string, page, perPage int) ([]VaultFile, int) {

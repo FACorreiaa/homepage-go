@@ -99,7 +99,6 @@ Optional:
 The app also uses these internal paths from `docker-compose.yml`:
 
 - `DATABASE_PATH=/var/lib/facorreia-site/studio.sqlite`
-- `BLOG_STATS_PATH=/var/lib/facorreia-site/blog_stats.json`
 - `VAULT_PATH=/app/vault`
 
 Protect `.env`:
@@ -117,7 +116,7 @@ docker compose up -d
 docker compose ps
 ```
 
-`studio_data` is the persistent Docker volume used for SQLite and blog stats. You
+`studio_data` is the persistent Docker volume used for SQLite. You
 do not need a host folder at `/var/lib/facorreia-site`.
 
 ## Production (legacy)
@@ -155,7 +154,6 @@ curl -fsS http://localhost:8090/healthz
 The container reads:
 
 - `DATABASE_PATH=/var/lib/facorreia-site/studio.sqlite`
-- `BLOG_STATS_PATH=/var/lib/facorreia-site/blog_stats.json`
 - `VAULT_PATH=/app/vault`
 
 For fresh production bookmark content, sync the Obsidian vault to
@@ -177,7 +175,7 @@ Keep the production setup intentionally small:
 
 - Caddy terminates HTTPS and proxies to the Go container.
 - Docker Compose runs one app service with `restart: unless-stopped`.
-- SQLite and blog stats live in the `studio_data` Docker volume.
+- SQLite lives in the `studio_data` Docker volume.
 - Proposal leads are saved in SQLite first; Discord notification is best-effort.
 - External uptime monitoring should check `https://facorreia.com/healthz`.
 

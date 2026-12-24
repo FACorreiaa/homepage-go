@@ -14,89 +14,37 @@ import (
 
 templ Home(stats service.StatsSnapshot, featured []model.ProjectItem) {
 	@layouts.BaseLayout(layouts.LayoutProps{
-		Title:        "Fernando Correia | Software Engineer (Go, Swift, SwiftUI & Kubernetes)",
-		ActivePage:   "home",
-		Description:  "Portugal-based solo engineer. Design, build, ship, and operate product systems: SwiftUI on iOS, Go on the server, Kubernetes in production. Hire for contract delivery or full-time roles.",
+		Title:       "Fernando Correia | Software Engineer (Go, Swift, SwiftUI & Kubernetes)",
+		ActivePage:  "home",
+		Description: "Portugal-based solo engineer. Design, build, ship, and operate product systems: SwiftUI on iOS, Go on the server, Kubernetes in production. Hire for contract delivery or full-time roles.",
 	}) {
-		<div class="public-shell min-h-screen">
+		<div class="pb-20 md:pb-28">
 			@modules.Marquee(marqueeItems)
-			<section class="mx-auto max-w-7xl px-4 pt-20 md:pt-28">
+			<section class="page pt-12 md:pt-16">
 				<h1 class="wordmark">Fernando <span class="wordmark-accent">Correia</span></h1>
-			</section>
-			<section class="mx-auto max-w-6xl px-4 pt-24 md:pt-32">
-				<p class="font-mono text-xs tracking-[0.18em] text-muted-foreground">PORTO, PT / SOLO PRACTICE / AVAILABLE Q4</p>
-				<h2 class="hero-title mt-6 max-w-4xl font-semibold">
+				<h2 class="hero-title mt-10 font-semibold md:mt-12">
 					One engineer, the whole stack, in production.
 				</h2>
-				<p class="mt-8 max-w-2xl text-lg leading-8 text-muted-foreground md:text-xl">
+				<p class="mt-5 max-w-3xl text-lg leading-8 text-muted-foreground">
 					I design, build, ship, and operate product systems: SwiftUI on the phone, Go on the server,
-					Kubernetes underneath. This site included. The numbers below are its own.
+					Kubernetes underneath.
 				</p>
 			</section>
 			// The reel sits between the claim and the numbers that back it: it shows
 			// what "the whole stack, in production" has produced.
-			<section class="mx-auto max-w-6xl px-4 pt-14 md:pt-20" aria-label="Showreel">
+			<section class="page pt-10 md:pt-12" aria-label="Showreel">
 				@modules.Showreel()
 			</section>
 			@opsStrip(stats)
-			<section class="mx-auto max-w-6xl px-4 pt-20 md:pt-28">
-				<div class="grid gap-5 md:grid-cols-2">
-					<div class="fork-panel fork-panel--trail" data-reveal>
-						<p class="fork-panel-label">YOU NEED A CONTRACTOR</p>
-						<p class="mt-5 text-base leading-7 text-foreground/80">
-							Ship the product with one senior engineer instead of a team you have to assemble
-							first. Design through deployment, one person accountable for all of it.
-						</p>
-						<div class="mt-auto pt-8">
-							<a href="/proposal" class="inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-semibold text-background transition hover:opacity-90 active:scale-[0.97]">
-								Request proposal
-								@modules.UIIcon("arrow-right", "h-4 w-4")
-							</a>
-						</div>
-					</div>
-					<div class="fork-panel fork-panel--go" data-reveal>
-						<p class="fork-panel-label">YOU'RE HIRING</p>
-						<p class="mt-5 text-base leading-7 text-foreground/80">
-							Ten years, four countries, and case studies where I owned the whole system, not a
-							slice of it.
-						</p>
-						<div class="mt-auto pt-8">
-							<a href="/curriculum" class="inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-semibold text-background transition hover:opacity-90 active:scale-[0.97]">
-								View CV
-								@modules.UIIcon("arrow-right", "h-4 w-4")
-							</a>
-						</div>
-					</div>
-					<div class="fork-panel fork-panel--signal" data-reveal>
-						<p class="fork-panel-label">WRITING</p>
-						<p class="mt-5 text-base leading-7 text-foreground/80">
-							Notes on architecture, iOS, and solo product work, written while the decisions
-							were still open.
-						</p>
-						<div class="mt-auto pt-8">
-							@indexPanelLink("/blog", "Read the blog")
-						</div>
-					</div>
-					<div class="fork-panel fork-panel--ink" data-reveal>
-						<p class="fork-panel-label">THE ARCHIVE</p>
-						<p class="mt-5 text-base leading-7 text-foreground/80">
-							An Obsidian vault of research fragments and links, indexed here as it syncs.
-						</p>
-						<div class="mt-auto pt-8">
-							@indexPanelLink("/bookmarks", "Open the archive")
-						</div>
-					</div>
-				</div>
+			<section class="page grid gap-5 pt-16 md:grid-cols-2 md:pt-24">
+				@indexPanel("You need a contractor", "Ship the product with one senior engineer instead of a team you have to assemble first. Design through deployment, one person accountable for all of it.", "/proposal", "Request proposal")
+				@indexPanel("You're hiring", "Ten years, four countries, and case studies where I owned the whole system.", "/curriculum", "View CV")
+				@indexPanel("Blog", "Notes on architecture, iOS, and solo product work.", "/blog", "Read the blog")
+				@indexPanel("Bookmarks", "Research notes and links from my Obsidian vault.", "/bookmarks", "Open bookmarks")
 			</section>
-			<section class="px-4 pt-24 md:pt-32">
-				@modules.FeaturedProjectsSection(
-					featured,
-					"Featured projects",
-					"Hosted products and systems I shipped and still stand behind.",
-					true,
-				)
+			<section class="page pt-16 md:pt-24">
+				@modules.FeaturedProjectsSection(featured, "Featured projects", true)
 			</section>
-			<div class="pb-24 md:pb-32"></div>
 		</div>
 		<script type="module" src={ assets.URL("static/showreel.js") }></script>
 	}
@@ -110,42 +58,42 @@ var marqueeItems = []string{
 	"HTMX", "TEMPL", "TAILWIND", "SQLITE", "HETZNER", "TERRAFORM",
 }
 
-// indexPanelLink is the quieter sibling of the two conversion CTAs: the writing
-// and archive panels are navigation, so they get an outline rather than the
-// filled button that asks for a decision.
-templ indexPanelLink(href, label string) {
-	<a href={ templ.SafeURL(href) } class="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-semibold transition hover:border-foreground/40 hover:bg-muted active:scale-[0.97]">
-		{ label }
-		@modules.UIIcon("arrow-right", "h-4 w-4")
-	</a>
+// indexPanel is one of the four ways on from the landing page. The contractor
+// and hiring panels are deliberately equal weight: neither path is the default.
+templ indexPanel(title, text, href, action string) {
+	<div class="fork-panel" data-reveal>
+		<h2 class="text-xl font-semibold tracking-tight">{ title }</h2>
+		<p class="mb-6 mt-2 leading-7 text-muted-foreground">{ text }</p>
+		<a href={ templ.SafeURL(href) } class="btn mt-auto">{ action }</a>
+	</div>
 }
 
 // opsStrip is the thesis made checkable: the claim above it is "I operate what
 // I build", and these are this server's own numbers, low ones included.
 templ opsStrip(stats service.StatsSnapshot) {
-	<section class="ops-strip mt-16 md:mt-20" aria-label="Live site telemetry">
-		<div class="mx-auto grid max-w-6xl grid-cols-2 gap-x-8 px-4 md:grid-cols-4">
+	<section class="ops-strip mt-12 md:mt-16" aria-label="Live site telemetry">
+		<div class="page grid grid-cols-2 gap-x-8 md:grid-cols-4">
 			<div class="ops-metric">
-				<span class="ops-metric-label">SERVING FROM</span>
+				<span class="ops-metric-label">Serving from</span>
 				<span class="ops-metric-value">{ stats.ServingFrom }</span>
 			</div>
 			<div class="ops-metric">
-				<span class="ops-metric-label">UPTIME</span>
+				<span class="ops-metric-label">Uptime</span>
 				<span class="ops-metric-value">{ formatUptime(stats.Uptime) }</span>
 			</div>
 			<div class="ops-metric">
-				<span class="ops-metric-label">VIEWS 24H</span>
+				<span class="ops-metric-label">Views, last 24 hours</span>
 				<span class="ops-metric-value">{ fmt.Sprintf("%d", stats.Views24h) }</span>
 			</div>
 			<div class="ops-metric">
-				<span class="ops-metric-label">VISITORS NOW</span>
+				<span class="ops-metric-label">Visitors now</span>
 				<span class="ops-metric-value" data-live="true">{ fmt.Sprintf("%d", stats.VisitorsNow) }</span>
 			</div>
 		</div>
-		<div class="mx-auto max-w-6xl px-4 pb-5">
-			<a href="/stats" class="inline-flex items-center gap-2 font-mono text-xs tracking-[0.14em] text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground">
-				WATCH IT LIVE
-				@modules.UIIcon("arrow-right", "h-3.5 w-3.5")
+		<div class="page pb-3">
+			<a href="/stats" class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold hover:underline hover:underline-offset-4">
+				See this site's live traffic
+				@modules.UIIcon("arrow-right", "h-4 w-4")
 			</a>
 		</div>
 	</section>
