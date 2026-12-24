@@ -38,3 +38,11 @@ func TestDashboardLinksToEveryPostsEditor(t *testing.T) {
 	assert.Contains(t, body, `href="/admin/blog/two/edit"`)
 	assert.Contains(t, body, `href="/admin/blog/new"`)
 }
+
+func TestDashboardAsksBeforeDeletingALead(t *testing.T) {
+	body := renderDashboard(t, []db.ProposalLead{{ID: "a1", Name: "Ana"}, {ID: "b2", Name: "Rui"}}, nil)
+	assert.Contains(t, body, `method="POST" action="/admin/leads/a1/delete"`)
+	assert.Contains(t, body, `method="POST" action="/admin/leads/b2/delete"`)
+	assert.Contains(t, body, "This cannot be undone.")
+	assert.NotContains(t, body, "<details open", "the delete step stays closed until asked for")
+}

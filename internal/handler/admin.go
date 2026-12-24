@@ -51,6 +51,16 @@ func (h *AdminHandler) Dashboard(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
+// DeleteLead removes one proposal request for good. A request that is already
+// gone, as after a double click, is not an error.
+func (h *AdminHandler) DeleteLead(w http.ResponseWriter, r *http.Request) {
+	if err := h.Q.DeleteProposalLead(r.Context(), r.PathValue("id")); err != nil {
+		http.Error(w, "The request could not be deleted. Go back and try again.", http.StatusInternalServerError)
+		return
+	}
+	http.Redirect(w, r, "/admin/dashboard", http.StatusSeeOther)
+}
+
 func (h *AdminHandler) Logout(w http.ResponseWriter, r *http.Request) {
 	sess.Clear(w, r)
 	http.Redirect(w, r, "/", http.StatusSeeOther)

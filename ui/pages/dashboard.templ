@@ -65,6 +65,16 @@ templ leadItem(l db.ProposalLead) {
 			@leadFact("Timeline", l.Timeline.String)
 		</dl>
 		<p class="mt-4 whitespace-pre-line break-words leading-7">{ l.Details }</p>
+		<details class="group mt-4 flex flex-wrap items-center gap-3">
+			<summary class="btn cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+				<span class="group-open:hidden">Delete<span class="sr-only">{ " the request from " + l.Name }</span></span>
+				<span class="hidden group-open:inline">Keep<span class="sr-only">{ " the request from " + l.Name }</span></span>
+			</summary>
+			<form method="POST" action={ templ.SafeURL("/admin/leads/" + l.ID + "/delete") } class="flex flex-wrap items-center gap-x-4 gap-y-2">
+				<p class="text-sm">This cannot be undone.</p>
+				<button type="submit" class="btn text-destructive">Delete permanently</button>
+			</form>
+		</details>
 	</li>
 }
 
