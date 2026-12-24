@@ -16,6 +16,7 @@ import (
 	"myapp/internal/service"
 	sess "myapp/internal/session"
 	"myapp/ui/layouts"
+	"myapp/ui/modules"
 	"myapp/ui/pages"
 
 	"github.com/joho/godotenv"
@@ -148,7 +149,7 @@ func main() {
 	procs := runtime.GOMAXPROCS(0) //nolint:forbidigo // 0 reads the value, it sets nothing
 	fmt.Printf("Server is running on http://localhost:%s (gomaxprocs=%d GOMAXPROCS=%q GODEBUG=%q)\n",
 		port, procs, os.Getenv("GOMAXPROCS"), os.Getenv("GODEBUG"))
-	if err := http.ListenAndServe(":"+port, withVisitTracking(visitTracker, withRequestPath(mux))); err != nil {
+	if err := http.ListenAndServe(":"+port, withVisitTracking(visitTracker, withRequestPath(withBookmarks(bookmarkStore, mux)))); err != nil {
 		panic(err)
 	}
 }
@@ -189,6 +190,15 @@ func withoutTrailingSlash(mux *http.ServeMux, r *http.Request) (string, bool) {
 func withRequestPath(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		next.ServeHTTP(w, r.WithContext(layouts.WithRequestPath(r.Context(), r.URL.Path)))
+	})
+}
+
+// withBookmarks tells templates whether the vault holds any notes. It asks the
+// store on every request, so the links appear by themselves after a vault sync.
+func withBookmarks(store *service.BookmarkStore, next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		has := len(store.Index().Files) > 0
+		next.ServeHTTP(w, r.WithContext(modules.WithBookmarks(r.Context(), has)))
 	})
 }
 

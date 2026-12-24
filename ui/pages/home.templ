@@ -40,7 +40,9 @@ templ Home(stats service.StatsSnapshot, featured []model.ProjectItem) {
 				@indexPanel("You need a contractor", "Ship the product with one senior engineer instead of a team you have to assemble first. Design through deployment, one person accountable for all of it.", "/proposal", "Request proposal")
 				@indexPanel("You're hiring", "Ten years, four countries, and case studies where I owned the whole system.", "/curriculum", "View CV")
 				@indexPanel("Blog", "Notes on architecture, iOS, and solo product work.", "/blog", "Read the blog")
-				@indexPanel("Bookmarks", "Research notes and links from my Obsidian vault.", "/bookmarks", "Open bookmarks")
+				if modules.HasBookmarks(ctx) {
+					@indexPanel("Bookmarks", "Research notes and links from my Obsidian vault.", "/bookmarks", "Open bookmarks")
+				}
 			</section>
 			<section class="page pt-16 md:pt-24">
 				@modules.FeaturedProjectsSection(featured, "Featured projects", true)
@@ -58,7 +60,7 @@ var marqueeItems = []string{
 	"HTMX", "TEMPL", "TAILWIND", "SQLITE", "HETZNER", "TERRAFORM",
 }
 
-// indexPanel is one of the four ways on from the landing page. The contractor
+// indexPanel is one of the ways on from the landing page. The contractor
 // and hiring panels are deliberately equal weight: neither path is the default.
 templ indexPanel(title, text, href, action string) {
 	<div class="fork-panel" data-reveal>
