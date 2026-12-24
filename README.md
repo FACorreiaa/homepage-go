@@ -86,9 +86,9 @@ cp .env.example .env
 Set at least these values in `.env`:
 
 - `GO_ENV=production`
-- `SESSION_SECRET` (strong random value)
+- `SESSION_SECRET` (strong random value; empty means a restart ends the admin session)
 - `ADMIN_EMAIL`
-- `ADMIN_PASSWORD`
+- `ADMIN_PASSWORD` (at most 72 bytes; read at every start, and empty closes the admin login)
 - `HOST_VAULT_PATH=/opt/facorreia-site-go/vault`
 
 Optional:
