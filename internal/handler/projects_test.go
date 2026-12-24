@@ -19,6 +19,7 @@ const (
 	rumosolWebsiteURL   = "https://rumosol.com"
 	rumosolAppStoreURL  = "https://apps.apple.com/pt/app/rumosol/id6815721581?l=en-GB"
 	lugarlyWebsiteURL   = "https://lugarly.com"
+	lugarlyAppStoreURL  = "https://apps.apple.com/pt/app/lugarly-city-trip-planner/id6814013376?l=en-GB"
 	luminaWebsiteURL    = "https://app.luminavault.fyi"
 	luminaTestFlightURL = "https://testflight.apple.com/join/s1qKaww4"
 )
@@ -60,6 +61,7 @@ func TestProjectsList(t *testing.T) {
 	assert.Contains(t, body, `href="`+rumosolWebsiteURL+`"`)
 	assert.Contains(t, body, `href="`+rumosolAppStoreURL+`"`)
 	assert.Contains(t, body, `href="`+lugarlyWebsiteURL+`"`)
+	assert.Contains(t, body, `href="`+lugarlyAppStoreURL+`"`)
 	assert.Contains(t, body, "rumosol.com")
 	assert.Contains(t, body, "lugarly.com")
 	assert.Contains(t, body, `href="`+luminaWebsiteURL+`"`)
@@ -139,6 +141,7 @@ func TestProjectDetail(t *testing.T) {
 			if tt.slug == "lugarly" {
 				body := w.Body.String()
 				assert.Contains(t, body, `href="`+lugarlyWebsiteURL+`"`)
+				assert.Contains(t, body, `href="`+lugarlyAppStoreURL+`"`)
 				assert.Contains(t, body, "/assets/static/projects/lugarly/landing.webp")
 				assert.Contains(t, body, "trip you can keep")
 			}
