@@ -1,0 +1,46 @@
+package modules
+
+import "myapp/assets"
+
+// ProductStage is the first thing under the hero: one shipped product, on the
+// web and on the phone, in its own screenshots. The three shots are laid out in
+// CSS rather than flattened into one picture, so a phone screen can drop the
+// browser window and show the two iPhone shots at a readable size.
+templ ProductStage() {
+	<figure class="product-stage">
+		<div class="product-stage-frame">
+			<img
+				src={ assets.URL("static/home/norviq-web.webp") }
+				alt="Norviq on the web: the landing page, with sign-up and App Store links"
+				width="1440"
+				height="872"
+				loading="lazy"
+				decoding="async"
+				class="product-stage-web"
+			/>
+			<img
+				src={ assets.URL("static/home/norviq-phone-home.webp") }
+				alt="Norviq on iPhone: total wealth, its recent trend, and the activity feed"
+				width="480"
+				height="975"
+				decoding="async"
+				class="product-stage-phone"
+			/>
+			<img
+				src={ assets.URL("static/home/norviq-phone-budget.webp") }
+				alt="Norviq on iPhone: what is left of the monthly budget"
+				width="480"
+				height="989"
+				decoding="async"
+				class="product-stage-phone"
+			/>
+		</div>
+		<figcaption class="flex flex-wrap items-center justify-between gap-x-6 pt-2 text-sm text-muted-foreground">
+			<span>Norviq, live on the web and the App Store.</span>
+			<a href="/projects/norviq" class="inline-flex min-h-11 items-center gap-2 font-semibold text-foreground hover:underline hover:underline-offset-4">
+				Read the case study
+				@UIIcon("arrow-right", "h-4 w-4")
+			</a>
+		</figcaption>
+	</figure>
+}

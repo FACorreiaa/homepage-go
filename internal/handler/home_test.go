@@ -14,10 +14,9 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
-// The landing page is about to be rebuilt as a 3D scroll world. Everything the
-// page exists to do lives in these assertions: the two forks a visitor can take,
-// the featured work, and the telemetry that backs the claim above it. The scene
-// is decoration; if any of this stops rendering, the rewrite broke the page.
+// Everything the landing page exists to do lives in these assertions: the two
+// forks a visitor can take, the featured work, and the telemetry that backs the
+// claim in the hero.
 //
 // A nil tracker is a legal zero-traffic tracker — Snapshot guards its receiver —
 // so the page renders without a database.
@@ -71,18 +70,28 @@ func TestHomeWordmarkCover(t *testing.T) {
 	assert.Equal(t, 1, strings.Count(body, "<h1"), "exactly one h1 on the page")
 }
 
-// The ticker loops by travelling -50% across a track that holds its items
-// twice. If the duplication ever stops happening the animation still runs, but
-// it visibly snaps — so the doubling is the thing worth asserting.
-func TestHomeMarqueeTrackIsDoubled(t *testing.T) {
+// The first screen offers both next steps, in the order the panels repeat them.
+func TestHomeHeroActions(t *testing.T) {
 	body := renderHome(t)
 
-	assert.Contains(t, body, `class="marquee-track"`)
-	assert.Equal(t, 2, strings.Count(body, ">GO</span>"), "marquee items must be rendered twice")
-	assert.Equal(t, 2, strings.Count(body, ">KUBERNETES</span>"), "marquee items must be rendered twice")
+	hero := body[strings.Index(body, `<h1 class="wordmark">`):strings.Index(body, `class="product-stage"`)]
+	assert.Contains(t, hero, `<a href="/proposal" class="btn">Request proposal</a>`)
+	assert.Contains(t, hero, `<a href="/curriculum" class="btn">View CV</a>`)
+}
 
-	// Decoration, and it repeats itself — it must not be read out.
-	assert.Contains(t, body, `<div class="marquee" aria-hidden="true">`)
+// Work first, then what to do about it, then the evidence.
+func TestHomeSectionOrder(t *testing.T) {
+	body := renderHome(t)
+
+	last := -1
+	for _, mark := range []string{
+		`<h1 class="wordmark">`, `class="product-stage"`, "Featured projects</h2>",
+		"You need a contractor", "Live site telemetry", ">Blog</h2>",
+	} {
+		at := strings.Index(body, mark)
+		assert.Greater(t, at, last, "%q is missing or out of order", mark)
+		last = at
+	}
 }
 
 // The fork panels became an index: the two conversion paths kept their copy and
@@ -114,7 +123,8 @@ func TestHomeFeaturedWork(t *testing.T) {
 	body := renderHome(t)
 
 	cards := strings.Count(body, `class="project-feature-card `)
-	assert.Equal(t, 7, cards, "landing page shows exactly seven featured projects")
+	assert.Equal(t, 4, cards, "landing page shows exactly four featured projects")
+	assert.Equal(t, 4, strings.Count(body, `class="project-card-shot"`), "every home card carries a screenshot")
 
 	// Uniform 2-col grid: the flagship hero is gone, so no card can outgrow its row.
 	assert.NotContains(t, body, "project-feature-card--flagship")
@@ -127,18 +137,11 @@ func TestHomeFeaturedWork(t *testing.T) {
 	for _, m := range slugs {
 		seen[m[1]] = true
 	}
-	assert.GreaterOrEqual(t, len(seen), 7, "seven distinct case-study links, got %v", seen)
+	assert.Len(t, seen, 4, "four distinct case-study links")
 	assert.True(t, seen["norviq"], "home featured includes Norviq, got %v", seen)
 	assert.True(t, seen["rumosol"], "home featured includes Rumosol, got %v", seen)
 	assert.True(t, seen["lugarly"], "home featured includes Lugarly, got %v", seen)
 	assert.True(t, seen["luminavault"], "home featured includes LuminaVault, got %v", seen)
-	assert.True(t, seen["aaru"], "home featured includes Aaru, got %v", seen)
-	assert.True(t, seen["evenwatch"], "home featured includes Evenwatch, got %v", seen)
-	assert.True(t, seen["tattoo-platform"], "home featured includes Tattoo Platform, got %v", seen)
-	// The live products lead; the two in development follow.
-	assert.Less(t, strings.Index(body, `href="/projects/luminavault"`), strings.Index(body, `href="/projects/aaru"`))
-	assert.Less(t, strings.Index(body, `href="/projects/aaru"`), strings.Index(body, `href="/projects/evenwatch"`))
-	assert.Less(t, strings.Index(body, `href="/projects/evenwatch"`), strings.Index(body, `href="/projects/tattoo-platform"`))
 	// The live product link rides on the card, not only on the detail page.
 	assert.Contains(t, body, `href="https://app.luminavault.fyi"`)
 }
@@ -194,30 +197,20 @@ func TestHomeRendersWithoutScripts(t *testing.T) {
 	assert.Contains(t, withoutScripts, "project-feature-card")
 }
 
-// The reel plays for everyone, so it must cost nothing until it is near the
-// viewport: no autoplay attribute, no preload, and a cut per device class so a
-// phone never downloads the 16:9 file.
-func TestHomeShowreelIsLazyAndPerDevice(t *testing.T) {
+// The page shows the products in still screenshots. The keyword ticker and the
+// autoplaying reel both went: they moved on their own and said less than the
+// work does.
+func TestHomeShowsProductsWithoutMotion(t *testing.T) {
 	body := renderHome(t)
 
-	assert.Contains(t, body, `data-showreel`)
-	assert.Contains(t, body, `preload="none"`)
-	assert.Contains(t, body, ` muted `)
-	assert.Contains(t, body, `playsinline`)
-	assert.NotRegexp(t, regexp.MustCompile(`<video[^>]*\sautoplay`), body)
+	for _, gone := range []string{"<video", "showreel", "marquee"} {
+		assert.NotContains(t, body, gone)
+	}
 
-	assert.Contains(t, body, `/assets/static/promo/reel-mobile.webm?v=`)
-	assert.Contains(t, body, `/assets/static/promo/reel-desktop.mp4?v=`)
-	assert.Contains(t, body, `media="(max-width: 767px)"`)
-
-	// Every file the markup names must actually be embedded.
-	for _, name := range []string{
-		"static/promo/reel-desktop.webm", "static/promo/reel-desktop.mp4",
-		"static/promo/reel-mobile.webm", "static/promo/reel-mobile.mp4",
-		"static/promo/poster-desktop.webp", "static/promo/poster-mobile.webp",
-		"static/showreel.js",
-	} {
-		_, err := assets.Assets.ReadFile(name)
-		assert.NoError(t, err, name)
+	shots := regexp.MustCompile(`src="/assets/(static/home/[^"?]+)\?v=[0-9a-f]+"`).FindAllStringSubmatch(body, -1)
+	assert.Len(t, shots, 7, "three on the stage, one on each card")
+	for _, m := range shots {
+		_, err := assets.Assets.ReadFile(m[1])
+		assert.NoError(t, err, m[1])
 	}
 }

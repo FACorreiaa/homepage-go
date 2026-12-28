@@ -4,8 +4,6 @@ import (
 	"fmt"
 	"time"
 
-	"myapp/assets"
-
 	"myapp/internal/model"
 	"myapp/internal/service"
 	"myapp/ui/layouts"
@@ -19,7 +17,6 @@ templ Home(stats service.StatsSnapshot, featured []model.ProjectItem) {
 		Description: "Portugal-based solo engineer. Design, build, ship, and operate product systems: SwiftUI on iOS, Go on the server, Kubernetes in production. Hire for contract delivery or full-time roles.",
 	}) {
 		<div class="pb-20 md:pb-28">
-			@modules.Marquee(marqueeItems)
 			<section class="page pt-12 md:pt-16">
 				<h1 class="wordmark">Fernando <span class="wordmark-accent">Correia</span></h1>
 				<h2 class="hero-title mt-10 font-semibold md:mt-12">
@@ -29,35 +26,32 @@ templ Home(stats service.StatsSnapshot, featured []model.ProjectItem) {
 					I design, build, ship, and operate product systems: SwiftUI on the phone, Go on the server,
 					Kubernetes underneath.
 				</p>
+				// Equal weight on purpose, like the panels below: the filled button
+				// is the bar's.
+				<div class="mt-8 flex flex-wrap gap-3">
+					<a href="/proposal" class="btn">Request proposal</a>
+					<a href="/curriculum" class="btn">View CV</a>
+				</div>
 			</section>
-			// The reel sits between the claim and the numbers that back it: it shows
-			// what "the whole stack, in production" has produced.
-			<section class="page pt-10 md:pt-12" aria-label="Showreel">
-				@modules.Showreel()
+			<section class="page pt-12 md:pt-16" aria-label="Norviq, on the web and iPhone">
+				@modules.ProductStage()
 			</section>
-			@opsStrip(stats)
+			<section class="page pt-16 md:pt-24">
+				@modules.FeaturedProjectsSection(featured, "Featured projects", true)
+			</section>
 			<section class="page grid gap-5 pt-16 md:grid-cols-2 md:pt-24">
 				@indexPanel("You need a contractor", "Ship the product with one senior engineer instead of a team you have to assemble first. Design through deployment, one person accountable for all of it.", "/proposal", "Request proposal")
 				@indexPanel("You're hiring", "Ten years, four countries, and case studies where I owned the whole system.", "/curriculum", "View CV")
+			</section>
+			@opsStrip(stats)
+			<section class="page grid gap-5 pt-16 md:grid-cols-2 md:pt-24">
 				@indexPanel("Blog", "Notes on architecture, iOS, and solo product work.", "/blog", "Read the blog")
 				if modules.HasBookmarks(ctx) {
 					@indexPanel("Bookmarks", "Research notes and links from my Obsidian vault.", "/bookmarks", "Open bookmarks")
 				}
 			</section>
-			<section class="page pt-16 md:pt-24">
-				@modules.FeaturedProjectsSection(featured, "Featured projects", true)
-			</section>
 		</div>
-		<script type="module" src={ assets.URL("static/showreel.js") }></script>
 	}
-}
-
-// marqueeItems is the stack as it actually is, not as a skills matrix. It runs
-// above the wordmark for the same reason a masthead does: it says what kind of
-// site this is before anyone reads a sentence.
-var marqueeItems = []string{
-	"GO", "SWIFTUI", "KUBERNETES", "POSTGRES", "VAPOR",
-	"HTMX", "TEMPL", "TAILWIND", "SQLITE", "HETZNER", "TERRAFORM",
 }
 
 // indexPanel is one of the ways on from the landing page. The contractor
@@ -70,10 +64,10 @@ templ indexPanel(title, text, href, action string) {
 	</div>
 }
 
-// opsStrip is the thesis made checkable: the claim above it is "I operate what
+// opsStrip is the thesis made checkable: the claim in the hero is "I operate what
 // I build", and these are this server's own numbers, low ones included.
 templ opsStrip(stats service.StatsSnapshot) {
-	<section class="ops-strip mt-12 md:mt-16" aria-label="Live site telemetry">
+	<section class="ops-strip mt-16 md:mt-24" aria-label="Live site telemetry">
 		<div class="page grid grid-cols-2 gap-x-8 md:grid-cols-4">
 			<div class="ops-metric">
 				<span class="ops-metric-label">Serving from</span>

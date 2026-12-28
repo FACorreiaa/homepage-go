@@ -179,48 +179,6 @@
     color: var(--trail);
   }
 
-  /* Keyword ticker. The track holds the item list twice and travels exactly
-     -50%, so the second copy lands where the first started and the seam never
-     shows. Duplicating in markup rather than measuring in JS keeps this a
-     stylesheet problem. */
-  .marquee {
-    overflow: hidden;
-    border-block: 1px solid var(--border);
-    padding-block: 0.6875rem;
-    /* Fade both ends so items enter and leave rather than being cut off. */
-    mask-image: linear-gradient(
-      to right,
-      transparent,
-      black 8%,
-      black 92%,
-      transparent
-    );
-  }
-
-  .marquee-track {
-    display: flex;
-    width: max-content;
-    animation: marquee 42s linear infinite;
-  }
-
-  .marquee-item {
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--muted-foreground);
-    white-space: nowrap;
-    padding-inline: 1.25rem;
-  }
-
-  /* The separator is decoration, so it is drawn rather than typed — a literal
-     bullet in the markup would be read out on every item. */
-  .marquee-item::after {
-    content: "•";
-    padding-inline-start: 1.25rem;
-    color: color-mix(in oklab, var(--muted-foreground) 55%, transparent);
-  }
-
   .section-title {
     font-size: clamp(1.75rem, 3vw, 2.5rem);
     line-height: 1.1;
@@ -522,108 +480,91 @@
     color: var(--muted-foreground);
   }
 
-  /* The reel is dark in both themes: it is footage, not page chrome. The box
-     is sized by the cut the visitor gets, so nothing shifts when it loads. */
-  .showreel {
+  /* Product stage: a browser window with two phones standing in front of it,
+     all three cut off by the bottom edge. The surface is Norviq's own dark, in
+     both themes, because the screenshots are dark. */
+  .product-stage-frame {
     position: relative;
-    margin: 0;
-    aspect-ratio: 16 / 9;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
     overflow: hidden;
-    border-radius: var(--radius-xl);
-    background: #0a0a0a;
-    box-shadow: 0 0 0 1px var(--border);
-  }
-
-  /* The phone cut is 1170×2532. At full width that is one screen tall, so it
-     is capped short of the viewport and letterboxed into the same black. */
-  @media (max-width: 767px) {
-    .showreel {
-      aspect-ratio: 1170 / 2532;
-      max-height: 88svh;
-      margin-inline: auto;
-    }
-  }
-
-  .showreel-poster img,
-  .showreel-video {
-    position: absolute;
-    inset: 0;
     width: 100%;
-    height: 100%;
-    object-fit: contain;
+    aspect-ratio: 5 / 4;
+    max-height: 28rem;
+    padding: 1.5rem 1.25rem 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    background: oklch(0.21 0.022 258);
   }
 
-  /* Hidden until it has a frame to show, so a slow start reads as the poster
-     rather than as a black box. */
-  .showreel-video {
-    opacity: 0;
-    transition: opacity 400ms ease-out;
-  }
-
-  .showreel.is-playing .showreel-video {
-    opacity: 1;
-  }
-
-  .showreel-toggle {
-    position: absolute;
-    right: 0.75rem;
-    bottom: 0.75rem;
-    display: grid;
-    place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: 999px;
-    color: #f4f4f3;
-    background: rgb(10 10 10 / 0.55);
-    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.18);
-    backdrop-filter: blur(8px);
-    opacity: 0.7;
-    transition:
-      opacity 200ms ease-out,
-      transform 160ms ease-out;
-  }
-
-  .showreel-toggle:hover,
-  .showreel-toggle:focus-visible,
-  .showreel.is-paused .showreel-toggle {
-    opacity: 1;
-  }
-
-  .showreel-toggle:active {
-    transform: scale(0.94);
-  }
-
-  .showreel-toggle svg {
-    width: 1rem;
-    height: 1rem;
-  }
-
-  .showreel-icon-play,
-  .showreel.is-paused .showreel-icon-pause {
+  .product-stage-web {
     display: none;
   }
 
-  .showreel.is-paused .showreel-icon-play {
-    display: block;
+  .product-stage-phone {
+    width: 50%;
+    max-width: 15rem;
+    height: max-content;
+    border-radius: 1.5rem;
+    box-shadow:
+      0 0 0 1px oklch(1 0 0 / 16%),
+      0 1rem 2.5rem oklch(0 0 0 / 45%);
   }
-}
 
-/* -50% is the whole trick: the track carries the item list twice, so half a
-   track is one full list and the loop point is invisible. */
-@keyframes marquee {
-  to {
-    transform: translate3d(-50%, 0, 0);
+  .product-stage-phone:last-child {
+    margin-top: 2.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .product-stage-frame {
+      display: block;
+      aspect-ratio: 1120 / 450;
+      max-height: none;
+      padding: 0;
+    }
+
+    .product-stage-web {
+      display: block;
+      position: absolute;
+      top: 14%;
+      left: 3%;
+      width: 58%;
+      height: auto;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 0 0 1px oklch(1 0 0 / 14%);
+    }
+
+    .product-stage-phone {
+      position: absolute;
+      top: 18%;
+      left: 58%;
+      width: 18.5%;
+      max-width: none;
+      border-radius: 8% / 4%;
+    }
+
+    .product-stage-phone:last-child {
+      top: 9%;
+      left: 78.5%;
+      margin-top: 0;
+    }
+  }
+
+  /* Bleeds to the card's edges; the negative margins undo the card's padding. */
+  .project-card-shot {
+    width: calc(100% + 3rem);
+    max-width: none;
+    height: auto;
+    margin: -1.5rem -1.5rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    border-radius: calc(1rem - 1px) calc(1rem - 1px) 0 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  /* The ticker still reads as a list of words standing still. */
-  .marquee-track {
-    animation: none;
   }
 }
 
