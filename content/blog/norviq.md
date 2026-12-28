@@ -1,24 +1,36 @@
 ---
-title: Introducing Norviq: A Portfolio Tracker
-summary: Building a personal stock portfolio tracker with Vapor and SwiftUI.
-category: Go & Backend
-date: 2026-05-08
+title: "Introducing Norviq: a portfolio tracker with your spending in it"
+summary: "Norviq keeps your holdings, the reasons you bought them and your monthly spending in one place, on the web and iPhone."
+category: Building in Public
+date: "2026-12-24"
 ---
 
-# Introducing Norviq: A Portfolio Tracker
+[Norviq](https://norviq.org) is a portfolio tracker for people who hold stocks and ETFs and want to remember why they bought them. It runs on the web and on [iPhone](https://apps.apple.com/pt/app/norviq/id6765849578?l=en-GB). I started it under the name StockPlan, and I use it every day.
 
-**Norviq** (formerly known as StockPlan) is my take on a modern portfolio tracker built for active investors. It's a full-stack Swift project that pairs a **Vapor** backend with a native **SwiftUI** mobile app.
+## What it does
 
-## Why Norviq?
-Most portfolio trackers are either too simple or too complex. Norviq focuses on the *investing workflow*:
-- **Due Diligence Drafts**: Capture your thesis, risks, and catalysts as you research.
-- **Target Scenarios**: Define base, bear, and bull targets with specific rationales.
-- **Cross-Device Sync**: Your notes and positions stay in sync across iOS and macOS via secure JWT authentication.
+**It explains a move.** Norviq shows which of your holdings moved your portfolio today, next to the price action, news and sentiment around them.
 
-## The Stack
-Building with Swift across the entire stack has massive benefits. Sharing models between the backend and the mobile app ensures type safety and reduces duplication. I've optimized the backend to run on budget VPS instances (like Hetzner's $5/month tiers), maintaining high performance with low resource usage.
+**It keeps your reasons.** Each position can hold a thesis, its risks and catalysts, and a base, bear and bull target. When the price drops, you can read what you thought before it did.
 
-## MVP Strategy
-My approach with Norviq was "CSV first, Broker API second." By implementing CSV imports early, I was able to validate the data model and deliver value immediately without the complexity of OAuth and rate limits from broker APIs.
+**It includes your spending.** Expenses, budgets and scanned receipts sit beside the portfolio, so the money you invest and the money you spend are in the same picture.
 
-Norviq is more than just a tracker; it's a testament to the power of a unified Swift stack for building production-ready products.
+**It answers questions.** The built-in assistant, Q, works from your own holdings and budget. With Pro you can also connect Claude, ChatGPT or another MCP client, using access you can revoke at any time.
+
+## Getting your data in
+
+I built CSV import before any broker connection. That let me test the data model early, without broker logins or rate limits, and it works with any broker that exports a CSV.
+
+You can now also upload screenshots from Interactive Brokers, DEGIRO, Trading 212 or Revolut. Norviq reads the positions and shows you every row, and nothing is saved until you confirm it.
+
+## What it runs on
+
+The first version was Swift from end to end: a Vapor backend and a SwiftUI app. The app is still SwiftUI. The backend is now Go with PostgreSQL and Redis, and the web app is SvelteKit.
+
+The backend had 693 routes when I moved it, so I did not switch them all at once. The Go service took all the traffic and passed anything it did not handle yet to the old one. To check a route, I sent the same request to both backends and compared the answers. The last routes moved on 30 October 2026, and nobody had to update the app.
+
+## What it does not do
+
+Norviq does not place trades or move money, and nothing in it is investment advice. Screenshot reading can get a number wrong, which is why the confirm step stays.
+
+The core is free: holdings, watchlists, CSV import and expenses. Pro adds the deeper research and planning tools. You can [create an account on the web](https://norviq.org) or read the [case study](/projects/norviq).

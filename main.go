@@ -126,6 +126,7 @@ func main() {
 
 	protected := http.NewServeMux()
 	protected.HandleFunc("GET /admin/dashboard", admin.Dashboard)
+	protected.HandleFunc("POST /admin/leads/{id}/delete", admin.DeleteLead)
 	protected.HandleFunc("POST /admin/logout", admin.Logout)
 	protected.HandleFunc("GET /admin/blog/new", admin.BlogNewPage)
 	protected.HandleFunc("POST /admin/blog", admin.BlogCreate)
@@ -134,6 +135,7 @@ func main() {
 
 	protectedAdmin := sess.RequireAuth(protected)
 	mux.Handle("GET /admin/dashboard", protectedAdmin)
+	mux.Handle("POST /admin/leads/{id}/delete", protectedAdmin)
 	mux.Handle("POST /admin/logout", protectedAdmin)
 	mux.Handle("GET /admin/blog/new", protectedAdmin)
 	mux.Handle("POST /admin/blog", protectedAdmin)

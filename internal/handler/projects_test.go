@@ -46,7 +46,7 @@ func TestProjectsList(t *testing.T) {
 	assert.Contains(t, body, "Clients, VIP tiers and campaigns for tattoo studios")
 	assert.Contains(t, body, "Know your shopping total before the till")
 	assert.Contains(t, body, `href="/projects/postitheka"`)
-	assert.Contains(t, body, `href="/projects/aegis-terra"`)
+	assert.Contains(t, body, `href="/projects/evenwatch"`)
 	assert.Contains(t, body, "/assets/static/projects/evenwatch-icon.webp")
 	assert.Contains(t, body, "project-highlights")
 	assert.Contains(t, body, "One private shelf for everything you watch and read")
@@ -110,7 +110,7 @@ func TestProjectDetail(t *testing.T) {
 		{"aaru case study", "aaru", http.StatusOK},
 		{"scanitnow case study", "scanitnow", http.StatusOK},
 		{"postitheka case study", "postitheka", http.StatusOK},
-		{"aegis terra case study", "aegis-terra", http.StatusOK},
+		{"evenwatch case study", "evenwatch", http.StatusOK},
 		{"tattoo platform case study", "tattoo-platform", http.StatusOK},
 		{"goknox", "goknox", http.StatusOK},
 		{"the last light case study", "the-last-light", http.StatusOK},
@@ -175,7 +175,7 @@ func TestProjectDetail(t *testing.T) {
 			if tt.slug == "go-utils" {
 				assert.Contains(t, w.Body.String(), `href="https://github.com/FACorreiaa/go-utils"`)
 			}
-			if tt.slug == "aegis-terra" {
+			if tt.slug == "evenwatch" {
 				assert.Contains(t, w.Body.String(), "One map, many sources")
 				assert.Contains(t, w.Body.String(), "does not replace national emergency services")
 				assert.Contains(t, w.Body.String(), `href="https://evenwatch.facorreia.com"`)
@@ -257,10 +257,10 @@ func TestProjectDetailWithoutConnectorHasNoSection(t *testing.T) {
 	assert.NotContains(t, w.Body.String(), "Connect your AI assistant")
 }
 
-// Khepri became Rumosol and Loci became Lugarly; their old pages were shared
+// Khepri became Rumosol, Loci Lugarly and Aegis Terra Evenwatch; their old pages were shared
 // and indexed, so they must keep redirecting for good.
 func TestProjectDetailRedirectsRenamedProducts(t *testing.T) {
-	for old, current := range map[string]string{"khepri": "rumosol", "loci": "lugarly"} {
+	for old, current := range map[string]string{"khepri": "rumosol", "loci": "lugarly", "aegis-terra": "evenwatch"} {
 		t.Run(old, func(t *testing.T) {
 			r := httptest.NewRequest("GET", "/projects/"+old, nil)
 			r.SetPathValue("slug", old)

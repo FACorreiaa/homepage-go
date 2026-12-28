@@ -1,8 +1,10 @@
 package session
 
 import (
+	"crypto/rand"
 	"net/http"
 	"os"
+	"slices"
 
 	"github.com/gorilla/sessions"
 )
@@ -12,20 +14,34 @@ const (
 	userIDKey   = "user_id"
 )
 
+// retiredSecrets were defaults in this public repo until December 2026. Anyone
+// can sign a cookie with them, so they count as no secret at all.
+var retiredSecrets = []string{
+	"dev-secret-change-in-production!!",
+	"change-me-in-production-32-chars!!",
+}
+
 var store *sessions.CookieStore
 
+// Init sets the key that signs the admin's session cookie. Without a
+// SESSION_SECRET the key is random, so a restart ends every session.
 func Init() {
-	secret := os.Getenv("SESSION_SECRET")
-	if secret == "" {
-		secret = "dev-secret-change-in-production!!"
-	}
-	store = sessions.NewCookieStore([]byte(secret))
+	store = sessions.NewCookieStore(signingKey(os.Getenv("SESSION_SECRET")))
 	store.Options = &sessions.Options{
 		Path:     "/",
 		MaxAge:   86400 * 7,
 		HttpOnly: true,
 		SameSite: http.SameSiteLaxMode,
 	}
+}
+
+func signingKey(secret string) []byte {
+	if secret != "" && !slices.Contains(retiredSecrets, secret) {
+		return []byte(secret)
+	}
+	key := make([]byte, 32)
+	_, _ = rand.Read(key) // never fails: it crashes the program instead
+	return key
 }
 
 func SetUserID(w http.ResponseWriter, r *http.Request, id string) error {

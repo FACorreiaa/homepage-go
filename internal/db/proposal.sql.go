@@ -40,6 +40,15 @@ func (q *Queries) CreateProposalLead(ctx context.Context, arg CreateProposalLead
 	return err
 }
 
+const deleteProposalLead = `-- name: DeleteProposalLead :exec
+DELETE FROM proposal_leads WHERE id = ?
+`
+
+func (q *Queries) DeleteProposalLead(ctx context.Context, id string) error {
+	_, err := q.db.ExecContext(ctx, deleteProposalLead, id)
+	return err
+}
+
 const listProposalLeads = `-- name: ListProposalLeads :many
 SELECT id, name, email, company, project_type, budget, timeline, details, created_at FROM proposal_leads ORDER BY created_at DESC
 `

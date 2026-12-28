@@ -9,30 +9,6 @@ import (
 	"context"
 )
 
-const createUser = `-- name: CreateUser :exec
-INSERT OR IGNORE INTO client_users (id, name, email, password_hash, project_status)
-VALUES (?, ?, ?, ?, ?)
-`
-
-type CreateUserParams struct {
-	ID            string
-	Name          string
-	Email         string
-	PasswordHash  string
-	ProjectStatus string
-}
-
-func (q *Queries) CreateUser(ctx context.Context, arg CreateUserParams) error {
-	_, err := q.db.ExecContext(ctx, createUser,
-		arg.ID,
-		arg.Name,
-		arg.Email,
-		arg.PasswordHash,
-		arg.ProjectStatus,
-	)
-	return err
-}
-
 const getUserByEmail = `-- name: GetUserByEmail :one
 SELECT id, name, email, password_hash, project_status FROM client_users WHERE email = ? LIMIT 1
 `
@@ -48,4 +24,39 @@ func (q *Queries) GetUserByEmail(ctx context.Context, email string) (ClientUser,
 		&i.ProjectStatus,
 	)
 	return i, err
+}
+
+const lockUsersExcept = `-- name: LockUsersExcept :exec
+UPDATE client_users SET password_hash = '' WHERE email <> ?
+`
+
+// An empty hash matches no password.
+func (q *Queries) LockUsersExcept(ctx context.Context, email string) error {
+	_, err := q.db.ExecContext(ctx, lockUsersExcept, email)
+	return err
+}
+
+const upsertUser = `-- name: UpsertUser :exec
+INSERT INTO client_users (id, name, email, password_hash, project_status)
+VALUES (?, ?, ?, ?, ?)
+ON CONFLICT(email) DO UPDATE SET password_hash = excluded.password_hash
+`
+
+type UpsertUserParams struct {
+	ID            string
+	Name          string
+	Email         string
+	PasswordHash  string
+	ProjectStatus string
+}
+
+func (q *Queries) UpsertUser(ctx context.Context, arg UpsertUserParams) error {
+	_, err := q.db.ExecContext(ctx, upsertUser,
+		arg.ID,
+		arg.Name,
+		arg.Email,
+		arg.PasswordHash,
+		arg.ProjectStatus,
+	)
+	return err
 }

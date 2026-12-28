@@ -6,16 +6,11 @@ ORDER BY date DESC;
 -- name: GetBlogPostBySlug :one
 SELECT * FROM blog_posts WHERE slug = ? LIMIT 1;
 
--- name: UpsertBlogPost :exec
-INSERT INTO blog_posts (slug, title, summary, category, date, body, updated_at)
-VALUES (?, ?, ?, ?, ?, ?, datetime('now'))
-ON CONFLICT(slug) DO UPDATE SET
-    title      = excluded.title,
-    summary    = excluded.summary,
-    category   = excluded.category,
-    date       = excluded.date,
-    body       = excluded.body,
-    updated_at = excluded.updated_at;
+-- name: SeedBlogPost :exec
+-- Adds a post that is not there yet, and leaves one that is alone.
+INSERT INTO blog_posts (slug, title, summary, category, date, body)
+VALUES (?, ?, ?, ?, ?, ?)
+ON CONFLICT(slug) DO NOTHING;
 
 -- name: CreateBlogPost :exec
 INSERT INTO blog_posts (slug, title, summary, category, date, body)

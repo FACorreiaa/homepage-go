@@ -41,9 +41,24 @@ func (h *AdminHandler) Dashboard(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "internal error", http.StatusInternalServerError)
 		return
 	}
-	if err := pages.Dashboard(leads).Render(r.Context(), w); err != nil {
+	posts, err := h.Q.ListBlogPosts(r.Context())
+	if err != nil {
+		http.Error(w, "internal error", http.StatusInternalServerError)
+		return
+	}
+	if err := pages.Dashboard(leads, posts).Render(r.Context(), w); err != nil {
 		http.Error(w, "Failed to render page", http.StatusInternalServerError)
 	}
+}
+
+// DeleteLead removes one proposal request for good. A request that is already
+// gone, as after a double click, is not an error.
+func (h *AdminHandler) DeleteLead(w http.ResponseWriter, r *http.Request) {
+	if err := h.Q.DeleteProposalLead(r.Context(), r.PathValue("id")); err != nil {
+		http.Error(w, "The request could not be deleted. Go back and try again.", http.StatusInternalServerError)
+		return
+	}
+	http.Redirect(w, r, "/admin/dashboard", http.StatusSeeOther)
 }
 
 func (h *AdminHandler) Logout(w http.ResponseWriter, r *http.Request) {

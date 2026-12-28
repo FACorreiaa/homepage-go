@@ -2,9 +2,9 @@ x-shared_environment: &shared_environment
   GO_ENV: production
   DATABASE_PATH: /var/lib/facorreia-site/studio.sqlite
   VAULT_PATH: /app/vault
-  SESSION_SECRET: ${SESSION_SECRET:-change-me-in-production-32-chars!!}
+  SESSION_SECRET: ${SESSION_SECRET:-}
   ADMIN_EMAIL: ${ADMIN_EMAIL:-fernando@facorreia.com}
-  ADMIN_PASSWORD: ${ADMIN_PASSWORD:-StudioAdmin123!}
+  ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
   DISCORD_WEBHOOK_URL: ${DISCORD_WEBHOOK_URL:-}
   CALENDLY_URL: ${CALENDLY_URL:-https://calendly.com/fernandocorreia316}
 

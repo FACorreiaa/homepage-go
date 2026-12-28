@@ -27,6 +27,7 @@ templ BlogPost(post db.BlogPost, htmlContent string) {
 			<div class="prose prose-neutral prose-public dark:prose-invert max-w-none">
 				@templ.Raw(htmlContent)
 			</div>
+			@modules.ShareLinks(layouts.BlogPostURL(post.Slug), post.Title)
 		</article>
 	}
 }

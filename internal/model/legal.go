@@ -36,7 +36,7 @@ type LegalApp struct {
 
 // LegalApps is the registry the legal routes consult. Order does not matter.
 func LegalApps() []LegalApp {
-	return []LegalApp{norviqLegal(), scanitnowLegal()}
+	return []LegalApp{norviqLegal(), scanitnowLegal(), theLastLightLegal()}
 }
 
 func norviqLegal() LegalApp {

@@ -246,7 +246,7 @@ var allProjects = []model.ProjectItem{
 		},
 	},
 	{
-		Slug:        "aegis-terra",
+		Slug:        "evenwatch",
 		Title:       "Evenwatch",
 		RoleTag:     "Independent",
 		Description: "A live map of what is happening on Earth right now: earthquakes, wildfires, floods, storms, volcanoes and official weather warnings, gathered from agencies such as USGS, NOAA, GDACS, NASA and MeteoAlarm into one view.",
@@ -432,7 +432,7 @@ func detailFor(p model.ProjectItem) model.ProjectDetailData {
 			},
 			TechStack: []string{"Go", "River", "PostgreSQL", "sqlc", "React", "Vite", "SwiftUI", "Cloudflare R2"},
 		}
-	case "aegis-terra":
+	case "evenwatch":
 		return model.ProjectDetailData{
 			Project: p,
 			Tagline: "A global natural-hazard map: what is happening on Earth right now, how serious it is, and where.",
@@ -538,8 +538,9 @@ func ProjectsList(w http.ResponseWriter, r *http.Request) {
 // renamedProjects maps a product's former slug to its current one, so links
 // and search results from before the December 2026 renames still arrive.
 var renamedProjects = map[string]string{
-	"khepri": "rumosol",
-	"loci":   "lugarly",
+	"khepri":      "rumosol",
+	"loci":        "lugarly",
+	"aegis-terra": "evenwatch",
 }
 
 func ProjectDetail(w http.ResponseWriter, r *http.Request) {

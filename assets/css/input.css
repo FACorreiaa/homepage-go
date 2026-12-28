@@ -17,6 +17,9 @@
 @import "tailwindcss";
 @import "./sources.generated.css";
 
+/* Headings, spacing, lists and code in blog posts and notes: the prose classes do nothing without it. */
+@plugin "@tailwindcss/typography";
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {

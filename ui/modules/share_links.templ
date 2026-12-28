@@ -1,0 +1,42 @@
+package modules
+
+// ShareLinks lets anyone post a page to a social network. The links open the
+// network's own composer, so nothing is loaded from it before a click. "More"
+// opens the device's share menu and shows only where there is one.
+templ ShareLinks(pageURL, title string) {
+	<section
+		class="mt-14 border-t border-border pt-8"
+		aria-labelledby="share-title"
+		data-share-url={ pageURL }
+		data-share-title={ title }
+		x-data="{ copied: false, canShare: Boolean(navigator.share) }"
+	>
+		<h2 id="share-title" class="font-semibold">Share this post</h2>
+		<div class="mt-4 flex flex-wrap gap-3">
+			<a href={ templ.SafeURL(linkedInShareURL(pageURL)) } target="_blank" rel="noopener noreferrer" class="btn">
+				@UIIcon("linkedin", "h-4 w-4")
+				LinkedIn
+			</a>
+			<a href={ templ.SafeURL(xShareURL(pageURL, title)) } target="_blank" rel="noopener noreferrer" class="btn" aria-label="Share on X">
+				@UIIcon("x", "h-4 w-4")
+				X
+			</a>
+			<button
+				type="button"
+				class="btn min-w-32"
+				x-on:click="navigator.clipboard.writeText($root.dataset.shareUrl).then(() => { copied = true; setTimeout(() => copied = false, 2000) })"
+			>
+				<span aria-live="polite" x-text="copied ? 'Copied' : 'Copy link'">Copy link</span>
+			</button>
+			<button
+				type="button"
+				class="btn"
+				x-cloak
+				x-show="canShare"
+				x-on:click="navigator.share({ title: $root.dataset.shareTitle, url: $root.dataset.shareUrl }).catch(() => {})"
+			>
+				More
+			</button>
+		</div>
+	</section>
+}
