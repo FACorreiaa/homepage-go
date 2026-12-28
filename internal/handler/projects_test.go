@@ -13,15 +13,16 @@ import (
 )
 
 const (
-	norviqWebsiteURL    = "https://norviq.org"
-	norviqAppStoreURL   = "https://apps.apple.com/pt/app/norviq/id6765849578?l=en-GB"
-	aaruAppStoreURL     = "https://apps.apple.com/pt/app/aaru-media-manager/id6821299076?l=en-GB"
-	rumosolWebsiteURL   = "https://rumosol.com"
-	rumosolAppStoreURL  = "https://apps.apple.com/pt/app/rumosol/id6815721581?l=en-GB"
-	lugarlyWebsiteURL   = "https://lugarly.com"
-	lugarlyAppStoreURL  = "https://apps.apple.com/pt/app/lugarly-city-trip-planner/id6814013376?l=en-GB"
-	luminaWebsiteURL    = "https://app.luminavault.fyi"
-	luminaTestFlightURL = "https://testflight.apple.com/join/s1qKaww4"
+	norviqWebsiteURL     = "https://norviq.org"
+	norviqAppStoreURL    = "https://apps.apple.com/pt/app/norviq/id6765849578?l=en-GB"
+	aaruAppStoreURL      = "https://apps.apple.com/pt/app/aaru-media-manager/id6821299076?l=en-GB"
+	rumosolWebsiteURL    = "https://rumosol.com"
+	rumosolAppStoreURL   = "https://apps.apple.com/pt/app/rumosol/id6815721581?l=en-GB"
+	lugarlyWebsiteURL    = "https://lugarly.com"
+	evenwatchAppStoreURL = "https://apps.apple.com/pt/app/evenwatch/id6848247139?l=en-GB"
+	lugarlyAppStoreURL   = "https://apps.apple.com/pt/app/lugarly-city-trip-planner/id6814013376?l=en-GB"
+	luminaWebsiteURL     = "https://app.luminavault.fyi"
+	luminaTestFlightURL  = "https://testflight.apple.com/join/s1qKaww4"
 )
 
 // websiteButton matches the live-site link on a detail page, which must be
@@ -47,7 +48,7 @@ func TestProjectsList(t *testing.T) {
 	assert.Contains(t, body, "Know your shopping total before the till")
 	assert.Contains(t, body, `href="/projects/postitheka"`)
 	assert.Contains(t, body, `href="/projects/evenwatch"`)
-	assert.Contains(t, body, "/assets/static/projects/evenwatch-icon.webp")
+	assert.Contains(t, body, "/assets/static/projects/evenwatch-icon-v2.webp")
 	assert.Contains(t, body, "project-highlights")
 	assert.Contains(t, body, "One private shelf for everything you watch and read")
 	assert.Contains(t, body, `href="https://aaruapp.com"`)
@@ -179,6 +180,7 @@ func TestProjectDetail(t *testing.T) {
 				assert.Contains(t, w.Body.String(), "One map, many sources")
 				assert.Contains(t, w.Body.String(), "does not replace national emergency services")
 				assert.Contains(t, w.Body.String(), `href="https://evenwatch.facorreia.com"`)
+				assert.Contains(t, w.Body.String(), `href="`+evenwatchAppStoreURL+`"`)
 				assert.Regexp(t, websiteButton, w.Body.String())
 			}
 			if tt.slug == "tattoo-platform" {

@@ -47,7 +47,7 @@ func TestLLMsTxt(t *testing.T) {
 		"- LuminaVault: https://api.luminavault.fyi/v1/mcp",
 		"- Aaru: https://api.aaruapp.com/v1/mcp",
 		"- Postitheka: https://postitheka.facorreia.com/v1/mcp",
-		"Evenwatch (https://evenwatch.facorreia.com, https://facorreia.com/projects/evenwatch)",
+		"Evenwatch (https://evenwatch.facorreia.com, https://apps.apple.com/pt/app/evenwatch/id6848247139?l=en-GB, https://facorreia.com/projects/evenwatch)",
 		"Postitheka (https://postitheka.facorreia.com",
 	} {
 		if !strings.Contains(body, want) {
