@@ -33,6 +33,10 @@ type ProjectItem struct {
 	// most three and omits the block entirely when the slice is empty.
 	Highlights []string
 
+	// CardShot is a 1080x675 product screenshot across the top of a featured
+	// card. The home page sets it; the zero value renders no image at all.
+	CardShot GalleryShot
+
 	// Gallery is the case-study strip on a project's detail page: a row of
 	// shots under one label and one caption. It stays empty until real images
 	// exist, and the whole section is absent when it is — never an empty frame

@@ -18,13 +18,15 @@ var Assets embed.FS
 // pinning those is how a returning visitor ends up running new HTML against a
 // year-old stylesheet.
 //
-// The showreel is pinned for a different reason: it is megabytes, every link to
-// it goes through URL's content hash, and the embedded files carry no modtime
-// or ETag, so "revalidate" would mean downloading it again on every visit.
+// The promo videos are pinned for a different reason: they are megabytes, every link to
+// them goes through URL's content hash, and the embedded files carry no modtime
+// or ETag, so "revalidate" would mean downloading them again on every visit. The
+// home-page screenshots are pinned for the same reason.
 var immutablePrefixes = []string{
 	"/assets/static/vendor/",
 	"/assets/fonts/",
 	"/assets/static/promo/",
+	"/assets/static/home/",
 }
 
 // IsImmutable reports whether a request path may be cached indefinitely.

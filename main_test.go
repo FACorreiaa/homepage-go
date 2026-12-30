@@ -45,6 +45,7 @@ func TestAssetCacheControl(t *testing.T) {
 		// Megabytes, only ever linked through assets.URL's content hash, and
 		// served from embed with no validator to revalidate against.
 		{"/assets/static/promo/reel-desktop.webm", immutable},
+		{"/assets/static/home/norviq-web.webp", immutable},
 		// The stripped path must never match an immutable prefix: matching after
 		// StripPrefix was the original bug.
 		{"static/vendor/three/three.module.min.js", revalidate},

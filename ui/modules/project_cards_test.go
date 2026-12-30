@@ -134,3 +134,16 @@ func TestFeatureCardHasOneCaseStudyLink(t *testing.T) {
 	assert.Equal(t, 1, strings.Count(body, `href="/projects/x"`))
 	assert.Contains(t, body, "project-card-link")
 }
+
+// Only the home page sets a shot; everywhere else the card must not leave an
+// empty frame where one would go.
+func TestFeatureCardShotIsOptional(t *testing.T) {
+	assert.NotContains(t, renderCard(t, model.ProjectItem{Slug: "x", Title: "X", Description: "d"}), "project-card-shot")
+
+	body := renderCard(t, model.ProjectItem{
+		Slug: "x", Title: "X", Description: "d",
+		CardShot: model.GalleryShot{Src: "/assets/static/home/x.webp", Alt: "X on the web"},
+	})
+	assert.Contains(t, body, `src="/assets/static/home/x.webp"`)
+	assert.Contains(t, body, `alt="X on the web"`)
+}
