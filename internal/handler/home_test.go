@@ -224,3 +224,13 @@ func TestHomeHasNoScrollReveal(t *testing.T) {
 		assert.NotContains(t, body, gone)
 	}
 }
+
+// At the top of the page the scroll-to-top button is hidden. Transparent is not
+// enough: it has to leave the tab order too, which visibility does.
+func TestScrollTopButtonStartsOutOfTabOrder(t *testing.T) {
+	body := renderHome(t)
+
+	btn := regexp.MustCompile(`<button[^>]*id="scroll-top-btn"[^>]*>`).FindString(body)
+	assert.Contains(t, btn, `class="invisible `)
+	assert.Contains(t, body, "btn.classList.toggle('invisible', isAtTop)")
+}

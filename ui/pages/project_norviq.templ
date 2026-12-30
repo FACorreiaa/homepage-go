@@ -87,12 +87,12 @@ templ ProjectNorviq(p model.ProjectItem) {
 				<h2 class="section-title font-semibold">Frequently asked questions</h2>
 				<div class="mt-6 divide-y divide-border">
 					for _, q := range norviqFAQs() {
-						<details class="group py-5">
-							<summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold">
+						<details class="group py-3">
+							<summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold">
 								{ q.Title }
 								<span class="text-muted-foreground transition-transform group-open:rotate-45">+</span>
 							</summary>
-							<p class="mt-3 max-w-3xl leading-7 text-muted-foreground">{ q.Body }</p>
+							<p class="mb-2 mt-1 max-w-3xl leading-7 text-muted-foreground">{ q.Body }</p>
 						</details>
 					}
 				</div>

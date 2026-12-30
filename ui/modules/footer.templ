@@ -18,7 +18,7 @@ templ Footer() {
 				<nav class="grid grid-flow-col grid-cols-2 grid-rows-4 gap-x-8" aria-label="Footer">
 					for _, l := range [][]string{{"Projects", "/projects"}, {"About", "/about"}, {"CV", "/curriculum"}, {"Stack", "/stack"}, {"Blog", "/blog"}, {"Bookmarks", "/bookmarks"}, {"Live traffic", "/stats"}, {"Request proposal", "/proposal"}} {
 						if l[1] != "/bookmarks" || HasBookmarks(ctx) {
-							<a href={ templ.SafeURL(l[1]) } class="py-1.5 text-sm text-background/70 transition-colors hover:text-background">{ l[0] }</a>
+							<a href={ templ.SafeURL(l[1]) } class="flex min-h-11 items-center text-sm text-background/70 transition-colors hover:text-background">{ l[0] }</a>
 						}
 					}
 				</nav>
