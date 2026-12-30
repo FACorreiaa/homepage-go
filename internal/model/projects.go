@@ -1,6 +1,9 @@
 package model
 
-import "strings"
+import (
+	"sort"
+	"strings"
+)
 
 type ProjectItem struct {
 	Slug        string
@@ -118,4 +121,46 @@ func (p ProjectItem) IOSLinkLabel() string {
 		return "TestFlight"
 	}
 	return "App Store"
+}
+
+// StackSection is one group of tools on /stack.
+type StackSection struct {
+	Title string
+	Tools []StackTool
+}
+
+// StackTool is a tool and the projects on this site that use it. Projects is
+// empty for a tool that is listed but that no project here names.
+type StackTool struct {
+	Name     string
+	Projects []StackProject
+}
+
+type StackProject struct {
+	Slug  string
+	Title string
+}
+
+// Proven are the tools with at least one project behind them, the most used
+// first. Ties keep the order the tools were listed in.
+func (s StackSection) Proven() []StackTool {
+	var out []StackTool
+	for _, t := range s.Tools {
+		if len(t.Projects) > 0 {
+			out = append(out, t)
+		}
+	}
+	sort.SliceStable(out, func(i, j int) bool { return len(out[i].Projects) > len(out[j].Projects) })
+	return out
+}
+
+// Unproven are the names of the tools no project on this site uses.
+func (s StackSection) Unproven() []string {
+	var out []string
+	for _, t := range s.Tools {
+		if len(t.Projects) == 0 {
+			out = append(out, t.Name)
+		}
+	}
+	return out
 }

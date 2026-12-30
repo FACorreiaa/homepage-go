@@ -1,46 +1,60 @@
 package pages
 
-import "myapp/ui/layouts"
+import (
+	"fmt"
+	"strings"
 
-type techItem struct {
-	Name        string
-	Proficiency string
-}
+	"myapp/internal/model"
+	"myapp/ui/layouts"
+)
 
-type techSection struct {
-	Title string
-	Items []techItem
-}
-
-var techSections = []techSection{
-	{"Backend", []techItem{{"Go", "Expert"}, {"Vapor", "Strong"}, {"Hummingbird", "Strong"}, {"C#", "Strong"}, {"TypeScript", "Expert"}}},
-	{"Mobile", []techItem{{"SwiftUI", "Strong"}, {"React Native", "Strong"}}},
-	{"Frontend", []techItem{{"React", "Expert"}, {"Angular", "Strong"}, {"HTML5", "Expert"}, {"CSS3", "Expert"}, {"Tailwind CSS", "Expert"}}},
-	{"Databases", []techItem{{"PostgreSQL", "Expert"}, {"MSSQL", "Strong"}, {"MongoDB", "Strong"}, {"Redis", "Strong"}}},
-	{"Cloud and APIs", []techItem{{"REST", "Expert"}, {"gRPC", "Expert"}, {"GraphQL", "Strong"}, {"Linux", "Expert"}}},
-	{"DevOps and tools", []techItem{{"Docker", "Expert"}, {"Git", "Expert"}, {"GitHub", "Expert"}, {"GitLab", "Strong"}, {"Figma", "Strong"}}},
-}
-
-templ Stack() {
+// Stack lists the tools and, for each, the projects on this site that use it.
+// There are no skill levels: a case study is something a visitor can check, and
+// "Expert" is not. A tool with no project behind it is still named, on its own
+// quieter line, without pretending to evidence it does not have.
+templ Stack(sections []model.StackSection) {
 	@layouts.BaseLayout(layouts.LayoutProps{Title: "Stack | FC Software Studio", ActivePage: "stack", Description: "A practical set of tools for production apps: Go services, native Swift interfaces, PostgreSQL-backed systems, Docker deployment, and focused web frontends."}) {
 		<div class="page py-14 md:py-20">
 			<h1 class="hero-title font-semibold">Stack</h1>
-			<p class="mt-5 max-w-3xl text-lg leading-8 text-muted-foreground">The tools I use to build and run production apps.</p>
-			<div class="mt-12 grid gap-x-16 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-				for _, sec := range techSections {
-					<section>
+			<p class="mt-5 max-w-3xl text-lg leading-8 text-muted-foreground">The tools I use to build and run production apps, each with the projects that use it.</p>
+			<div class="mt-12 border-t border-border">
+				for _, sec := range sections {
+					<section class="grid gap-x-10 gap-y-5 border-b border-border py-8 md:grid-cols-[11rem_1fr] md:py-10">
 						<h2 class="text-xl font-semibold tracking-tight">{ sec.Title }</h2>
-						<ul class="mt-4 space-y-2.5">
-							for _, item := range sec.Items {
-								<li class="flex items-baseline justify-between gap-4">
-									<span>{ item.Name }</span>
-									<span class="text-sm text-muted-foreground">{ item.Proficiency }</span>
-								</li>
+						<div>
+							if len(sec.Proven()) > 0 {
+								<dl class="space-y-5 md:space-y-3">
+									for _, tool := range sec.Proven() {
+										<div class="stack-tool grid gap-x-8 sm:grid-cols-[13rem_1fr]">
+											<dt class="flex items-baseline justify-between gap-3 sm:block">
+												<span class="font-semibold">{ tool.Name }</span>
+												<span class="whitespace-nowrap text-sm tabular-nums text-muted-foreground sm:ml-2">{ projectCount(len(tool.Projects)) }</span>
+											</dt>
+											<dd class="flex flex-wrap gap-x-5">
+												for _, p := range tool.Projects {
+													<a href={ templ.SafeURL("/projects/" + p.Slug) } class="stack-project inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground hover:underline hover:underline-offset-4 md:min-h-7">{ p.Title }</a>
+												}
+											</dd>
+										</div>
+									}
+								</dl>
 							}
-						</ul>
+							if len(sec.Unproven()) > 0 {
+								<p class="stack-unproven mt-5 text-sm leading-6 text-muted-foreground first:mt-0">
+									Without a project on this site: { strings.Join(sec.Unproven(), ", ") }
+								</p>
+							}
+						</div>
 					</section>
 				}
 			</div>
 		</div>
 	}
+}
+
+func projectCount(n int) string {
+	if n == 1 {
+		return "1 project"
+	}
+	return fmt.Sprintf("%d projects", n)
 }
