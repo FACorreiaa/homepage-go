@@ -45,6 +45,7 @@
   --color-accent: var(--accent);
   --color-destructive: var(--destructive);
   --color-border: var(--border);
+  --color-input: var(--input);
   --color-ring: var(--ring);
 }
 
@@ -61,6 +62,10 @@
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
+  /* The edge of a text field or select. --border is a hairline between
+     regions and far too faint to show where a control is: this one clears
+     3:1 against the page in both themes. */
+  --input: oklch(0.6 0 0);
 
   /* Telemetry. The only saturated colours on the site: --signal marks a
      visitor who is here now, --trail marks one who was here today. */
@@ -80,6 +85,7 @@
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 10%);
   --ring: oklch(0.556 0 0);
+  --input: oklch(0.54 0 0);
 
   --signal: oklch(0.78 0.17 152);
   --trail: oklch(0.72 0.13 72);

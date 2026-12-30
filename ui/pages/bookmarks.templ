@@ -93,7 +93,7 @@ templ Bookmarks(idx service.BookmarkIndex, items []service.VaultFile, params Boo
 							hx-swap="innerHTML"
 							hx-include="closest form"
 							hx-push-url="true"
-							class="h-11 w-full max-w-sm rounded-md border border-border bg-card px-3 text-sm outline-none transition-colors focus:border-foreground/40"
+							class="h-11 w-full max-w-sm rounded-md border border-input bg-card px-3 text-sm outline-none transition-colors focus:border-foreground/40"
 						/>
 						<select
 							name="sort"
@@ -104,7 +104,7 @@ templ Bookmarks(idx service.BookmarkIndex, items []service.VaultFile, params Boo
 							hx-swap="innerHTML"
 							hx-include="closest form"
 							hx-push-url="true"
-							class="h-11 rounded-md border border-border bg-card px-2 text-sm outline-none focus:border-foreground/40"
+							class="h-11 rounded-md border border-input bg-card px-2 text-sm outline-none focus:border-foreground/40"
 						>
 							<option value="" selected?={ params.Sort == "" }>Newest first</option>
 							<option value="name" selected?={ params.Sort == "name" }>A to Z</option>
