@@ -44,6 +44,8 @@ func TestProjectsList(t *testing.T) {
 	assert.NotContains(t, body, "project-feature-card")
 	assert.NotContains(t, body, "project-highlights")
 	assert.Equal(t, 6, strings.Count(body, `class="project-entry project-lead `), "one lead row for each live product")
+	assert.Less(t, strings.LastIndex(body, "<li data-featured="), strings.Index(body, `href="/projects/pamozi-crm"`),
+		"every Featured project comes before the first that is not")
 	assert.Contains(t, body, "A private financial command center for holdings, research, targets, and spending")
 	assert.Contains(t, body, `href="/projects/tattoo-platform"`)
 	assert.Contains(t, body, "Clients, VIP tiers and campaigns for tattoo studios")
@@ -90,8 +92,8 @@ func TestProjectsListFeaturedSet(t *testing.T) {
 	body := w.Body.String()
 
 	var got []string
-	for _, m := range regexp.MustCompile(`aria-label="View [^"]+ case study"`).FindAllString(body, -1) {
-		got = append(got, strings.TrimSuffix(strings.TrimPrefix(m, `aria-label="View `), ` case study"`))
+	for _, m := range regexp.MustCompile(`<li data-featured="([^"]+)"`).FindAllStringSubmatch(body, -1) {
+		got = append(got, m[1])
 	}
 	assert.Equal(t, []string{
 		"Norviq", "Rumosol", "Lugarly", "LuminaVault", "Aaru Media Manager", "Evenwatch",

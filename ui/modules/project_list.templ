@@ -53,7 +53,7 @@ func UsableToday(p model.ProjectItem) bool {
 // above it, the same arrangement as the home cards.
 templ ProjectLead(p model.ProjectItem) {
 	{{ host := liveHost(p) }}
-	<li class="project-entry project-lead group grid gap-x-10 gap-y-4 py-8 md:grid-cols-[minmax(0,23rem)_1fr] md:py-10">
+	<li data-featured={ p.Title } class="project-entry project-lead group grid gap-x-10 gap-y-4 py-8 md:grid-cols-[minmax(0,23rem)_1fr] md:py-10">
 		<div class="flex items-start gap-5">
 			@projectMark(p, "h-16 w-16 md:h-[4.5rem] md:w-[4.5rem]", "72", "eager")
 			<div class="min-w-0">
@@ -68,7 +68,13 @@ templ ProjectLead(p model.ProjectItem) {
 		<div>
 			<p class="max-w-[38rem] leading-7">{ p.Description }</p>
 			<div class="relative z-10 mt-2 flex flex-wrap items-center gap-x-6 text-sm">
-				<span class="live-mark">Live</span>
+				// The green dot is for a product that is running. One with a link
+				// and any other status says that status, without the dot.
+				if p.Status == "Live" {
+					<span class="live-mark">Live</span>
+				} else if p.Status != "" {
+					<span class="project-status font-semibold">{ p.Status }</span>
+				}
 				if host != "" {
 					@cardLink(p.LiveLink, host)
 				}
@@ -89,8 +95,8 @@ templ ProjectLead(p model.ProjectItem) {
 // ProjectLine is a Featured project that is not a live product: its mark, its
 // pitch and where it stands, on the same columns as ProjectRow.
 templ ProjectLine(p model.ProjectItem) {
-	<li>
-		<a href={ templ.SafeURL("/projects/" + p.Slug) } aria-label={ "View " + p.Title + " case study" } class="project-line group flex items-center gap-6 py-5">
+	<li data-featured={ p.Title }>
+		<a href={ templ.SafeURL("/projects/" + p.Slug) } class="project-line group flex items-center gap-6 py-5">
 			<div class="grid min-w-0 flex-1 items-center gap-x-8 gap-y-1 md:grid-cols-[17rem_1fr_11rem]">
 				<div class="flex items-center gap-4">
 					@projectMark(p, "h-11 w-11", "44", "lazy")

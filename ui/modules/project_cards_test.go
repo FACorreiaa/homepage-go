@@ -174,3 +174,19 @@ func TestTiersOf(t *testing.T) {
 	assert.Equal(t, []string{"client"}, slugs(tiers.Client))
 	assert.Equal(t, []string{"live-not-featured", "library"}, slugs(tiers.More), "Featured is the owner's call, not this function's")
 }
+
+// The green mark means running now. A product with a link but another status
+// says that status instead of being called live.
+func TestProjectLeadSaysLiveOnlyWhenLive(t *testing.T) {
+	render := func(p model.ProjectItem) string {
+		var sb strings.Builder
+		require.NoError(t, ProjectLead(p).Render(context.Background(), &sb))
+		return sb.String()
+	}
+	live := render(model.ProjectItem{Slug: "x", Title: "X", Status: "Live", HasLiveLink: true, LiveLink: "https://x.example"})
+	assert.Contains(t, live, `class="live-mark"`)
+
+	beta := render(model.ProjectItem{Slug: "x", Title: "X", Status: "Public beta", HasLiveLink: true, LiveLink: "https://x.example"})
+	assert.NotContains(t, beta, `class="live-mark"`)
+	assert.Contains(t, beta, "Public beta")
+}
