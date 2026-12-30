@@ -1,13 +1,11 @@
 package handler
 
 import (
-	"bytes"
 	"encoding/json"
 	"io/fs"
 	"net/http"
 	"strconv"
 
-	"github.com/yuin/goldmark"
 	"myapp/internal/service"
 	"myapp/ui/pages"
 )
@@ -67,14 +65,14 @@ func (h *BookmarksHandler) Show(w http.ResponseWriter, r *http.Request) {
 	cleaned := service.StripFrontmatter(string(raw))
 	resolved := service.ResolveWikilinks(cleaned)
 
-	var buf bytes.Buffer
-	if err := goldmark.Convert([]byte(resolved), &buf); err != nil {
+	body, err := renderMarkdown(resolved)
+	if err != nil {
 		http.Error(w, "render error", http.StatusInternalServerError)
 		return
 	}
 
 	related := idx.Related(found, 5)
-	if err := pages.BookmarkPost(*found, buf.String(), related).Render(r.Context(), w); err != nil {
+	if err := pages.BookmarkPost(*found, body, related).Render(r.Context(), w); err != nil {
 		http.Error(w, "Failed to render page", http.StatusInternalServerError)
 	}
 }

@@ -16,7 +16,7 @@ require (
 	github.com/gorilla/sessions v1.4.0
 	github.com/joho/godotenv v1.5.1
 	github.com/stretchr/testify v1.12.1
-	github.com/yuin/goldmark v1.8.8
+	github.com/yuin/goldmark/v2 v2.2.1
 	go.uber.org/goleak v1.3.0
 	golang.org/x/crypto v0.62.0
 	modernc.org/sqlite v1.64.0
