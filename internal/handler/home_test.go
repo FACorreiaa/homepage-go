@@ -214,3 +214,13 @@ func TestHomeShowsProductsWithoutMotion(t *testing.T) {
 		assert.NoError(t, err, m[1])
 	}
 }
+
+// Cards and panels used to fade in as they scrolled into view. The motion said
+// nothing, and it hid content from anything that did not run the observer.
+func TestHomeHasNoScrollReveal(t *testing.T) {
+	body := renderHome(t)
+
+	for _, gone := range []string{"data-reveal", "revealed", "classList.add('js')"} {
+		assert.NotContains(t, body, gone)
+	}
+}

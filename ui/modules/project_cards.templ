@@ -40,7 +40,7 @@ templ FeaturedProjectsSection(projects []model.ProjectItem, title string, showAl
 // and the external links sit above it, so nothing nests an anchor in an anchor.
 templ ProjectFeatureCard(p model.ProjectItem, i int) {
 	{{ host := liveHost(p) }}
-	<article class="project-feature-card group flex flex-col rounded-2xl border border-border bg-card px-6 pb-4 pt-6 hover:bg-accent/40" data-reveal>
+	<article class="project-feature-card group flex flex-col rounded-2xl border border-border bg-card px-6 pb-4 pt-6 hover:bg-accent/40">
 		if p.CardShot.Src != "" {
 			<img src={ p.CardShot.Src } alt={ p.CardShot.Alt } width="1080" height="675" loading="lazy" decoding="async" class="project-card-shot"/>
 		}

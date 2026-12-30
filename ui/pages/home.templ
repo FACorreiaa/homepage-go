@@ -57,7 +57,7 @@ templ Home(stats service.StatsSnapshot, featured []model.ProjectItem) {
 // indexPanel is one of the ways on from the landing page. The contractor
 // and hiring panels are deliberately equal weight: neither path is the default.
 templ indexPanel(title, text, href, action string) {
-	<div class="fork-panel" data-reveal>
+	<div class="fork-panel">
 		<h2 class="text-xl font-semibold tracking-tight">{ title }</h2>
 		<p class="mb-6 mt-2 leading-7 text-muted-foreground">{ text }</p>
 		<a href={ templ.SafeURL(href) } class="btn mt-auto">{ action }</a>

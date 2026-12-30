@@ -63,7 +63,6 @@ templ appsOpsStrip(results []service.AppMetricsResult) {
 templ appCard(r service.AppMetricsResult) {
 	<article
 		class="app-card"
-		data-reveal
 		data-app={ r.App.Slug }
 		data-state={ appState(r) }
 	>

@@ -48,7 +48,7 @@ templ Stats(stats service.StatsSnapshot) {
 			</section>
 			<section class="page pt-14">
 				<div class="grid gap-6 md:grid-cols-2">
-					<div class="stat-panel" data-reveal>
+					<div class="stat-panel">
 						<h2 class="stat-panel-title">Countries, last 24 hours</h2>
 						if len(stats.TopCountries) == 0 {
 							<p class="stat-panel-empty">Nobody yet today.</p>
@@ -67,7 +67,7 @@ templ Stats(stats service.StatsSnapshot) {
 							</ul>
 						}
 					</div>
-					<div class="stat-panel" data-reveal>
+					<div class="stat-panel">
 						<h2 class="stat-panel-title">Pages, last 24 hours</h2>
 						if len(stats.TopPaths) == 0 {
 							<p class="stat-panel-empty">No page views recorded in the window.</p>
