@@ -273,3 +273,33 @@ func TestProjectDetailRedirectsRenamedProducts(t *testing.T) {
 		})
 	}
 }
+
+// Headings go down one level at a time. A plain case study has no section
+// heading above its feature list, so the titles are h2 there; Norviq's sit under
+// "What Norviq does" and stay h3.
+func TestProjectDetailHeadingOrder(t *testing.T) {
+	level := regexp.MustCompile(`<h([1-6])`)
+	for _, slug := range []string{"evenwatch", "tattoo-platform", "norviq", "luminavault", "go-utils"} {
+		r := httptest.NewRequest(http.MethodGet, "/projects/"+slug, nil)
+		r.SetPathValue("slug", slug)
+		w := httptest.NewRecorder()
+		handler.ProjectDetail(w, r)
+		main, _, _ := strings.Cut(w.Body.String(), "</main>")
+		last := 0
+		for _, m := range level.FindAllStringSubmatch(main, -1) {
+			n := int(m[1][0] - '0')
+			assert.LessOrEqual(t, n, last+1, "%s: h%d follows h%d", slug, n, last)
+			last = n
+		}
+	}
+}
+
+// The screenshot strip scrolls sideways, so it has to take focus for the arrow
+// keys to move it.
+func TestProjectGalleryIsKeyboardReachable(t *testing.T) {
+	r := httptest.NewRequest(http.MethodGet, "/projects/norviq", nil)
+	r.SetPathValue("slug", "norviq")
+	w := httptest.NewRecorder()
+	handler.ProjectDetail(w, r)
+	assert.Contains(t, w.Body.String(), `<div tabindex="0" role="group" aria-label="iPhone screenshots, scrolls sideways"`)
+}

@@ -15,7 +15,9 @@ templ ProjectGallery(p model.ProjectItem) {
 			if p.GalleryCaption != "" {
 				<p class="gallery-caption mt-3 text-muted-foreground">{ p.GalleryCaption }</p>
 			}
-			<div class="mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2">
+			// Focusable, so the keyboard can scroll it: the arrow keys only move a
+			// strip that has focus.
+			<div tabindex="0" role="group" aria-label={ galleryHeading(p) + ", scrolls sideways" } class="mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto rounded-lg pb-2">
 				for _, shot := range p.Gallery {
 					<figure class="w-[72vw] shrink-0 snap-start sm:w-[46vw] lg:w-[calc((100%-2.5rem)/3)]">
 						// Always lazy: the gallery sits well below the fold on every

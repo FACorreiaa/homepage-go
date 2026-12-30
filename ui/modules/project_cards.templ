@@ -49,7 +49,7 @@ templ ProjectFeatureCard(p model.ProjectItem, i int) {
 				if p.LogoAsset != "" {
 					<img src={ p.LogoAsset } alt="" width="64" height="64" loading={ lazyAfter(i) } fetchpriority={ priorityFor(i) } class="h-full w-full object-cover"/>
 				} else {
-					<span class="font-semibold text-muted-foreground">{ p.Icon }</span>
+					<span class="font-semibold text-foreground/75">{ p.Icon }</span>
 				}
 			</div>
 			<div class="min-w-0 flex-1">

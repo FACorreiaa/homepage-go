@@ -69,7 +69,7 @@ templ ProjectDetail(d model.ProjectDetailData) {
 				</div>
 				if len(d.Features) > 0 {
 					<div class="mt-14 md:mt-20">
-						@modules.FeatureList(d.Features)
+						@modules.FeatureList(d.Features, 2)
 					</div>
 				}
 			</section>
