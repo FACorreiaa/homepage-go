@@ -234,3 +234,17 @@ func TestScrollTopButtonStartsOutOfTabOrder(t *testing.T) {
 	assert.Contains(t, btn, `class="invisible `)
 	assert.Contains(t, body, "btn.classList.toggle('invisible', isAtTop)")
 }
+
+// The browser chrome follows the page background in both themes. Slate
+// #0f172a was a colour the site never used.
+func TestThemeColorFollowsTheTheme(t *testing.T) {
+	body := renderHome(t)
+
+	assert.Contains(t, body, `<meta name="theme-color" content="#ffffff">`)
+	assert.Contains(t, body, "isDark ? '#0a0a0a' : '#ffffff'")
+	assert.NotContains(t, body, "#0f172a")
+
+	manifest, err := assets.Assets.ReadFile("static/manifest.json")
+	assert.NoError(t, err)
+	assert.NotContains(t, string(manifest), "#0f172a")
+}

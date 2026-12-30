@@ -81,7 +81,10 @@ templ BaseLayout(props LayoutProps) {
 			<meta name="twitter:description" content={ props.description() }/>
 			<meta name="twitter:image" content={ props.ogImage() }/>
 			<meta name="twitter:image:alt" content={ props.title() }/>
-			<meta name="theme-color" content="#0f172a"/>
+			// The browser chrome takes the page background. The theme is a class on
+			// <html>, not a media query, so the script in the head keeps this in step
+			// with it; this is the light value.
+			<meta name="theme-color" content="#ffffff"/>
 			@templ.Raw(SiteGraphJSONLD())
 			if props.ExtraJSONLD != "" {
 				@templ.Raw(props.ExtraJSONLD)
@@ -99,11 +102,16 @@ templ BaseLayout(props LayoutProps) {
 					const t = localStorage.getItem('theme');
 					if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
 						document.documentElement.classList.add('dark');
+						setThemeColor(true);
 					}
 				})();
+				function setThemeColor(isDark) {
+					document.querySelector('meta[name="theme-color"]').content = isDark ? '#0a0a0a' : '#ffffff';
+				}
 				function toggleTheme() {
 					const isDark = document.documentElement.classList.toggle('dark');
 					localStorage.setItem('theme', isDark ? 'dark' : 'light');
+					setThemeColor(isDark);
 				}
 			</script>
 		</head>
