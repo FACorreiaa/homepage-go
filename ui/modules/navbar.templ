@@ -3,7 +3,7 @@ package modules
 templ Navbar(activePage string) {
 	<nav class="page sticky top-0 z-50 py-3">
 		<div class="flex items-center justify-between rounded-full border border-border bg-background py-1 pl-4 pr-2 min-[900px]:px-4 min-[900px]:py-2">
-			<a href="/" class="flex items-center gap-3 font-semibold tracking-tight" aria-label="FC2S home, Fernando Correia Software Studio">
+			<a href="/" class="flex min-h-11 items-center gap-3 font-semibold tracking-tight" aria-label="FC2S home, Fernando Correia Software Studio">
 				@BrandMark(false, "")
 				<span class="hidden text-sm text-muted-foreground sm:inline">Software Studio</span>
 			</a>
@@ -101,7 +101,7 @@ templ Navbar(activePage string) {
 							class="absolute inset-y-0 right-0 flex h-[100dvh] w-full flex-col overflow-y-auto bg-background px-6 pb-8 pt-[max(1.5rem,env(safe-area-inset-top))] min-[640px]:max-w-sm"
 						>
 							<div class="mb-6 flex items-center justify-between">
-								<a href="/" class="flex items-center gap-2 font-semibold" @click="open=false" aria-label="FC2S home, Fernando Correia Software Studio">
+								<a href="/" class="flex min-h-11 items-center gap-2 font-semibold" @click="open=false" aria-label="FC2S home, Fernando Correia Software Studio">
 									@BrandMark(false, "sm")
 									<span>FC2S</span>
 								</a>
