@@ -233,6 +233,36 @@
     outline-offset: 3px;
   }
 
+  /* /projects rows use the same stretched link as the cards. */
+  .project-entry {
+    position: relative;
+  }
+
+  .project-entry:has(.project-card-link:focus-visible) {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: var(--radius);
+  }
+
+  /* The one place a project list uses colour: green means it is running now,
+     the same thing it means in the telemetry. The dot carries the colour and
+     the word stays in the text colour, because the green is too light to read
+     as small type. */
+  .live-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+  }
+
+  .live-mark::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 9999px;
+    background: var(--signal);
+  }
+
   .project-app-mark {
     display: grid;
     place-items: center;

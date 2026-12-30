@@ -6,24 +6,61 @@ import (
 	"myapp/ui/modules"
 )
 
+// Projects ranks the work by what a visitor can do with it: open it today,
+// wait for it, or read about it.
 templ Projects(projects []model.ProjectItem) {
+	{{ tiers := modules.TiersOf(projects) }}
 	@layouts.BaseLayout(layouts.LayoutProps{Title: "FC Software Studio | Product Engineering", ActivePage: "projects", Description: "Selected product work by Fernando Correia: Go backends, SwiftUI iOS apps, client delivery, and production infrastructure."}) {
 		<div class="page py-14 md:py-20">
 			<h1 class="hero-title font-semibold">Projects</h1>
 			<p class="mt-5 max-w-3xl text-lg leading-8 text-muted-foreground">
 				Web apps, native iOS products, and the backend platforms behind them.
 			</p>
-			<section id="case-studies" class="scroll-mt-24 pt-12 md:pt-16">
-				@modules.FeaturedProjectsSection(modules.FeaturedOf(projects), "Featured projects", false)
-			</section>
-			<section class="pt-16 md:pt-24">
-				<h2 class="section-title font-semibold">Additional work</h2>
-				<ul class="mt-6 divide-y divide-border">
-					for _, p := range modules.RestOf(projects) {
+			if len(tiers.Live) > 0 {
+				<section id="case-studies" class="scroll-mt-24 pt-12 md:pt-16">
+					<h2 class="section-title font-semibold">Live products</h2>
+					<ul class="mt-4 divide-y divide-border border-b border-border">
+						for _, p := range tiers.Live {
+							@modules.ProjectLead(p)
+						}
+					</ul>
+				</section>
+			}
+			if len(tiers.InDevelopment) > 0 {
+				@projectTier("In development") {
+					for _, p := range tiers.InDevelopment {
+						@modules.ProjectLine(p)
+					}
+				}
+			}
+			if len(tiers.ClientLead)+len(tiers.Client) > 0 {
+				@projectTier("Client work") {
+					for _, p := range tiers.ClientLead {
+						@modules.ProjectLine(p)
+					}
+					for _, p := range tiers.Client {
 						@modules.ProjectRow(p)
 					}
-				</ul>
-			</section>
+				}
+			}
+			if len(tiers.More) > 0 {
+				@projectTier("Additional work") {
+					for _, p := range tiers.More {
+						@modules.ProjectRow(p)
+					}
+				}
+			}
 		</div>
 	}
+}
+
+// projectTier is one of the lower sections. Its heading is smaller than
+// "Live products" on purpose.
+templ projectTier(title string) {
+	<section class="pt-14 md:pt-20">
+		<h2 class="text-2xl font-semibold tracking-tight">{ title }</h2>
+		<ul class="mt-3 divide-y divide-border">
+			{ children... }
+		</ul>
+	</section>
 }

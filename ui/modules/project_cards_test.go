@@ -147,3 +147,30 @@ func TestFeatureCardShotIsOptional(t *testing.T) {
 	assert.Contains(t, body, `src="/assets/static/home/x.webp"`)
 	assert.Contains(t, body, `alt="X on the web"`)
 }
+
+// /projects puts a project in a tier by what a visitor can open, not by what
+// its status says: "Live" with no link is not something to use today.
+func TestTiersOf(t *testing.T) {
+	tiers := TiersOf([]model.ProjectItem{
+		{Slug: "web", Featured: true, HasLiveLink: true, LiveLink: "https://x.example", Status: "Live"},
+		{Slug: "ios", Featured: true, AppStoreLink: "https://apps.apple.com/app/x"},
+		{Slug: "soon", Featured: true, Status: "Coming to the App Store"},
+		{Slug: "says-live", Featured: true, Status: "Live", LiveLink: "https://x.example"},
+		{Slug: "client-lead", Featured: true, RoleTag: "Client Work", Status: "Delivered"},
+		{Slug: "client", RoleTag: "Client Work", Status: "Live"},
+		{Slug: "live-not-featured", HasLiveLink: true, LiveLink: "https://y.example", Status: "Live"},
+		{Slug: "library"},
+	})
+	slugs := func(ps []model.ProjectItem) []string {
+		out := []string{}
+		for _, p := range ps {
+			out = append(out, p.Slug)
+		}
+		return out
+	}
+	assert.Equal(t, []string{"web", "ios"}, slugs(tiers.Live))
+	assert.Equal(t, []string{"soon", "says-live"}, slugs(tiers.InDevelopment), "HasLiveLink false means the link is not public")
+	assert.Equal(t, []string{"client-lead"}, slugs(tiers.ClientLead))
+	assert.Equal(t, []string{"client"}, slugs(tiers.Client))
+	assert.Equal(t, []string{"live-not-featured", "library"}, slugs(tiers.More), "Featured is the owner's call, not this function's")
+}

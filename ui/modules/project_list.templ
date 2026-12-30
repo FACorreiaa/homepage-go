@@ -1,0 +1,130 @@
+package modules
+
+import (
+	"strings"
+
+	"myapp/internal/model"
+)
+
+// /projects is one list at three sizes, and the size is the ranking: a product
+// a visitor can open today gets the room, a Featured project that is not out
+// yet gets a line with its mark, and everything else gets a plain line. Nothing
+// is boxed, so no project looks like the one beside it by default.
+
+// ProjectTiers sorts the list for /projects. Which projects are Featured is the
+// owner's choice and is not second-guessed here; the tiers only order them.
+type ProjectTiers struct {
+	Live          []model.ProjectItem // Featured, with a website or store link that opens
+	InDevelopment []model.ProjectItem // Featured, our own, not out yet
+	ClientLead    []model.ProjectItem // Featured client work
+	Client        []model.ProjectItem // the rest of the client work
+	More          []model.ProjectItem // everything else
+}
+
+func TiersOf(projects []model.ProjectItem) ProjectTiers {
+	var t ProjectTiers
+	for _, p := range projects {
+		client := p.RoleTag == "Client Work"
+		switch {
+		case p.Featured && UsableToday(p):
+			t.Live = append(t.Live, p)
+		case p.Featured && client:
+			t.ClientLead = append(t.ClientLead, p)
+		case p.Featured:
+			t.InDevelopment = append(t.InDevelopment, p)
+		case client:
+			t.Client = append(t.Client, p)
+		default:
+			t.More = append(t.More, p)
+		}
+	}
+	return t
+}
+
+// UsableToday reports whether a visitor can open the product right now. It
+// goes by the links, not the status: a project can say "Live" and have nothing
+// public to open.
+func UsableToday(p model.ProjectItem) bool {
+	return liveHost(p) != "" || p.AppStoreLink != "" || p.MacAppStoreLink != ""
+}
+
+// ProjectLead is a live product: its mark, what it is in a sentence, and the
+// ways into it. The title's link covers the row and the outside links sit
+// above it, the same arrangement as the home cards.
+templ ProjectLead(p model.ProjectItem) {
+	{{ host := liveHost(p) }}
+	<li class="project-entry project-lead group grid gap-x-10 gap-y-4 py-8 md:grid-cols-[minmax(0,23rem)_1fr] md:py-10">
+		<div class="flex items-start gap-5">
+			@projectMark(p, "h-16 w-16 md:h-[4.5rem] md:w-[4.5rem]", "72", "eager")
+			<div class="min-w-0">
+				<h3 class="text-2xl font-semibold tracking-tight md:text-[1.75rem] md:leading-9">
+					<a href={ templ.SafeURL("/projects/" + p.Slug) } aria-label={ "View " + p.Title + " case study" } class="project-card-link inline-flex min-h-11 items-center outline-none group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4 md:min-h-0">{ p.Title }</a>
+				</h3>
+				if p.Tagline != "" {
+					<p class="mt-1 leading-6 text-muted-foreground">{ p.Tagline }</p>
+				}
+			</div>
+		</div>
+		<div>
+			<p class="max-w-[38rem] leading-7">{ p.Description }</p>
+			<div class="relative z-10 mt-2 flex flex-wrap items-center gap-x-6 text-sm">
+				<span class="live-mark">Live</span>
+				if host != "" {
+					@cardLink(p.LiveLink, host)
+				}
+				if p.AppStoreLink != "" {
+					@cardLink(p.AppStoreLink, p.IOSLinkLabel())
+				}
+				if p.MacAppStoreLink != "" {
+					@cardLink(p.MacAppStoreLink, "Mac App Store")
+				}
+			</div>
+			<p class="project-tags mt-1 text-sm text-muted-foreground">
+				{ strings.Join(firstN(p.Tags, 3), ", ") }@ProjectMCPLabel(p)
+			</p>
+		</div>
+	</li>
+}
+
+// ProjectLine is a Featured project that is not a live product: its mark, its
+// pitch and where it stands, on the same columns as ProjectRow.
+templ ProjectLine(p model.ProjectItem) {
+	<li>
+		<a href={ templ.SafeURL("/projects/" + p.Slug) } aria-label={ "View " + p.Title + " case study" } class="project-line group flex items-center gap-6 py-5">
+			<div class="grid min-w-0 flex-1 items-center gap-x-8 gap-y-1 md:grid-cols-[17rem_1fr_11rem]">
+				<div class="flex items-center gap-4">
+					@projectMark(p, "h-11 w-11", "44", "lazy")
+					<p class="text-lg font-semibold tracking-tight group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">{ p.Title }</p>
+				</div>
+				<p class="leading-6 text-muted-foreground">{ p.Tagline }</p>
+				<p class="project-status text-sm leading-6">{ p.Status }</p>
+			</div>
+			@UIIcon("arrow-right", "h-4 w-4 shrink-0 text-muted-foreground group-hover:text-foreground")
+		</a>
+	</li>
+}
+
+// ProjectRow is one plain line: a project with no mark of its own.
+templ ProjectRow(p model.ProjectItem) {
+	<li>
+		<a href={ templ.SafeURL("/projects/" + p.Slug) } class="group flex items-start gap-6 py-5">
+			<div class="grid min-w-0 flex-1 gap-x-8 gap-y-1 md:grid-cols-[17rem_1fr_11rem]">
+				<p class="font-semibold group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">{ p.Title }</p>
+				<p class="line-clamp-2 text-sm leading-6 text-muted-foreground">{ p.Description }</p>
+				<p class="text-sm leading-6 text-muted-foreground">{ p.Status }</p>
+			</div>
+			@UIIcon("arrow-right", "mt-1 h-4 w-4 shrink-0 text-muted-foreground group-hover:text-foreground")
+		</a>
+	</li>
+}
+
+// projectMark is the app icon, or the project's initials when it has none.
+templ projectMark(p model.ProjectItem, size, px, loading string) {
+	<div class={ "project-app-mark", size }>
+		if p.LogoAsset != "" {
+			<img src={ p.LogoAsset } alt="" width={ px } height={ px } loading={ loading } decoding="async" class="h-full w-full object-cover"/>
+		} else {
+			<span class="text-sm font-semibold text-foreground/75">{ p.Icon }</span>
+		}
+	</div>
+}

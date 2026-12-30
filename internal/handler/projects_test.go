@@ -10,6 +10,7 @@ import (
 	"myapp/internal/handler"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 const (
@@ -38,22 +39,21 @@ func TestProjectsList(t *testing.T) {
 	assert.Contains(t, body, `href="`+norviqWebsiteURL+`"`)
 	assert.Contains(t, body, `href="`+norviqAppStoreURL+`"`)
 	assert.Contains(t, body, "norviq.org")
-	assert.Contains(t, body, "Featured projects")
-	// Uniform grid: no flagship hero, every featured card has the same anatomy.
-	assert.NotContains(t, body, "project-feature-card--flagship")
-	assert.Equal(t, 10, strings.Count(body, `class="project-feature-card `),
-		"featured list is Norviq, Rumosol, Lugarly, LuminaVault, Aaru, ScanItNow, Evenwatch, Tattoo Platform, The Last Light, Fandemic")
+	// Not a grid of identical cards: the page ranks the work, and a live product
+	// leads with the sentence that says what it is.
+	assert.NotContains(t, body, "project-feature-card")
+	assert.NotContains(t, body, "project-highlights")
+	assert.Equal(t, 6, strings.Count(body, `class="project-entry project-lead `), "one lead row for each live product")
+	assert.Contains(t, body, "A private financial command center for holdings, research, targets, and spending")
 	assert.Contains(t, body, `href="/projects/tattoo-platform"`)
 	assert.Contains(t, body, "Clients, VIP tiers and campaigns for tattoo studios")
 	assert.Contains(t, body, "Know your shopping total before the till")
 	assert.Contains(t, body, `href="/projects/postitheka"`)
 	assert.Contains(t, body, `href="/projects/evenwatch"`)
 	assert.Contains(t, body, "/assets/static/projects/evenwatch-icon-v2.webp")
-	assert.Contains(t, body, "project-highlights")
 	assert.Contains(t, body, "One private shelf for everything you watch and read")
 	assert.Contains(t, body, `href="https://aaruapp.com"`)
 	assert.Contains(t, body, `href="`+aaruAppStoreURL+`"`)
-	assert.Contains(t, body, "Holdings, watchlists, allocation with live pricing")
 	assert.Contains(t, body, "Private financial command center, web + iPhone")
 	assert.Contains(t, body, `href="/projects/luminavault"`)
 	assert.Contains(t, body, `href="/projects/fandemic"`)
@@ -81,21 +81,78 @@ func TestProjectsList(t *testing.T) {
 }
 
 // Which projects are Featured is the owner's choice (2026-12-23). A count alone
-// would let one project replace another unnoticed.
+// would let one project replace another unnoticed. The page orders them by what
+// a visitor can do with each, and every Featured project still comes before
+// any that is not.
 func TestProjectsListFeaturedSet(t *testing.T) {
 	w := httptest.NewRecorder()
 	handler.ProjectsList(w, httptest.NewRequest(http.MethodGet, "/projects", nil))
-	featured, _, found := strings.Cut(w.Body.String(), "Additional work")
-	assert.True(t, found, "the page has an Additional work section after the featured one")
+	body := w.Body.String()
 
 	var got []string
-	for _, m := range regexp.MustCompile(`aria-label="View [^"]+ case study"`).FindAllString(featured, -1) {
+	for _, m := range regexp.MustCompile(`aria-label="View [^"]+ case study"`).FindAllString(body, -1) {
 		got = append(got, strings.TrimSuffix(strings.TrimPrefix(m, `aria-label="View `), ` case study"`))
 	}
 	assert.Equal(t, []string{
-		"Norviq", "Rumosol", "Lugarly", "LuminaVault", "Aaru Media Manager",
-		"ScanItNow", "Evenwatch", "Tattoo Platform", "The Last Light", "Fandemic",
+		"Norviq", "Rumosol", "Lugarly", "LuminaVault", "Aaru Media Manager", "Evenwatch",
+		"ScanItNow", "Tattoo Platform", "The Last Light", "Fandemic",
 	}, got)
+}
+
+// Products a visitor can use today outrank work in development, which outranks
+// client work and the rest. The sections come in that order and each project is
+// in the one its links and status put it in.
+func TestProjectsListHierarchy(t *testing.T) {
+	w := httptest.NewRecorder()
+	handler.ProjectsList(w, httptest.NewRequest(http.MethodGet, "/projects", nil))
+	body := w.Body.String()
+
+	headings := []string{">Live products</h2>", ">In development</h2>", ">Client work</h2>", ">Additional work</h2>"}
+	at := make([]int, len(headings))
+	for i, h := range headings {
+		at[i] = strings.Index(body, h)
+		require.Positive(t, at[i], "%s is missing", h)
+		if i > 0 {
+			assert.Greater(t, at[i], at[i-1], "%s is out of order", h)
+		}
+	}
+	section := func(i int) string {
+		if i == len(at)-1 {
+			return body[at[i]:]
+		}
+		return body[at[i]:at[i+1]]
+	}
+
+	for i, slugs := range [][]string{
+		{"norviq", "rumosol", "lugarly", "luminavault", "aaru", "evenwatch"},
+		{"scanitnow", "tattoo-platform", "the-last-light"},
+		{"fandemic", "pamozi-crm", "social-learning-platform"},
+		{"postitheka", "goknox", "go-utils", "feeds", "hermes"},
+	} {
+		for _, slug := range slugs {
+			assert.Contains(t, section(i), `href="/projects/`+slug+`"`, "%s belongs under %s", slug, headings[i])
+		}
+	}
+
+	// A live product shows a way in; nothing below the first section claims to.
+	assert.Equal(t, 6, strings.Count(section(0), `class="live-mark"`))
+	assert.NotContains(t, body[at[1]:], `class="live-mark"`)
+}
+
+// Every project stays reachable from the list, whatever tier it lands in.
+func TestProjectsListLinksEveryProject(t *testing.T) {
+	w := httptest.NewRecorder()
+	handler.ProjectsList(w, httptest.NewRequest(http.MethodGet, "/projects", nil))
+	body := w.Body.String()
+
+	linked := map[string]bool{}
+	for _, m := range regexp.MustCompile(`href="/projects/([a-z0-9-]+)"`).FindAllStringSubmatch(body, -1) {
+		linked[m[1]] = true
+	}
+	for _, slug := range handler.ProjectSlugs() {
+		assert.True(t, linked[slug], "%s is not linked from /projects", slug)
+	}
+	assert.Len(t, linked, len(handler.ProjectSlugs()))
 }
 
 func TestProjectDetail(t *testing.T) {

@@ -100,34 +100,10 @@ templ cardLink(href, label string) {
 	</a>
 }
 
-// ProjectRow is one line of the "Additional work" list.
-templ ProjectRow(p model.ProjectItem) {
-	<li>
-		<a href={ templ.SafeURL("/projects/" + p.Slug) } class="group flex items-start gap-6 py-5">
-			<div class="grid min-w-0 flex-1 gap-x-8 gap-y-1 md:grid-cols-[14rem_1fr_9rem]">
-				<p class="font-semibold group-hover:underline group-hover:underline-offset-4">{ p.Title }</p>
-				<p class="line-clamp-2 text-sm leading-6 text-muted-foreground">{ p.Description }</p>
-				<p class="text-sm leading-6 text-muted-foreground">{ p.Status }</p>
-			</div>
-			@UIIcon("arrow-right", "mt-1 h-4 w-4 shrink-0 text-muted-foreground group-hover:text-foreground")
-		</a>
-	</li>
-}
-
 func FeaturedOf(projects []model.ProjectItem) []model.ProjectItem {
 	var out []model.ProjectItem
 	for _, p := range projects {
 		if p.Featured {
-			out = append(out, p)
-		}
-	}
-	return out
-}
-
-func RestOf(projects []model.ProjectItem) []model.ProjectItem {
-	var out []model.ProjectItem
-	for _, p := range projects {
-		if !p.Featured {
 			out = append(out, p)
 		}
 	}
