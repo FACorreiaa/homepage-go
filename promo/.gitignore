@@ -1,4 +1,3 @@
-# Masters are ~10 MB each and rebuildable from reel.html; the web encodes in
-# assets/static/promo are what gets committed.
+# Everything rendered is rebuildable from reel.html, so none of it is committed.
 out/
 node_modules/

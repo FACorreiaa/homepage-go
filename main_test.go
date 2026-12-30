@@ -44,7 +44,7 @@ func TestAssetCacheControl(t *testing.T) {
 		{"/assets/static/vendor/three/addons/controls/OrbitControls.js", immutable},
 		// Megabytes, only ever linked through assets.URL's content hash, and
 		// served from embed with no validator to revalidate against.
-		{"/assets/static/promo/reel-desktop.webm", immutable},
+		{"/assets/static/promo/norviq-demo.mp4", immutable},
 		{"/assets/static/home/norviq-web.webp", immutable},
 		// The stripped path must never match an immutable prefix: matching after
 		// StripPrefix was the original bug.

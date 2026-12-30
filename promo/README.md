@@ -9,7 +9,7 @@ ffmpeg, so every render is identical and every frame is editable text.
 npm install                       # playwright-core (uses your installed Chrome) and GSAP
 node render.mjs desktop --stills 4,11.7   # PNG stills in out/ for review
 node render.mjs all               # masters in out/ (~10 min)
-./encode.sh                       # web cuts into ../assets/static/promo/
+./encode.sh                       # small copies in out/web/
 ```
 
 Open `reel.html?w=1080&h=1920` in a browser to watch it live, or add `&t=7.2`
