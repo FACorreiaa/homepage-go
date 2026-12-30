@@ -84,7 +84,7 @@ templ BaseLayout(props LayoutProps) {
 			// The browser chrome takes the page background. The theme is a class on
 			// <html>, not a media query, so the script in the head keeps this in step
 			// with it; this is the light value.
-			<meta name="theme-color" content="#ffffff"/>
+			<meta name="theme-color" content="#fdfcfa"/>
 			@templ.Raw(SiteGraphJSONLD())
 			if props.ExtraJSONLD != "" {
 				@templ.Raw(props.ExtraJSONLD)
@@ -106,7 +106,7 @@ templ BaseLayout(props LayoutProps) {
 					}
 				})();
 				function setThemeColor(isDark) {
-					document.querySelector('meta[name="theme-color"]').content = isDark ? '#0a0a0a' : '#ffffff';
+					document.querySelector('meta[name="theme-color"]').content = isDark ? '#0d0c0a' : '#fdfcfa';
 				}
 				function toggleTheme() {
 					const isDark = document.documentElement.classList.toggle('dark');

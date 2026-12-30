@@ -308,8 +308,8 @@ func TestScrollTopButtonStartsOutOfTabOrder(t *testing.T) {
 func TestThemeColorFollowsTheTheme(t *testing.T) {
 	body := renderHome(t)
 
-	assert.Contains(t, body, `<meta name="theme-color" content="#ffffff">`)
-	assert.Contains(t, body, "isDark ? '#0a0a0a' : '#ffffff'")
+	assert.Contains(t, body, `<meta name="theme-color" content="#fdfcfa">`)
+	assert.Contains(t, body, "isDark ? '#0d0c0a' : '#fdfcfa'")
 	assert.NotContains(t, body, "#0f172a")
 
 	manifest, err := assets.Assets.ReadFile("static/manifest.json")

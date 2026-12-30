@@ -53,46 +53,57 @@
 
 :root {
   --radius: 0.65rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
+
+  /* Neutrals lean a few points toward the amber of the wordmark (hue 75), so
+     paper, ink and rules belong to the same palette as the name instead of
+     being a stock grey ramp. The chroma is low enough that nothing reads as
+     coloured; it only stops reading as default. */
+  --background: oklch(0.992 0.003 85);
+  --foreground: oklch(0.16 0.006 75);
+  --card: oklch(0.992 0.003 85);
+  --primary: oklch(0.215 0.006 75);
+  --primary-foreground: oklch(0.985 0.003 85);
+  --muted: oklch(0.962 0.005 85);
+  --muted-foreground: oklch(0.5 0.012 75);
+  --accent: oklch(0.962 0.005 85);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --border: oklch(0.912 0.006 85);
+  --ring: oklch(0.7 0.01 75);
   /* The edge of a text field or select. --border is a hairline between
      regions and far too faint to show where a control is: this one clears
      3:1 against the page in both themes. */
-  --input: oklch(0.6 0 0);
+  --input: oklch(0.6 0.01 75);
 
   /* The footer. It is the same dark surface in both themes: built from
      --foreground it turned white under a dark page. */
-  --ink: oklch(0.145 0 0);
-  --ink-foreground: oklch(0.985 0 0);
+  --ink: oklch(0.16 0.006 75);
+  --ink-foreground: oklch(0.985 0.003 85);
 
-  /* Telemetry. The only saturated colours on the site: --signal marks a
-     visitor who is here now, --trail marks one who was here today. */
+  /* The two colours, and what each one means everywhere it appears.
+     --trail is the name: the surname in the wordmark, and by extension the
+     marks of the author's hand on a page, which are the underline under a
+     link, the text selection and the caret. In the telemetry it marks a
+     visitor who was here today.
+     --signal is "now": a visitor who is here at this moment, and a product
+     that is running. Both are too light to read as small text, so they colour
+     marks and large numerals and never a sentence. */
   --signal: oklch(0.62 0.15 152);
   --trail: oklch(0.66 0.12 72);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
+  --background: oklch(0.155 0.005 75);
+  --foreground: oklch(0.975 0.004 85);
+  --card: oklch(0.21 0.006 75);
+  --primary: oklch(0.92 0.005 85);
+  --primary-foreground: oklch(0.21 0.006 75);
+  --muted: oklch(0.27 0.006 75);
+  --muted-foreground: oklch(0.72 0.01 80);
+  --accent: oklch(0.27 0.006 75);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --ring: oklch(0.556 0 0);
-  --input: oklch(0.54 0 0);
+  --border: oklch(1 0.02 85 / 11%);
+  --ring: oklch(0.56 0.01 75);
+  --input: oklch(0.55 0.01 75);
 
   --signal: oklch(0.78 0.17 152);
   --trail: oklch(0.72 0.13 72);
@@ -115,6 +126,24 @@
     font-feature-settings:
       "rlig" 1,
       "calt" 1;
+  }
+
+  /* The parts of the page the browser draws. */
+  ::selection {
+    background: color-mix(in oklab, var(--trail) 38%, transparent);
+    color: var(--foreground);
+  }
+
+  :root {
+    accent-color: var(--trail);
+    caret-color: var(--trail);
+  }
+
+  /* Wherever a link is underlined, at rest or on hover, the line is amber
+     and the words keep the text colour. */
+  a {
+    text-decoration-color: var(--trail);
+    text-decoration-thickness: max(1.5px, 0.08em);
   }
 
   :focus-visible {
@@ -341,7 +370,7 @@
   .prose-public :where(a) {
     color: var(--foreground);
     text-decoration: underline;
-    text-decoration-color: color-mix(in oklab, var(--primary) 55%, transparent);
+    text-decoration-color: var(--trail);
     text-underline-offset: 0.18em;
   }
 
