@@ -46,6 +46,8 @@
   --color-destructive: var(--destructive);
   --color-border: var(--border);
   --color-input: var(--input);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
   --color-ring: var(--ring);
 }
 
@@ -66,6 +68,11 @@
      regions and far too faint to show where a control is: this one clears
      3:1 against the page in both themes. */
   --input: oklch(0.6 0 0);
+
+  /* The footer. It is the same dark surface in both themes: built from
+     --foreground it turned white under a dark page. */
+  --ink: oklch(0.145 0 0);
+  --ink-foreground: oklch(0.985 0 0);
 
   /* Telemetry. The only saturated colours on the site: --signal marks a
      visitor who is here now, --trail marks one who was here today. */
@@ -273,8 +280,8 @@
   }
 
   .brand-mark--invert {
-    background: var(--background);
-    color: var(--foreground);
+    background: var(--ink-foreground);
+    color: var(--ink);
   }
 
   .public-image-wrap {

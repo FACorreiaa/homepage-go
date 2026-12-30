@@ -1,7 +1,7 @@
 package modules
 
 templ Footer() {
-	<footer class="mt-auto bg-foreground text-background">
+	<footer class="mt-auto border-t border-transparent bg-ink text-ink-foreground dark:border-white/10">
 		<div class="page py-14 md:py-16">
 			<div class="grid gap-12 md:grid-cols-2">
 				<div>
@@ -18,12 +18,12 @@ templ Footer() {
 				<nav class="grid grid-flow-col grid-cols-2 grid-rows-4 gap-x-8" aria-label="Footer">
 					for _, l := range [][]string{{"Projects", "/projects"}, {"About", "/about"}, {"CV", "/curriculum"}, {"Stack", "/stack"}, {"Blog", "/blog"}, {"Bookmarks", "/bookmarks"}, {"Live traffic", "/stats"}, {"Request proposal", "/proposal"}} {
 						if l[1] != "/bookmarks" || HasBookmarks(ctx) {
-							<a href={ templ.SafeURL(l[1]) } class="flex min-h-11 items-center text-sm text-background/70 transition-colors hover:text-background">{ l[0] }</a>
+							<a href={ templ.SafeURL(l[1]) } class="flex min-h-11 items-center text-sm text-ink-foreground/70 transition-colors hover:text-ink-foreground">{ l[0] }</a>
 						}
 					}
 				</nav>
 			</div>
-			<p class="mt-12 text-sm text-background/60">© 2026 FC2S. All rights reserved.</p>
+			<p class="mt-12 text-sm text-ink-foreground/60">© 2026 FC2S. All rights reserved.</p>
 		</div>
 	</footer>
 }
@@ -36,7 +36,7 @@ templ footerIconLink(href, icon, label string) {
 			rel="noopener noreferrer"
 		}
 		aria-label={ label }
-		class="-ml-3 mr-1 grid h-11 w-11 place-items-center text-background/70 transition-colors hover:text-background"
+		class="-ml-3 mr-1 grid h-11 w-11 place-items-center text-ink-foreground/70 transition-colors hover:text-ink-foreground"
 	>
 		@UIIcon(icon, "h-5 w-5")
 	</a>
