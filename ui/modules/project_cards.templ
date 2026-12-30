@@ -102,16 +102,6 @@ templ cardLink(href, label string) {
 	</a>
 }
 
-func FeaturedOf(projects []model.ProjectItem) []model.ProjectItem {
-	var out []model.ProjectItem
-	for _, p := range projects {
-		if p.Featured {
-			out = append(out, p)
-		}
-	}
-	return out
-}
-
 func liveHost(p model.ProjectItem) string {
 	if !p.HasLiveLink || p.LiveLink == "" {
 		return ""
