@@ -1,7 +1,6 @@
 package pages
 
 import (
-	"fmt"
 	"strings"
 
 	"myapp/internal/model"
@@ -25,11 +24,8 @@ templ Stack(sections []model.StackSection) {
 							if len(sec.Proven()) > 0 {
 								<dl class="space-y-5 md:space-y-3">
 									for _, tool := range sec.Proven() {
-										<div class="stack-tool grid gap-x-8 sm:grid-cols-[13rem_1fr]">
-											<dt class="flex items-baseline justify-between gap-3 sm:block">
-												<span class="font-semibold">{ tool.Name }</span>
-												<span class="whitespace-nowrap text-sm tabular-nums text-muted-foreground sm:ml-2">{ projectCount(len(tool.Projects)) }</span>
-											</dt>
+										<div class="stack-tool grid gap-x-8 sm:grid-cols-[9rem_1fr]">
+											<dt class="font-semibold md:leading-7">{ tool.Name }</dt>
 											<dd class="flex flex-wrap gap-x-5">
 												for _, p := range tool.Projects {
 													<a href={ templ.SafeURL("/projects/" + p.Slug) } class="stack-project inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground hover:underline hover:underline-offset-4 md:min-h-7">{ p.Title }</a>
@@ -50,11 +46,4 @@ templ Stack(sections []model.StackSection) {
 			</div>
 		</div>
 	}
-}
-
-func projectCount(n int) string {
-	if n == 1 {
-		return "1 project"
-	}
-	return fmt.Sprintf("%d projects", n)
 }
