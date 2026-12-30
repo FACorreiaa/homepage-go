@@ -199,6 +199,16 @@
     color: var(--trail);
   }
 
+  /* The line under the wordmark on home. A statement, not a second headline:
+     it is a clear step down from the name above it at every width. */
+  .hero-claim {
+    font-size: clamp(1.375rem, 2.4vw, 2rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
   .section-title {
     font-size: clamp(1.75rem, 3vw, 2.5rem);
     line-height: 1.1;
@@ -364,18 +374,40 @@
     color: var(--signal);
   }
 
-  .fork-panel {
+  /* The two ways to hire: two columns of text with a rule between them, not
+     two boxes. Stacked on a phone, the rule runs across instead. */
+  .hire-paths {
+    display: grid;
+    border-block: 1px solid var(--border);
+  }
+
+  .hire-path {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 1.75rem;
+    padding-block: 2rem;
   }
 
-  /* An odd last panel (no Bookmarks) fills its row instead of leaving a hole. */
-  .fork-panel:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
+  .hire-path + .hire-path {
+    border-top: 1px solid var(--border);
+  }
+
+  @media (min-width: 768px) {
+    .hire-paths {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .hire-path {
+      padding-block: 2.5rem;
+      padding-right: 2.5rem;
+    }
+
+    .hire-path + .hire-path {
+      border-top: 0;
+      border-left: 1px solid var(--border);
+      padding-left: 2.5rem;
+      padding-right: 0;
+    }
   }
 
   /* Globe canvas. Transparent by design — the page background is the void the

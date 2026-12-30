@@ -4,64 +4,100 @@ import (
 	"fmt"
 	"time"
 
+	"myapp/internal/db"
 	"myapp/internal/model"
 	"myapp/internal/service"
 	"myapp/ui/layouts"
 	"myapp/ui/modules"
 )
 
-templ Home(stats service.StatsSnapshot, featured []model.ProjectItem) {
+templ Home(stats service.StatsSnapshot, featured []model.ProjectItem, posts []db.ListBlogPostsRow) {
 	@layouts.BaseLayout(layouts.LayoutProps{
 		Title:       "Fernando Correia | Software Engineer (Go, Swift, SwiftUI & Kubernetes)",
 		ActivePage:  "home",
 		Description: "Portugal-based solo engineer. Design, build, ship, and operate product systems: SwiftUI on iOS, Go on the server, Kubernetes in production. Hire for contract delivery or full-time roles.",
 	}) {
 		<div class="pb-20 md:pb-28">
+			// The name is the cover; the claim under it is a sentence, set at a
+			// sentence's size so the two do not compete. There is no button here:
+			// the bar carries one, and the two ways to hire come once, below the
+			// work, with their reasons.
 			<section class="page pt-12 md:pt-16">
 				<h1 class="wordmark">Fernando <span class="wordmark-accent">Correia</span></h1>
-				<h2 class="hero-title mt-10 font-semibold md:mt-12">
+				<h2 class="hero-claim mt-8 md:mt-10">
 					One engineer, the whole stack, in production.
 				</h2>
-				<p class="mt-5 max-w-3xl text-lg leading-8 text-muted-foreground">
+				<p class="mt-3 max-w-2xl text-lg leading-8 text-muted-foreground">
 					I design, build, ship, and operate product systems: SwiftUI on the phone, Go on the server,
 					Kubernetes underneath.
 				</p>
-				// Equal weight on purpose, like the panels below: the filled button
-				// is the bar's.
-				<div class="mt-8 flex flex-wrap gap-3">
-					<a href="/proposal" class="btn">Request proposal</a>
-					<a href="/curriculum" class="btn">View CV</a>
-				</div>
 			</section>
-			<section class="page pt-12 md:pt-16" aria-label="Norviq, on the web and iPhone">
+			<section class="page pt-10 md:pt-14" aria-label="Norviq, on the web and iPhone">
 				@modules.ProductStage()
 			</section>
 			<section class="page pt-16 md:pt-24">
 				@modules.FeaturedProjectsSection(featured, "Featured projects", true)
 			</section>
-			<section class="page grid gap-5 pt-16 md:grid-cols-2 md:pt-24">
-				@indexPanel("You need a contractor", "Ship the product with one senior engineer instead of a team you have to assemble first. Design through deployment, one person accountable for all of it.", "/proposal", "Request proposal")
-				@indexPanel("You're hiring", "Ten years, four countries, and case studies where I owned the whole system.", "/curriculum", "View CV")
-			</section>
+			@hirePaths()
 			@opsStrip(stats)
-			<section class="page grid gap-5 pt-16 md:grid-cols-2 md:pt-24">
-				@indexPanel("Blog", "Notes on architecture, iOS, and solo product work.", "/blog", "Read the blog")
-				if modules.HasBookmarks(ctx) {
-					@indexPanel("Bookmarks", "Research notes and links from my Obsidian vault.", "/bookmarks", "Open bookmarks")
-				}
-			</section>
+			@latestWriting(posts)
 		</div>
 	}
 }
 
-// indexPanel is one of the ways on from the landing page. The contractor
-// and hiring panels are deliberately equal weight: neither path is the default.
-templ indexPanel(title, text, href, action string) {
-	<div class="fork-panel">
-		<h2 class="text-xl font-semibold tracking-tight">{ title }</h2>
-		<p class="mb-6 mt-2 leading-7 text-muted-foreground">{ text }</p>
+// hirePaths is the two ways to work with me, said once. They are deliberately
+// the same weight, two outlined buttons side by side: neither path is the
+// default, and the only filled button on the page is the bar's.
+templ hirePaths() {
+	<section class="page pt-16 md:pt-24" aria-label="Work with me">
+		<div class="hire-paths">
+			@hirePath("You need a contractor", "Ship the product with one senior engineer instead of a team you have to assemble first. Design through deployment, one person accountable for all of it.", "/proposal", "Request proposal")
+			@hirePath("You're hiring", "Ten years, four countries, and case studies where I owned the whole system.", "/curriculum", "View CV")
+		</div>
+	</section>
+}
+
+templ hirePath(title, text, href, action string) {
+	<div class="hire-path">
+		<h2 class="text-2xl font-semibold tracking-tight">{ title }</h2>
+		<p class="mb-6 mt-3 max-w-[30rem] leading-7 text-muted-foreground">{ text }</p>
 		<a href={ templ.SafeURL(href) } class="btn mt-auto">{ action }</a>
 	</div>
+}
+
+// latestWriting lists the newest posts by date and title instead of describing
+// the blog. With no posts to show it is the heading and the way in, nothing
+// more. Bookmarks is a second, smaller way on, and only when the vault has
+// notes to open.
+templ latestWriting(posts []db.ListBlogPostsRow) {
+	<section class="page pt-16 md:pt-24">
+		<div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+			<h2 class="section-title font-semibold">Blog</h2>
+			<a href="/blog" class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold hover:underline hover:underline-offset-4">
+				All posts
+				@modules.UIIcon("arrow-right", "h-4 w-4")
+			</a>
+		</div>
+		if len(posts) > 0 {
+			<ul class="home-posts mt-4 divide-y divide-border border-y border-border">
+				for _, p := range posts {
+					<li>
+						<a href={ templ.SafeURL("/blog/" + p.Slug) } class="group grid gap-x-8 gap-y-1 py-4 md:grid-cols-[8rem_1fr_auto] md:items-baseline">
+							<time class="text-sm tabular-nums text-muted-foreground">{ p.Date }</time>
+							<span class="text-lg font-semibold leading-7 tracking-tight group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">{ p.Title }</span>
+							@modules.UIIcon("arrow-right", "hidden h-4 w-4 self-center text-muted-foreground group-hover:text-foreground md:block")
+						</a>
+					</li>
+				}
+			</ul>
+		}
+		if modules.HasBookmarks(ctx) {
+			<a href="/bookmarks" class="mt-2 inline-flex min-h-11 items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
+				<span><span class="font-semibold text-foreground">Bookmarks</span>: research notes and links from my Obsidian vault</span>
+				@modules.UIIcon("arrow-right", "h-4 w-4 shrink-0")
+			</a>
+		}
+	</section>
 }
 
 // opsStrip is the thesis made checkable: the claim in the hero is "I operate what

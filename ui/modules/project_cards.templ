@@ -7,9 +7,10 @@ import (
 	"myapp/internal/model"
 )
 
-// FeaturedProjectsSection is the featured-work gallery used on home and
-// /projects: a uniform two-column grid with no flagship, so no project can
-// outgrow its row. One project is capped so it does not stretch to full width.
+// FeaturedProjectsSection is the featured-work gallery on home: a uniform grid
+// with no flagship, so no project can outgrow its row. Three projects take
+// three columns, because two would leave a hole; one project is capped so it
+// does not stretch to full width.
 templ FeaturedProjectsSection(projects []model.ProjectItem, title string, showAllWorkCTA bool) {
 	<div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
 		<h2 class="section-title font-semibold">{ title }</h2>
@@ -23,7 +24,8 @@ templ FeaturedProjectsSection(projects []model.ProjectItem, title string, showAl
 	<div
 		class={
 			"mt-8 grid gap-5",
-			templ.KV("md:grid-cols-2", len(projects) > 1),
+			templ.KV("md:grid-cols-2", len(projects) > 1 && len(projects) != 3),
+			templ.KV("md:grid-cols-3", len(projects) == 3),
 			templ.KV("max-w-3xl", len(projects) == 1),
 		}
 	>
@@ -40,12 +42,12 @@ templ FeaturedProjectsSection(projects []model.ProjectItem, title string, showAl
 // and the external links sit above it, so nothing nests an anchor in an anchor.
 templ ProjectFeatureCard(p model.ProjectItem, i int) {
 	{{ host := liveHost(p) }}
-	<article class="project-feature-card group flex flex-col rounded-2xl border border-border bg-card px-6 pb-4 pt-6 hover:bg-accent/40">
+	<article class="project-feature-card group @container flex flex-col rounded-2xl border border-border bg-card px-6 pb-4 pt-6 hover:bg-accent/40">
 		if p.CardShot.Src != "" {
 			<img src={ p.CardShot.Src } alt={ p.CardShot.Alt } width="1080" height="675" loading="lazy" decoding="async" class="project-card-shot"/>
 		}
-		<header class="flex items-start gap-4">
-			<div class="project-app-mark h-16 w-16">
+		<header class="flex items-start gap-4 @max-[15rem]:gap-3">
+			<div class="project-app-mark h-16 w-16 @max-[15rem]:h-11 @max-[15rem]:w-11">
 				if p.LogoAsset != "" {
 					<img src={ p.LogoAsset } alt="" width="64" height="64" loading={ lazyAfter(i) } fetchpriority={ priorityFor(i) } class="h-full w-full object-cover"/>
 				} else {
@@ -54,16 +56,16 @@ templ ProjectFeatureCard(p model.ProjectItem, i int) {
 			</div>
 			<div class="min-w-0 flex-1">
 				<h3 class="text-xl font-semibold tracking-tight">
-					<a href={ templ.SafeURL("/projects/" + p.Slug) } aria-label={ "View " + p.Title + " case study" } class="project-card-link outline-none">{ p.Title }</a>
+					<a href={ templ.SafeURL("/projects/" + p.Slug) } aria-label={ "View " + p.Title + " case study" } class="project-card-link inline-flex min-h-11 items-center outline-none md:min-h-0">{ p.Title }</a>
 				</h3>
 				if p.Tagline != "" {
 					<p class="mt-1 text-sm leading-6 text-muted-foreground">{ p.Tagline }</p>
 				}
 			</div>
-			@UIIcon("arrow-right", "mt-1 h-5 w-5 shrink-0 text-muted-foreground group-hover:text-foreground")
+			@UIIcon("arrow-right", "mt-1 h-5 w-5 shrink-0 text-muted-foreground group-hover:text-foreground @max-[15rem]:hidden")
 		</header>
 		if len(p.Highlights) > 0 {
-			<ul class="project-highlights mt-5 list-disc space-y-1.5 pl-5 text-sm leading-6 marker:text-muted-foreground">
+			<ul class="project-highlights mt-5 list-disc space-y-1.5 pl-5 text-sm leading-6 marker:text-muted-foreground @max-[15rem]:hidden">
 				for _, h := range firstN(p.Highlights, 3) {
 					<li>{ h }</li>
 				}

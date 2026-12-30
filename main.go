@@ -72,7 +72,7 @@ func main() {
 	// Static pages. "/{$}" matches the root exactly — a bare "GET /" is a
 	// subtree pattern and would swallow every unmatched path, leaving the 404
 	// handler below unreachable.
-	home := &handler.HomeHandler{Tracker: visitTracker}
+	home := &handler.HomeHandler{Tracker: visitTracker, Posts: q}
 	mux.HandleFunc("GET /{$}", home.Show)
 	mux.HandleFunc("GET /projects", handler.ProjectsList)
 	mux.HandleFunc("GET /projects/{slug}", handler.ProjectDetail)

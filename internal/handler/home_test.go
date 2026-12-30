@@ -1,6 +1,8 @@
 package handler_test
 
 import (
+	"context"
+	"errors"
 	"net/http"
 	"net/http/httptest"
 	"regexp"
@@ -8,10 +10,12 @@ import (
 	"testing"
 
 	"myapp/assets"
+	"myapp/internal/db"
 	"myapp/internal/handler"
 	"myapp/ui/modules"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 // Everything the landing page exists to do lives in these assertions: the two
@@ -27,7 +31,21 @@ func renderHome(t *testing.T) string {
 
 func renderHomeWith(t *testing.T, hasBookmarks bool) string {
 	t.Helper()
-	h := &handler.HomeHandler{}
+	return renderHomeHandler(t, &handler.HomeHandler{}, hasBookmarks)
+}
+
+// stubPosts stands in for the blog query.
+type stubPosts struct {
+	posts []db.ListBlogPostsRow
+	err   error
+}
+
+func (s stubPosts) ListBlogPosts(context.Context) ([]db.ListBlogPostsRow, error) {
+	return s.posts, s.err
+}
+
+func renderHomeHandler(t *testing.T, h *handler.HomeHandler, hasBookmarks bool) string {
+	t.Helper()
 	r := httptest.NewRequest("GET", "/", nil)
 	r = r.WithContext(modules.WithBookmarks(r.Context(), hasBookmarks))
 	w := httptest.NewRecorder()
@@ -61,22 +79,43 @@ func TestHomeWordmarkCover(t *testing.T) {
 	// The wordmark comes before the hero line it introduces.
 	assert.Less(t,
 		strings.Index(body, `<h1 class="wordmark">`),
-		strings.Index(body, `<h2 class="hero-title`),
+		strings.Index(body, `<h2 class="hero-claim`),
 		"wordmark must precede the hero line",
 	)
 
-	// Demoted, not deleted: the old hero line is now the sub-head.
-	assert.Contains(t, body, `<h2 class="hero-title`)
+	// Demoted, not deleted: the old hero line is the sub-head, in a class of
+	// its own that is a clear step smaller than the name. Set in .hero-title
+	// it was nearly the wordmark's size and the two competed.
+	assert.Contains(t, body, `<h2 class="hero-claim`)
+	assert.NotContains(t, body, `<h2 class="hero-title`)
 	assert.Equal(t, 1, strings.Count(body, "<h1"), "exactly one h1 on the page")
 }
 
-// The first screen offers both next steps, in the order the panels repeat them.
-func TestHomeHeroActions(t *testing.T) {
+// The two ways to hire are said once in the page, side by side and at the same
+// weight. They used to be in the hero and again in two panels below it.
+func TestHomeHirePathsAppearOnce(t *testing.T) {
 	body := renderHome(t)
 
+	start := strings.Index(body, `<main id="main-content"`)
+	end := strings.Index(body, "</main>")
+	require.Positive(t, start)
+	require.Greater(t, end, start)
+	main := body[start:end]
+
+	assert.Equal(t, 1, strings.Count(main, `href="/proposal"`), "one way to request a proposal in the page body")
+	assert.Equal(t, 1, strings.Count(main, `href="/curriculum"`), "one way to the CV in the page body")
+	assert.Contains(t, main, `<a href="/proposal" class="btn mt-auto">Request proposal</a>`)
+	assert.Contains(t, main, `<a href="/curriculum" class="btn mt-auto">View CV</a>`)
+	assert.Equal(t, 2, strings.Count(main, `class="hire-path"`))
+
+	// Neither is the default: the only filled button is the bar's own
+	// (rendered twice: desktop and drawer).
+	assert.NotContains(t, main, "btn-primary")
+	assert.Equal(t, 2, strings.Count(body, "btn-primary"), "no path outranks the other")
+
+	// Nothing to press before the work has been shown.
 	hero := body[strings.Index(body, `<h1 class="wordmark">`):strings.Index(body, `class="product-stage"`)]
-	assert.Contains(t, hero, `<a href="/proposal" class="btn">Request proposal</a>`)
-	assert.Contains(t, hero, `<a href="/curriculum" class="btn">View CV</a>`)
+	assert.NotContains(t, hero, "<a ")
 }
 
 // Work first, then what to do about it, then the evidence.
@@ -94,28 +133,55 @@ func TestHomeSectionOrder(t *testing.T) {
 	}
 }
 
-// The fork panels became an index: the two conversion paths kept their copy and
-// gained two navigation siblings.
-func TestHomeIndexGrid(t *testing.T) {
-	body := renderHome(t)
+// The page ends on the writing itself: the newest posts by date and title, not
+// a box that describes the blog. Bookmarks is a smaller way on beside it.
+func TestHomeListsLatestPosts(t *testing.T) {
+	posts := []db.ListBlogPostsRow{
+		{Slug: "newest", Title: "The newest post", Date: "2026-12-24"},
+		{Slug: "second", Title: "The second post", Date: "2026-11-02"},
+		{Slug: "third", Title: "The third post", Date: "2026-10-09"},
+		{Slug: "fourth", Title: "The fourth post", Date: "2026-09-01"},
+	}
+	body := renderHomeHandler(t, &handler.HomeHandler{Posts: stubPosts{posts: posts}}, true)
 
-	assert.Equal(t, 4, strings.Count(body, `class="fork-panel"`), "four index panels")
-
-	// The contractor and hiring paths carry equal weight, so the only filled
-	// button is the bar's own (rendered twice: desktop and drawer).
-	assert.Equal(t, 2, strings.Count(body, "btn-primary"), "no panel outranks another")
-
+	last := strings.Index(body, ">Blog</h2>")
+	require.Positive(t, last)
+	for _, p := range posts[:3] {
+		at := strings.Index(body, `href="/blog/`+p.Slug+`"`)
+		assert.Greater(t, at, last, "%s is missing or out of order", p.Slug)
+		last = at
+		assert.Contains(t, body, p.Title)
+		assert.Contains(t, body, ">"+p.Date+"</time>")
+	}
+	assert.NotContains(t, body, `href="/blog/fourth"`, "three posts, then the blog itself")
 	assert.Contains(t, body, `href="/blog"`)
 	assert.Contains(t, body, `href="/bookmarks"`)
-	assert.Contains(t, body, ">Blog</h2>")
-	assert.Contains(t, body, ">Bookmarks</h2>")
+	assert.NotContains(t, body, "Notes on architecture, iOS, and solo product work.", "the posts speak for the blog")
+}
+
+// The blog is not what the landing page is for. If the query fails the page
+// still renders, with the way into the blog and no list.
+func TestHomeSurvivesWithoutPosts(t *testing.T) {
+	for name, h := range map[string]*handler.HomeHandler{
+		"no source":    {},
+		"query failed": {Posts: stubPosts{err: errors.New("database is locked")}},
+		"no posts":     {Posts: stubPosts{}},
+	} {
+		t.Run(name, func(t *testing.T) {
+			body := renderHomeHandler(t, h, true)
+			assert.Contains(t, body, ">Blog</h2>")
+			assert.Contains(t, body, `href="/blog"`)
+			assert.NotContains(t, body, "home-posts")
+			assert.NotContains(t, body, "database is locked")
+		})
+	}
 }
 
 // An empty vault leaves nothing to open, so nothing on the page points there.
 func TestHomeHidesBookmarksWithoutNotes(t *testing.T) {
 	body := renderHomeWith(t, false)
 
-	assert.Equal(t, 3, strings.Count(body, `class="fork-panel"`), "the other panels stay")
+	assert.Contains(t, body, ">Blog</h2>", "the blog stays")
 	assert.NotContains(t, body, `href="/bookmarks"`)
 }
 
@@ -123,10 +189,11 @@ func TestHomeFeaturedWork(t *testing.T) {
 	body := renderHome(t)
 
 	cards := strings.Count(body, `class="project-feature-card `)
-	assert.Equal(t, 4, cards, "landing page shows exactly four featured projects")
-	assert.Equal(t, 4, strings.Count(body, `class="project-card-shot"`), "every home card carries a screenshot")
+	assert.Equal(t, 3, cards, "three cards: Norviq is on the stage above and is not repeated under it")
+	assert.Equal(t, 3, strings.Count(body, `class="project-card-shot"`), "every home card carries a screenshot")
+	assert.Contains(t, body, "md:grid-cols-3", "three cards fill one row instead of leaving a hole in two columns")
 
-	// Uniform 2-col grid: the flagship hero is gone, so no card can outgrow its row.
+	// Uniform grid: the flagship hero is gone, so no card can outgrow its row.
 	assert.NotContains(t, body, "project-feature-card--flagship")
 	assert.Contains(t, body, "Featured projects")
 
@@ -137,8 +204,9 @@ func TestHomeFeaturedWork(t *testing.T) {
 	for _, m := range slugs {
 		seen[m[1]] = true
 	}
-	assert.Len(t, seen, 4, "four distinct case-study links")
-	assert.True(t, seen["norviq"], "home featured includes Norviq, got %v", seen)
+	assert.Len(t, seen, 4, "four distinct case-study links: the stage's and the three cards'")
+	assert.True(t, seen["norviq"], "the stage links to Norviq, got %v", seen)
+	assert.Equal(t, 1, strings.Count(body, `href="/projects/norviq"`), "Norviq is shown once")
 	assert.True(t, seen["rumosol"], "home featured includes Rumosol, got %v", seen)
 	assert.True(t, seen["lugarly"], "home featured includes Lugarly, got %v", seen)
 	assert.True(t, seen["luminavault"], "home featured includes LuminaVault, got %v", seen)
@@ -208,7 +276,7 @@ func TestHomeShowsProductsWithoutMotion(t *testing.T) {
 	}
 
 	shots := regexp.MustCompile(`src="/assets/(static/home/[^"?]+)\?v=[0-9a-f]+"`).FindAllStringSubmatch(body, -1)
-	assert.Len(t, shots, 7, "three on the stage, one on each card")
+	assert.Len(t, shots, 6, "three on the stage, one on each card")
 	for _, m := range shots {
 		_, err := assets.Assets.ReadFile(m[1])
 		assert.NoError(t, err, m[1])
