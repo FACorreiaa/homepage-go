@@ -2,7 +2,7 @@ package modules
 
 templ Navbar(activePage string) {
 	<nav class="page sticky top-0 z-50 py-3">
-		<div class="flex items-center justify-between rounded-full border border-border bg-background px-4 py-2">
+		<div class="flex items-center justify-between rounded-full border border-border bg-background py-1 pl-4 pr-2 min-[900px]:px-4 min-[900px]:py-2">
 			<a href="/" class="flex items-center gap-3 font-semibold tracking-tight" aria-label="FC2S home, Fernando Correia Software Studio">
 				@BrandMark(false, "")
 				<span class="hidden text-sm text-muted-foreground sm:inline">Software Studio</span>
@@ -37,20 +37,25 @@ templ Navbar(activePage string) {
 				</a>
 			</div>
 			<div
-				class="flex items-center gap-2 min-[900px]:hidden"
+				class="flex items-center min-[900px]:hidden"
 				x-data="{ open: false }"
-				x-effect="document.body.style.overflow = open ? 'hidden' : ''"
+				x-init="$watch('open', (isOpen) => {
+					document.body.style.overflow = isOpen ? 'hidden' : '';
+					document.querySelectorAll('body > :not(#site-menu)').forEach((el) => { el.inert = isOpen; });
+					$nextTick(() => document.getElementById(isOpen ? 'mobile-nav-close' : 'mobile-nav-toggle').focus());
+				})"
 			>
-				<button onclick="toggleTheme()" aria-label="Toggle theme" class="rounded-full p-2 hover:bg-accent">
+				<button onclick="toggleTheme()" aria-label="Toggle theme" class="grid h-11 w-11 place-items-center rounded-full hover:bg-accent">
 					@UIIcon("sun", "hidden h-4 w-4 dark:block")
 					@UIIcon("moon", "block h-4 w-4 dark:hidden")
 				</button>
 				<button
 					@click="open = !open"
 					:aria-expanded="open.toString()"
+					id="mobile-nav-toggle"
 					aria-controls="mobile-nav"
 					aria-label="Toggle menu"
-					class="rounded-full p-2 hover:bg-accent"
+					class="grid h-11 w-11 place-items-center rounded-full hover:bg-accent"
 				>
 					<span x-show="!open">
 						@UIIcon("menu", "h-5 w-5")
@@ -59,8 +64,12 @@ templ Navbar(activePage string) {
 						@UIIcon("close", "h-5 w-5")
 					</span>
 				</button>
+				// The dialog is modal, so while it is open everything else on the page is
+				// inert: focus moves to its close button, cannot leave it, and goes back
+				// to the menu button when it closes.
 				<template x-teleport="body">
 					<div
+						id="site-menu"
 						x-show="open"
 						x-cloak
 						@keydown.escape.window="open = false"
@@ -96,7 +105,7 @@ templ Navbar(activePage string) {
 									@BrandMark(false, "sm")
 									<span>FC2S</span>
 								</a>
-								<button @click="open=false" aria-label="Close menu" class="rounded-full p-2 hover:bg-accent">
+								<button id="mobile-nav-close" @click="open=false" aria-label="Close menu" class="grid h-11 w-11 place-items-center rounded-full hover:bg-accent">
 									@UIIcon("close", "h-5 w-5")
 								</button>
 							</div>

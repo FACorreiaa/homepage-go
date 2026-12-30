@@ -109,3 +109,17 @@ func TestBookmarksLinkNeedsNotes(t *testing.T) {
 		})
 	}
 }
+
+// The drawer says it is a modal dialog, so it has to behave like one: focus
+// goes in when it opens, the page behind it is inert, and focus returns to the
+// button that opened it.
+func TestNavbarDrawerHoldsFocus(t *testing.T) {
+	body := renderNavbar(t, "home")
+	assert.Contains(t, body, `role="dialog"`)
+	assert.Contains(t, body, `aria-modal="true"`)
+	assert.Contains(t, body, `id="site-menu"`)
+	assert.Contains(t, body, `id="mobile-nav-toggle"`)
+	assert.Contains(t, body, `id="mobile-nav-close"`)
+	assert.Contains(t, body, "el.inert = isOpen")
+	assert.Contains(t, body, "isOpen ? 'mobile-nav-close' : 'mobile-nav-toggle'")
+}
