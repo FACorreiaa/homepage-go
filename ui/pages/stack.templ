@@ -15,7 +15,7 @@ templ Stack(sections []model.StackSection) {
 	@layouts.BaseLayout(layouts.LayoutProps{Title: "Stack | FC Software Studio", ActivePage: "stack", Description: "A practical set of tools for production apps: Go services, native Swift interfaces, PostgreSQL-backed systems, Docker deployment, and focused web frontends."}) {
 		<div class="page py-14 md:py-20">
 			<h1 class="hero-title font-semibold">Stack</h1>
-			<p class="mt-5 max-w-3xl text-lg leading-8 text-muted-foreground">The tools I use to build and run production apps, each with the projects that use it.</p>
+			<p class="mt-5 max-w-3xl text-lg leading-8 text-muted-foreground">The tools I use to build and run production apps, and where each one is in use.</p>
 			<div class="mt-12 border-t border-border">
 				for _, sec := range sections {
 					<section class="grid gap-x-10 gap-y-5 border-b border-border py-8 md:grid-cols-[11rem_1fr] md:py-10">
@@ -37,7 +37,7 @@ templ Stack(sections []model.StackSection) {
 							}
 							if len(sec.Unproven()) > 0 {
 								<p class="stack-unproven mt-5 text-sm leading-6 text-muted-foreground first:mt-0">
-									Without a project on this site: { strings.Join(sec.Unproven(), ", ") }
+									Also: { strings.Join(sec.Unproven(), ", ") }
 								</p>
 							}
 						</div>

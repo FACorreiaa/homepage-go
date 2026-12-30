@@ -105,7 +105,7 @@ func TestStackPage(t *testing.T) {
 	assert.NotContains(t, body, ">Expert<")
 	assert.NotContains(t, body, ">Strong<")
 	assert.Contains(t, body, `href="/projects/norviq"`)
-	assert.Contains(t, body, "Without a project on this site:")
+	assert.Contains(t, body, "Also: ")
 	for _, name := range []string{"Go", "SwiftUI", "PostgreSQL", "Figma", "Hummingbird", "HTML5"} {
 		assert.Contains(t, body, name, "every tool is still named")
 	}
