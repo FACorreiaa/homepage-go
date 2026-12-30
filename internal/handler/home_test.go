@@ -91,9 +91,9 @@ func TestHomeWordmarkCover(t *testing.T) {
 	assert.Equal(t, 1, strings.Count(body, "<h1"), "exactly one h1 on the page")
 }
 
-// The two ways to hire are said once in the page, side by side and at the same
-// weight. They used to be in the hero and again in two panels below it.
-func TestHomeHirePathsAppearOnce(t *testing.T) {
+// The two ways to hire are two buttons in the hero, and again below the work
+// with a reason each. In both places they carry the same weight.
+func TestHomeHirePathsCarryEqualWeight(t *testing.T) {
 	body := renderHome(t)
 
 	start := strings.Index(body, `<main id="main-content"`)
@@ -102,8 +102,8 @@ func TestHomeHirePathsAppearOnce(t *testing.T) {
 	require.Greater(t, end, start)
 	main := body[start:end]
 
-	assert.Equal(t, 1, strings.Count(main, `href="/proposal"`), "one way to request a proposal in the page body")
-	assert.Equal(t, 1, strings.Count(main, `href="/curriculum"`), "one way to the CV in the page body")
+	assert.Equal(t, 2, strings.Count(main, `href="/proposal"`), "hero and hire path, nowhere else")
+	assert.Equal(t, 2, strings.Count(main, `href="/curriculum"`), "hero and hire path, nowhere else")
 	assert.Contains(t, main, `<a href="/proposal" class="btn mt-auto">Request proposal</a>`)
 	assert.Contains(t, main, `<a href="/curriculum" class="btn mt-auto">View CV</a>`)
 	assert.Equal(t, 2, strings.Count(main, `class="hire-path"`))
@@ -113,9 +113,11 @@ func TestHomeHirePathsAppearOnce(t *testing.T) {
 	assert.NotContains(t, main, "btn-primary")
 	assert.Equal(t, 2, strings.Count(body, "btn-primary"), "no path outranks the other")
 
-	// Nothing to press before the work has been shown.
+	// On a phone the bar's button is inside the menu, so the first screen needs
+	// its own.
 	hero := body[strings.Index(body, `<h1 class="wordmark">`):strings.Index(body, `class="product-stage"`)]
-	assert.NotContains(t, hero, "<a ")
+	assert.Contains(t, hero, `<a href="/proposal" class="btn">Request proposal</a>`)
+	assert.Contains(t, hero, `<a href="/curriculum" class="btn">View CV</a>`)
 }
 
 // Work first, then what to do about it, then the evidence.

@@ -19,9 +19,10 @@ templ Home(stats service.StatsSnapshot, featured []model.ProjectItem, posts []db
 	}) {
 		<div class="pb-20 md:pb-28">
 			// The name is the cover; the claim under it is a sentence, set at a
-			// sentence's size so the two do not compete. There is no button here:
-			// the bar carries one, and the two ways to hire come once, below the
-			// work, with their reasons.
+			// sentence's size so the two do not compete. The two next steps stay
+			// here because a phone keeps the bar's button inside the menu. They are
+			// equal weight on purpose, like the hire paths below, which add the
+			// reasons: the filled button is the bar's.
 			<section class="page pt-12 md:pt-16">
 				<h1 class="wordmark">Fernando <span class="wordmark-accent">Correia</span></h1>
 				<h2 class="hero-claim mt-8 md:mt-10">
@@ -31,6 +32,10 @@ templ Home(stats service.StatsSnapshot, featured []model.ProjectItem, posts []db
 					I design, build, ship, and operate product systems: SwiftUI on the phone, Go on the server,
 					Kubernetes underneath.
 				</p>
+				<div class="mt-7 flex flex-wrap gap-3">
+					<a href="/proposal" class="btn">Request proposal</a>
+					<a href="/curriculum" class="btn">View CV</a>
+				</div>
 			</section>
 			<section class="page pt-10 md:pt-14" aria-label="Norviq, on the web and iPhone">
 				@modules.ProductStage()
@@ -45,7 +50,7 @@ templ Home(stats service.StatsSnapshot, featured []model.ProjectItem, posts []db
 	}
 }
 
-// hirePaths is the two ways to work with me, said once. They are deliberately
+// hirePaths is the two ways to work with me, with the reasons for each. They are deliberately
 // the same weight, two outlined buttons side by side: neither path is the
 // default, and the only filled button on the page is the bar's.
 templ hirePaths() {
