@@ -9,7 +9,7 @@ import (
 
 templ BookmarkPost(f service.VaultFile, htmlContent string, related []service.VaultFile) {
 	@layouts.BaseLayout(layouts.LayoutProps{Title: f.Name + " | Bookmarks", ActivePage: "bookmarks"}) {
-		<article class="page max-w-3xl pb-20 pt-8 md:pb-28 md:pt-12">
+		<article class="page reading pb-20 pt-8 md:pb-28 md:pt-12">
 			@modules.BackLink("/bookmarks", "All bookmarks")
 			<h1 class="section-title mt-6 font-semibold">{ f.Name }</h1>
 			<p class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-muted-foreground">
@@ -23,7 +23,7 @@ templ BookmarkPost(f service.VaultFile, htmlContent string, related []service.Va
 					</a>
 				}
 			</p>
-			<div class="prose prose-neutral prose-public mt-10 max-w-none dark:prose-invert">
+			<div class="prose prose-lg prose-neutral prose-public mt-10 max-w-none dark:prose-invert">
 				@templ.Raw(htmlContent)
 			</div>
 			if len(related) > 0 {

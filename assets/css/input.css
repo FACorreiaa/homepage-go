@@ -126,6 +126,13 @@
     padding-inline: 1rem;
   }
 
+  /* The reading column for posts, notes and legal text. 38rem holds body
+     copy at 17 to 18px to about 70 characters a line; at the 48rem it used to
+     be, 16px text ran to a hundred. */
+  .page.reading {
+    max-width: 38rem;
+  }
+
   .btn {
     display: inline-flex;
     min-height: 2.75rem;

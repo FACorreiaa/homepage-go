@@ -14,7 +14,7 @@ templ BlogPost(post db.BlogPost, htmlContent string) {
 		OGType:      "article",
 		ExtraJSONLD: layouts.BlogPostJSONLD(post.Slug, post.Title, post.Summary, post.Category, post.Date, post.UpdatedAt, ""),
 	}) {
-		<article class="page max-w-3xl pb-20 pt-8 md:pb-28 md:pt-12">
+		<article class="page reading pb-20 pt-8 md:pb-28 md:pt-12">
 			@modules.BackLink("/blog", "All posts")
 			<header class="mb-12 mt-6">
 				<h1 class="section-title font-semibold">{ post.Title }</h1>
@@ -24,7 +24,7 @@ templ BlogPost(post db.BlogPost, htmlContent string) {
 					<span>{ post.Category }</span>
 				</p>
 			</header>
-			<div class="prose prose-neutral prose-public dark:prose-invert max-w-none">
+			<div class="prose prose-lg prose-neutral prose-public dark:prose-invert max-w-none">
 				@templ.Raw(htmlContent)
 			</div>
 			@modules.ShareLinks(layouts.BlogPostURL(post.Slug), post.Title)
