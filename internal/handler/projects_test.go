@@ -16,6 +16,8 @@ import (
 const (
 	norviqWebsiteURL     = "https://norviq.org"
 	norviqAppStoreURL    = "https://apps.apple.com/pt/app/norviq/id6765849578?l=en-GB"
+	aaruChromeURL        = "https://chromewebstore.google.com/detail/oninoonapkafojhdhgcbhkimmocmmoig"
+	aaruFirefoxURL       = "https://addons.mozilla.org/firefox/addon/aaru/"
 	aaruAppStoreURL      = "https://apps.apple.com/pt/app/aaru-media-manager/id6821299076?l=en-GB"
 	rumosolWebsiteURL    = "https://rumosol.com"
 	rumosolAppStoreURL   = "https://apps.apple.com/pt/app/rumosol/id6815721581?l=en-GB"
@@ -56,6 +58,8 @@ func TestProjectsList(t *testing.T) {
 	assert.Contains(t, body, "One private shelf for everything you watch and read")
 	assert.Contains(t, body, `href="https://aaruapp.com"`)
 	assert.Contains(t, body, `href="`+aaruAppStoreURL+`"`)
+	assert.Equal(t, 1, strings.Count(body, `href="`+aaruChromeURL+`"`), "only Aaru has a browser extension")
+	assert.Equal(t, 1, strings.Count(body, `href="`+aaruFirefoxURL+`"`))
 	assert.Contains(t, body, "Private financial command center, web + iPhone")
 	assert.Contains(t, body, `href="/projects/luminavault"`)
 	assert.Contains(t, body, `href="/projects/fandemic"`)
@@ -209,6 +213,8 @@ func TestProjectDetail(t *testing.T) {
 				body := w.Body.String()
 				assert.Contains(t, body, `href="https://aaruapp.com"`)
 				assert.Contains(t, body, `href="`+aaruAppStoreURL+`"`)
+				assert.Contains(t, body, `href="`+aaruChromeURL+`"`)
+				assert.Contains(t, body, `href="`+aaruFirefoxURL+`"`)
 				assert.Contains(t, body, "One private shelf")
 			}
 			if tt.slug == "scanitnow" {

@@ -84,6 +84,9 @@ templ ProjectLead(p model.ProjectItem) {
 				if p.MacAppStoreLink != "" {
 					@cardLink(p.MacAppStoreLink, "Mac App Store")
 				}
+				for _, l := range p.BrowserExtensions {
+					@cardLink(l.URL, l.Label)
+				}
 			</div>
 			<p class="project-tags mt-1 text-sm text-muted-foreground">
 				{ strings.Join(firstN(p.Tags, 3), ", ") }@ProjectMCPLabel(p)

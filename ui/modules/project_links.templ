@@ -29,6 +29,9 @@ func projectLinks(p model.ProjectItem) []model.DetailLink {
 	}
 	add(p.IOSLinkLabel(), p.AppStoreLink)
 	add("Mac App Store", p.MacAppStoreLink)
+	for _, l := range p.BrowserExtensions {
+		add(l.Label, l.URL)
+	}
 	if p.GithubLink != "Private" {
 		add("GitHub", p.GithubLink)
 	}
