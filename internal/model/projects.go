@@ -19,7 +19,10 @@ type ProjectItem struct {
 	// MacAppStoreLink is the Mac App Store URL. A universal purchase shares
 	// the iOS listing; add &platform=mac to open on the Mac screenshots.
 	MacAppStoreLink string
-	HasLiveLink     bool
+	// BrowserExtensions are the store listings of the product's browser
+	// extension, one per browser store. List a store only once its page is public.
+	BrowserExtensions []DetailLink
+	HasLiveLink       bool
 	// Featured puts a project in the first gallery on /projects and home.
 	// Use it for hosted work you have already shipped, not only public URLs.
 	Featured  bool
